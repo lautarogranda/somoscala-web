@@ -177,7 +177,7 @@
   var COLOR = { linea: '#2C66B5', ahorro: '#119B7F', grid: '#E7E1D5', base: '#D8D1C4', texto: '#8A8576', tinta: '#383F45' };
   function escala(min, max, h, top) { return function (v) { return top + h - (v - min) / (max - min) * h; }; }
   function graficoLinea(puntos, o) {
-    var W = 640, H = o.alto || 200, L = 40, R = 16, T = 14, B = 26, w = W - L - R, h = H - T - B;
+    var W = o.W || 640, H = o.alto || 200, L = 40, R = 16, T = 14, B = 26, w = W - L - R, h = H - T - B;
     var vals = puntos.map(function (p) { return p.y; }).filter(function (v) { return v != null; });
     if (!vals.length) return '';
     var min = o.min != null ? o.min : Math.min.apply(null, vals), max = o.max != null ? o.max : Math.max.apply(null, vals);
@@ -190,7 +190,7 @@
     var ticks = o.ticks || [min, (min + max) / 2, max];
     ticks.forEach(function (v) { s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + COLOR.grid + '" stroke-width="1"/>' +
       '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="' + COLOR.texto + '">' + ESC(o.fmtEje ? o.fmtEje(v) : Math.round(v)) + '</text>'; });
-    if (o.referencia != null) s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(o.referencia) + '" y2="' + y(o.referencia) + '" stroke="' + COLOR.tinta + '" stroke-width="1" stroke-dasharray="4 4" opacity=".55"/>';
+    if (o.referencia != null && o.referencia >= min && o.referencia <= max) s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(o.referencia) + '" y2="' + y(o.referencia) + '" stroke="' + COLOR.tinta + '" stroke-width="1" stroke-dasharray="4 4" opacity=".55"/>';
     var d = '', primero = true;
     puntos.forEach(function (p, i) { if (p.y == null) return; d += (primero ? 'M' : 'L') + x(i) + ' ' + y(p.y); primero = false; });
     s += '<path d="' + d + '" fill="none" stroke="' + (o.color || COLOR.linea) + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
@@ -205,7 +205,7 @@
     return s + '</svg>';
   }
   function graficoBarras(puntos, o) {
-    var W = 640, H = o.alto || 170, L = 40, R = 16, T = 14, B = 26, w = W - L - R, h = H - T - B;
+    var W = o.W || 640, H = o.alto || 170, L = 40, R = 16, T = 14, B = 26, w = W - L - R, h = H - T - B;
     var vals = puntos.map(function (p) { return p.y; }).filter(function (v) { return v != null; });
     if (!vals.length) return '';
     var min = Math.min(0, Math.min.apply(null, vals)), max = Math.max(o.maxMin || 0, Math.max.apply(null, vals)) * 1.15;
@@ -235,7 +235,7 @@
   var BANDAS_FONDO = [[0, 40, 'rgba(220,60,61,.07)'], [40, 60, 'rgba(241,138,89,.09)'], [60, 80, 'rgba(251,179,21,.10)'], [80, 100, 'rgba(10,172,35,.08)']];
   var mesesTxt = function (m) { return m == null ? '–' : m < 1 ? (m <= 0 ? '0 meses' : 'menos de 1 mes') : (Math.floor(m * 10) / 10).toLocaleString('es-AR') + (Math.floor(m * 10) / 10 === 1 ? ' mes' : ' meses'); };
   var usd = function (v) { return 'US$ ' + Math.round(v || 0).toLocaleString('es-AR'); };
-  var compacto = function (v) { var a = Math.abs(v); return (v < 0 ? '-' : '') + (a >= 1e6 ? (Math.round(a / 1e5) / 10).toLocaleString('es-AR') + ' M' : a >= 1e3 ? Math.round(a / 1e3).toLocaleString('es-AR') + ' mil' : Math.round(a)); };
+  var compacto = function (v) { var a = Math.abs(v); return (v < 0 ? '-' : '') + (a >= 1e6 ? (Math.round(a / 1e5) / 10).toLocaleString('es-AR') + ' M' : a >= 1e3 ? (a < 1e4 ? (Math.round(a / 100) / 10) : Math.round(a / 1e3)).toLocaleString('es-AR') + ' mil' : Math.round(a)); };
   function asegurarEstilos() {
     if (document.getElementById('evo-css')) return;
     var st = document.createElement('style'); st.id = 'evo-css';
@@ -249,8 +249,8 @@
       '.evo-logro b{width:20px;height:20px;border-radius:50%;background:#E5EEE6;color:#2f6b3b;display:grid;place-items:center;font-size:12px}.evo-logro.prox b{background:var(--bruma);color:var(--muted)}' +
       '.evo-obj{padding:12px 0;border-top:1px solid var(--linea)}.evo-obj:first-child{border-top:0}.evo-bar{height:8px;background:var(--bruma);border-radius:6px;margin:8px 0 4px;overflow:hidden}.evo-bar i{display:block;height:100%;background:#119B7F;border-radius:6px}' +
       '.evo-hist{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.evo-hist th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--linea)}' +
-      '.evo-hist td{padding:9px 6px;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}.evo-hist .r{text-align:right}.evo-nota{font-size:13px;color:var(--muted);font-style:italic}' +
-      '@media(max-width:720px){.evo-kpis{grid-template-columns:1fr 1fr}.evo-hero .n{font-size:52px}.evo-hist .opt{display:none}}';
+      '.evo-hist td{padding:9px 6px;white-space:nowrap;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}.evo-hist .r{text-align:right}.evo-hist td.evo-nota{font-size:13px;color:var(--muted);font-style:italic;white-space:normal}' +
+      '@media(max-width:720px){.evo-kpis{grid-template-columns:1fr 1fr}.evo-hero .n{font-size:52px}.evo-hist .evo-opt{display:none}}';
     document.head.appendChild(st);
   }
   function delta(a, b, fmt, invertir) {
@@ -264,6 +264,7 @@
     asegurarEstilos();
     var ps = serie(diag, cierres, ipc), ini = ps[0], hoy = ps[ps.length - 1], quien = opciones.asesor ? 'Su' : 'Tu';
     var meses = ps.length - 1;
+    var AW = Math.max(320, Math.min(640, cont.clientWidth || (window.innerWidth ? window.innerWidth - 90 : 640)));
     var h = '<div class="evo-hero"><span class="n">' + (hoy.indice == null ? '–' : hoy.indice) + '</span><span class="muted" style="font-size:15px">' + quien + ' Índice CALA ' + (meses ? 'en ' + periodoTexto(hoy.periodo) : 'al inicio') + '</span>' +
       (meses ? delta(ini.indice, hoy.indice, function (d) { return Math.abs(d) + ' puntos'; }) : '') + '</div>' +
       '<p class="muted" style="font-size:13.5px;margin-top:6px">' + (meses ? meses + (meses === 1 ? ' cierre cargado' : ' cierres cargados') + ' desde el diagnóstico inicial.' : 'Todavía no hay cierres: este es el punto de partida.') + '</p>';
@@ -275,13 +276,13 @@
     if (meses) {
       var etq = ps.map(function (p) { return p.etiqueta; });
       h += '<div class="evo-graf"><h3>Índice CALA, mes a mes</h3><p class="sub">El fondo marca las bandas: crítica, requiere ajustes, buena y excelente.</p>' +
-        graficoLinea(ps.map(function (p, i) { return { x: etq[i], y: p.indice }; }), { min: Math.max(0, Math.min.apply(null, ps.map(function (p) { return p.indice || 0; })) - 15), max: 100, bandas: BANDAS_FONDO, ticks: [20, 40, 60, 80, 100].filter(function (t) { return t >= Math.max(0, Math.min.apply(null, ps.map(function (p) { return p.indice || 0; })) - 15); }), aria: 'Índice CALA mes a mes' }) + '</div>';
+        graficoLinea(ps.map(function (p, i) { return { x: etq[i], y: p.indice }; }), { min: Math.max(0, Math.min.apply(null, ps.map(function (p) { return p.indice || 0; })) - 15), max: 100, bandas: BANDAS_FONDO, W: AW, ticks: [20, 40, 60, 80, 100].filter(function (t) { return t >= Math.max(0, Math.min.apply(null, ps.map(function (p) { return p.indice || 0; })) - 15); }), aria: 'Índice CALA mes a mes' }) + '</div>';
       h += '<div class="evo-graf"><h3>Lo que ' + (opciones.asesor ? 'le' : 'te') + ' queda cada mes, sobre el ingreso</h3><p class="sub">La línea punteada es el 20% recomendado.</p>' +
-        graficoBarras(ps.map(function (p, i) { return { x: etq[i], y: p.tasa == null ? null : Math.round(p.tasa * 100) }; }), { referencia: 20, refTexto: '20%', maxMin: 25, ticks: [0, 20], fmt: function (v) { return v + '%'; }, fmtEje: function (v) { return v + '%'; }, aria: 'Tasa de ahorro mensual' }) + '</div>';
+        graficoBarras(ps.map(function (p, i) { return { x: etq[i], y: p.tasa == null ? null : Math.round(p.tasa * 100) }; }), { W: AW, referencia: 20, refTexto: '20%', maxMin: 25, ticks: [0, 20], fmt: function (v) { return v + '%'; }, fmtEje: function (v) { return v + '%'; }, aria: 'Tasa de ahorro mensual' }) + '</div>';
       h += '<div class="evo-graf"><h3>Ahorros acumulados</h3><p class="sub" id="evo-pat-sub">En dólares: lo que ' + (opciones.asesor ? 'tiene' : 'tenés') + ' en dólares más los pesos convertidos al dólar de cada mes.</p>' +
         '<div class="evo-toggle" role="group" aria-label="Moneda"><button type="button" class="on" data-m="usd">En dólares</button><button type="button" data-m="real">En pesos de hoy</button></div><div id="evo-pat"></div></div>';
       h += '<div class="evo-graf"><h3>Fondo de emergencia</h3><p class="sub">Cuántos meses de gastos cubren ' + (opciones.asesor ? 'sus' : 'tus') + ' ahorros' + (diag && diag.fondo_meses_objetivo ? ' (meta: ' + diag.fondo_meses_objetivo + ' meses)' : '') + '.</p>' +
-        graficoLinea(ps.map(function (p, i) { return { x: etq[i], y: p.meses == null ? null : Math.round(p.meses * 10) / 10 }; }), { piso: 0, referencia: Number(diag && diag.fondo_meses_objetivo) || null, color: '#119B7F', fmt: function (v) { return v.toLocaleString('es-AR') + ' m'; }, fmtEje: function (v) { return (Math.round(v * 10) / 10).toLocaleString('es-AR'); }, aria: 'Meses de gastos cubiertos por los ahorros', alto: 170 }) + '</div>';
+        graficoLinea(ps.map(function (p, i) { return { x: etq[i], y: p.meses == null ? null : Math.round(p.meses * 10) / 10 }; }), { W: AW, piso: 0, referencia: Number(diag && diag.fondo_meses_objetivo) || null, color: '#119B7F', fmt: function (v) { return v.toLocaleString('es-AR') + ' m'; }, fmtEje: function (v) { return (Math.round(v * 10) / 10).toLocaleString('es-AR'); }, aria: 'Meses de gastos cubiertos por los ahorros', alto: 170 }) + '</div>';
     }
     var objs = progresoObjetivos(diag, cierres).filter(function (o) { return o.monto; });
     if (objs.length) {
@@ -295,13 +296,13 @@
     }
     var lg = logros(diag, ps);
     h += '<div class="evo-graf"><h3>Logros</h3><div class="evo-logros">' +
-      lg.hechos.map(function (l) { return '<span class="evo-logro"><b aria-hidden="true">✓</b>' + ESC(l.t) + (l.cuando ? ' <span class="muted">· ' + periodoCorto(l.cuando) + '</span>' : '') + '</span>'; }).join('') +
+      lg.hechos.map(function (l) { return '<span class="evo-logro"><b aria-hidden="true">✓</b>' + ESC(l.t) + (l.cuando ? ' <span class="muted" style="white-space:nowrap">· ' + periodoCorto(l.cuando) + '</span>' : '') + '</span>'; }).join('') +
       (lg.proximo ? '<span class="evo-logro prox"><b aria-hidden="true">→</b>Próximo: ' + ESC(lg.proximo.t) + '</span>' : '') + '</div></div>';
     if (meses) {
-      h += '<div class="evo-graf"><h3>Historial</h3><table class="evo-hist"><thead><tr><th>Mes</th><th class="r">Índice</th><th class="r">Ingresos</th><th class="r opt">Gastos</th><th class="r">Ahorro</th><th class="r opt">Ahorros (US$)</th>' + (opciones.editable ? '<th></th>' : '') + '</tr></thead><tbody>';
+      h += '<div class="evo-graf"><h3>Historial</h3><table class="evo-hist"><thead><tr><th>Mes</th><th class="r">Índice</th><th class="r evo-opt">Ingresos</th><th class="r evo-opt">Gastos</th><th class="r">Ahorro</th><th class="r evo-opt">Ahorros (US$)</th>' + (opciones.editable ? '<th></th>' : '') + '</tr></thead><tbody>';
       ps.slice().reverse().forEach(function (p) {
         h += '<tr><td>' + (p.fuente === 'diagnostico' ? 'Inicio <span class="muted">(' + periodoCorto(p.periodo) + ')</span>' : periodoTexto(p.periodo)) + '</td><td class="r">' + (p.indice == null ? '–' : p.indice) + '</td>' +
-          '<td class="r">' + D.pesos(p.ingresos) + '</td><td class="r opt">' + D.pesos(p.gastos) + '</td><td class="r">' + D.pct(p.tasa) + '</td><td class="r opt">' + usd(p.patrimonioUSD) + '</td>' +
+          '<td class="r evo-opt">' + D.pesos(p.ingresos) + '</td><td class="r evo-opt">' + D.pesos(p.gastos) + '</td><td class="r">' + D.pct(p.tasa) + '</td><td class="r evo-opt">' + usd(p.patrimonioUSD) + '</td>' +
           (opciones.editable ? '<td class="r">' + (p.fuente === 'cierre' ? '<a class="textlink" style="font-size:13px" href="/mi-cala/cierre/?periodo=' + p.periodo.slice(0, 7) + '">Editar</a>' : '') + '</td>' : '') + '</tr>';
         if (p.cierre && p.cierre.nota) h += '<tr><td colspan="' + (opciones.editable ? 7 : 6) + '" class="evo-nota" style="border-top:0;padding-top:0">“' + ESC(p.cierre.nota) + '”</td></tr>';
       });
@@ -313,8 +314,8 @@
       var dibujar = function (modo) {
         var etq = ps.map(function (p) { return p.etiqueta; });
         pat.innerHTML = modo === 'usd'
-          ? graficoLinea(ps.map(function (p, i) { return { x: etq[i], y: Math.round(p.patrimonioUSD) }; }), { piso: 0, color: '#2C66B5', fmt: usd, fmtEje: function (v) { return compacto(v); }, aria: 'Ahorros en dólares', alto: 180 })
-          : graficoLinea(ps.map(function (p, i) { return { x: etq[i], y: Math.round(p.patrimonioReal) }; }), { piso: 0, color: '#2C66B5', fmt: function (v) { return '$ ' + compacto(v); }, fmtEje: function (v) { return compacto(v); }, aria: 'Ahorros en pesos de hoy', alto: 180 });
+          ? graficoLinea(ps.map(function (p, i) { return { x: etq[i], y: Math.round(p.patrimonioUSD) }; }), { W: AW, piso: 0, color: '#2C66B5', fmt: usd, fmtEje: function (v) { return compacto(v); }, aria: 'Ahorros en dólares', alto: 180 })
+          : graficoLinea(ps.map(function (p, i) { return { x: etq[i], y: Math.round(p.patrimonioReal) }; }), { W: AW, piso: 0, color: '#2C66B5', fmt: function (v) { return '$ ' + compacto(v); }, fmtEje: function (v) { return compacto(v); }, aria: 'Ahorros en pesos de hoy', alto: 180 });
         cont.querySelector('#evo-pat-sub').textContent = modo === 'usd'
           ? 'En dólares: lo que ' + (opciones.asesor ? 'tiene' : 'tenés') + ' en dólares más los pesos convertidos al dólar de cada mes.'
           : 'En pesos de hoy: todo convertido a pesos y ajustado por la inflación del INDEC, para comparar meses entre sí.';
