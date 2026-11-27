@@ -11,6 +11,7 @@
 <nav class="app-nav"><div class="in">
   <a href="/mi-cala/" class="brand">cala<span class="dot">.</span></a>
   <div class="links">
+    <a href="/panel/" id="link-panel" class="hidden">Panel del asesor</a>
     <a href="/mi-cala/">Mi Cala</a>
     <a href="#mis-datos" class="opt-hide">Mis datos</a>
     <button type="button" id="salir">Salir</button>
@@ -82,6 +83,7 @@
   var s = await cala.exigirSesion();
   if (!s) return;
   document.getElementById('salir').addEventListener('click', cala.salir);
+  cala.sb.rpc('soy_asesor').then(function (r) { if (r.data === true) document.getElementById('link-panel').classList.remove('hidden'); });
 
   var uid = s.user.id;
   var res = await Promise.all([
@@ -134,7 +136,7 @@
         var b = document.createElement('b'); b.textContent = o.que; li.appendChild(b);
         var extra = [];
         if (o.monto) extra.push((o.moneda === 'USD' ? 'US$ ' : '$ ') + cala.formatear(o.monto));
-        if (o.plazo) extra.push(o.plazo);
+        var ft = calaDiag.fechaTexto(o.fecha) || o.plazo; if (ft) extra.push('para ' + ft);
         if (extra.length) { var sp = document.createElement('div'); sp.className = 'muted'; sp.style.fontSize = '13.5px'; sp.textContent = extra.join(' · '); li.appendChild(sp); }
         ob.appendChild(li);
       });

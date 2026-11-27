@@ -189,7 +189,7 @@
   var D = window.calaDiag;
   var msg = document.getElementById('msg');
   var $ = function (id) { return document.getElementById(id); };
-  var PLAZOS = ['Menos de 1 año', '1 a 3 años', '3 a 5 años', 'Más de 5 años'];
+  var ANIOS = []; for (var a = new Date().getFullYear(); a <= new Date().getFullYear() + 30; a++) ANIOS.push(a);
 
   // ---------- Filas con moneda ----------
   function fila(prefijo, item, cont) {
@@ -229,8 +229,10 @@
       '<div class="grid2"><div class="field" style="margin:0"><label for="o' + i + '_monto">¿Cuánto necesitás?</label>' +
       '<div style="display:flex;gap:8px"><select id="o' + i + '_moneda" style="width:96px;flex:none"><option value="ARS">$</option><option value="USD">US$</option></select>' +
       '<input type="text" id="o' + i + '_monto" data-monto placeholder="0"></div></div>' +
-      '<div class="field" style="margin:0"><label for="o' + i + '_plazo">¿Para cuándo?</label><select id="o' + i + '_plazo"><option value="">Elegí</option>' +
-      PLAZOS.map(function (p) { return '<option>' + p + '</option>'; }).join('') + '</select></div></div>';
+      '<div class="field" style="margin:0"><label for="o' + i + '_mes">¿Para cuándo?</label><div style="display:flex;gap:8px">' +
+      '<select id="o' + i + '_mes" aria-label="Mes"><option value="">Mes</option>' + D.MESES.map(function (m, j) { return '<option value="' + String(j + 1).padStart(2, '0') + '">' + m.charAt(0).toUpperCase() + m.slice(1) + '</option>'; }).join('') + '</select>' +
+      '<select id="o' + i + '_anio" aria-label="Año" style="width:110px;flex:none"><option value="">Año</option>' + ANIOS.map(function (a) { return '<option>' + a + '</option>'; }).join('') + '</select>' +
+      '</div></div></div>';
     cObj.appendChild(div);
   }
   cala.activarMontos();
@@ -267,7 +269,8 @@
     var objetivos = [];
     for (var i = 0; i < 3; i++) {
       var que = $('o' + i + '_que').value.trim();
-      if (que) objetivos.push({ que: que, moneda: $('o' + i + '_moneda').value, monto: cala.aNumero($('o' + i + '_monto').value), plazo: $('o' + i + '_plazo').value || null });
+      var mes = $('o' + i + '_mes').value, anio = $('o' + i + '_anio').value;
+      if (que) objetivos.push({ que: que, moneda: $('o' + i + '_moneda').value, monto: cala.aNumero($('o' + i + '_monto').value), fecha: (mes && anio) ? anio + '-' + mes : null });
     }
     var pac = $('personas_a_cargo').value, sent = radio('sentimiento'), fm = $('fondo_meses_objetivo').value;
     return {
@@ -340,7 +343,8 @@
     (d.objetivos || []).slice(0, 3).forEach(function (o, i) {
       if (!o) return;
       $('o' + i + '_que').value = o.que || ''; $('o' + i + '_moneda').value = o.moneda === 'USD' ? 'USD' : 'ARS';
-      setMonto('o' + i + '_monto', o.monto); $('o' + i + '_plazo').value = o.plazo || '';
+      setMonto('o' + i + '_monto', o.monto);
+      if (o.fecha && /^\d{4}-\d{2}$/.test(o.fecha)) { $('o' + i + '_anio').value = o.fecha.slice(0, 4); $('o' + i + '_mes').value = o.fecha.slice(5, 7); }
     });
     setRadio('sentimiento', d.sentimiento);
     $('preocupacion').value = d.preocupacion || '';
@@ -364,6 +368,9 @@
   function validar() {
     if (paso === 2 && !Object.keys(leerMontos('i', D.INGRESOS)).length) return 'Cargá al menos un ingreso aproximado (si hoy no tenés ingresos, poné 0 en Sueldo).';
     if (paso === 7 && !$('o0_que').value.trim()) return 'Contanos al menos un objetivo.';
+    if (paso === 7) for (var j = 0; j < 3; j++) {
+      if ($('o' + j + '_que').value.trim() && (!$('o' + j + '_mes').value || !$('o' + j + '_anio').value)) return 'Elegí el mes y el año de cada objetivo.';
+    }
     return null;
   }
   function mostrarPaso() {

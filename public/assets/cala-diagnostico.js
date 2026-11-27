@@ -36,9 +36,12 @@
     { g: 'Mascotas', items: [
       { k: 'mascota_alimento', t: 'Alimento' }, { k: 'veterinaria', t: 'Veterinaria y vacunas' }] },
     { g: 'Suscripciones', items: [
-      { k: 'streaming', t: 'Streaming (Netflix, HBO, Prime, Disney…)' }, { k: 'musica', t: 'Música y video (Spotify, YouTube)' },
-      { k: 'apps', t: 'Apps y software (ChatGPT, Claude, Google…)' }, { k: 'diarios', t: 'Diarios digitales' },
-      { k: 'delivery_plus', t: 'Pedidos Ya o Rappi (suscripción)' }] }
+      { k: 'netflix', t: 'Netflix' }, { k: 'hbo', t: 'HBO Max' }, { k: 'prime', t: 'Amazon Prime Video' },
+      { k: 'disney', t: 'Disney+' }, { k: 'appletv', t: 'Apple TV+' }, { k: 'paramount', t: 'Paramount+' },
+      { k: 'spotify', t: 'Spotify' }, { k: 'youtube', t: 'YouTube Premium' },
+      { k: 'chatgpt', t: 'ChatGPT' }, { k: 'claude', t: 'Claude' }, { k: 'nube', t: 'Almacenamiento (Google One, iCloud)' },
+      { k: 'linkedin', t: 'LinkedIn Premium' }, { k: 'diarios', t: 'Diarios digitales' },
+      { k: 'delivery_plus', t: 'Pedidos Ya o Rappi (suscripción)' }, { k: 'otras_suscripciones', t: 'Otras suscripciones' }] }
   ];
 
   var VARIABLES = [
@@ -208,8 +211,69 @@
     } catch (e) { return DOLAR_POR_DEFECTO; }
   }
 
+
+  // ---------- Objetivos con fecha ----------
+  var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  function fechaTexto(f) {
+    if (!f || !/^\d{4}-\d{2}$/.test(f)) return '';
+    var p = f.split('-'); return MESES[Number(p[1]) - 1] + ' ' + p[0];
+  }
+  function mesesHasta(f) {
+    if (!f || !/^\d{4}-\d{2}$/.test(f)) return null;
+    var p = f.split('-'), hoy = new Date();
+    return (Number(p[0]) - hoy.getFullYear()) * 12 + (Number(p[1]) - 1 - hoy.getMonth());
+  }
+
+  // ---------- Análisis para el asesor (reglas del "Panel Asesor" de la planilla) ----------
+  function nombreDe(catalogo, k) {
+    for (var i = 0; i < catalogo.length; i++) for (var j = 0; j < catalogo[i].items.length; j++) if (catalogo[i].items[j].k === k) return catalogo[i].items[j].t;
+    return k;
+  }
+  function ranking(obj, catalogo, dolar) {
+    return Object.keys(obj || {}).map(function (k) { return { k: k, t: nombreDe(catalogo, k), v: aPesos(obj[k], dolar) }; })
+      .filter(function (x) { return x.v > 0; }).sort(function (a, b) { return b.v - a.v; });
+  }
+  function analizar(d) {
+    var c = calcular(d);
+    var deudas = d.deudas || {};
+    var mesesMeta = c.fondoMeses > 0 ? c.fondoMeses : 3;
+    var objetivoFondo = c.gastos * mesesMeta;
+    var banderas = [
+      { t: 'Déficit: gasta más de lo que gana', on: c.ingresos > 0 && c.ahorro < 0, grave: true },
+      { t: 'Sin fondo de emergencia armado', on: objetivoFondo > 0 && c.ahorros < objetivoFondo * 0.1 },
+      { t: 'Gastos fijos altos (más del 50% del ingreso)', on: c.pctFijosIngresos !== null && c.pctFijosIngresos > 0.5 },
+      { t: 'Gastos variables mayores que los fijos', on: c.variables > c.fijos },
+      { t: 'Tasa de ahorro baja (menos del 5%)', on: c.tasa !== null && c.tasa < 0.05 },
+      { t: 'Arrastra saldo de tarjeta de crédito', on: deudas.tarjeta === 'pago_parcial' },
+      { t: 'Tiene préstamos pendientes', on: aPesos(deudas.prestamo_saldo, c.dolar) > 0 }
+    ];
+    var lectura;
+    if (c.tasa === null) lectura = 'Sin ingresos cargados: no se puede medir la tasa de ahorro.';
+    else if (c.tasa >= 0.20) lectura = 'VERDE: ahorra 20% o más. Buen momento para hablar de fondo de emergencia y de los primeros pasos para invertir.';
+    else if (c.tasa >= 0.05) lectura = 'AMARILLO: ahorra poco. Foco en recortar gastos de impulso.';
+    else if (c.tasa >= 0) lectura = 'NARANJA: casi no ahorra. Revisar gastos fijos y hábitos antes de hablar de inversión.';
+    else lectura = 'ROJO: gasta más de lo que gana. Prioridad: frenar el déficit; nada de inversión todavía.';
+    var topV = ranking(d.gastos_variables, VARIABLES, c.dolar), topF = ranking(d.gastos_fijos, FIJOS, c.dolar);
+    var objetivos = (Array.isArray(d.objetivos) ? d.objetivos : []).filter(function (o) { return o && o.que; }).map(function (o) {
+      var montoARS = o.monto ? (o.moneda === 'USD' ? o.monto * c.dolar : o.monto) : null;
+      var meses = mesesHasta(o.fecha);
+      var porMes = montoARS && meses && meses > 0 ? montoARS / meses : null;
+      return { que: o.que, moneda: o.moneda, monto: o.monto, fecha: o.fecha, fechaTexto: fechaTexto(o.fecha) || o.plazo || '',
+        meses: meses, porMes: porMes, alcanza: porMes !== null ? c.ahorro >= porMes : null };
+    });
+    var conclusion = [];
+    if (topV.length) conclusion.push('El gasto variable de mayor peso es ' + topV[0].t.toLowerCase() + ' (' + pesos(topV[0].v) + ', ' + pct(c.variables ? topV[0].v / c.variables : 0) + ' de los variables).');
+    if (topF.length) conclusion.push('El gasto fijo más grande es ' + topF[0].t.toLowerCase() + ' (' + pesos(topF[0].v) + ').');
+    var activas = banderas.filter(function (b) { return b.on; });
+    if (activas.length) conclusion.push('Temas para la charla: ' + activas.map(function (b) { return b.t.toLowerCase(); }).join('; ') + '.');
+    else conclusion.push('No aparecen banderas de alerta.');
+    return { calc: c, banderas: banderas, lectura: lectura, topVariables: topV, topFijos: topF, objetivos: objetivos,
+      objetivoFondo: objetivoFondo, mesesMeta: mesesMeta, conclusion: conclusion.join(' ') };
+  }
+
   window.calaDiag = {
     INGRESOS: INGRESOS, FIJOS: FIJOS, VARIABLES: VARIABLES, DOLAR_POR_DEFECTO: DOLAR_POR_DEFECTO,
-    calcular: calcular, render: render, dolarHoy: dolarHoy, pesos: pesos, pct: pct
+    calcular: calcular, render: render, dolarHoy: dolarHoy, pesos: pesos, pct: pct,
+    analizar: analizar, fechaTexto: fechaTexto, mesesHasta: mesesHasta, MESES: MESES
   };
 })();

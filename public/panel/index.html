@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel del asesor · cala</title>
+<link rel="stylesheet" href="/assets/cala.css">
+<style>
+.app{max-width:1120px}
+.tabs{display:flex;gap:8px;margin:26px 0 14px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--linea);background:var(--fbfa);color:var(--tinta);border-radius:100px;padding:8px 16px;cursor:pointer}
+.tabs button.on{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+table.lista{width:100%;border-collapse:collapse;background:var(--fbfa);border:1px solid var(--linea);border-radius:18px;overflow:hidden;font-size:14px}
+.lista th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 16px;border-bottom:1px solid var(--linea)}
+.lista td{padding:14px 16px;border-bottom:1px solid var(--linea);vertical-align:middle}
+.lista tr:last-child td{border-bottom:0}
+.lista tbody tr{cursor:pointer}.lista tbody tr:hover{background:#fff}
+.lista .num{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:100px;background:var(--bruma)}
+.pill.ok{background:#E5EEE6;color:var(--ok)}
+.det-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.det-head .acciones{display:flex;gap:10px;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:14.5px}
+.kv span{color:var(--muted)}.kv b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.flags li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--linea);font-size:14.5px}
+.flags li:first-child{border-top:0}
+.flags .ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700}
+.flags .on .ic{background:#fbb315;color:#0b0b0b}.flags .grave .ic{background:#dc3c3d;color:#fff}
+.flags .off{color:var(--muted)}.flags .off .ic{background:var(--bruma);color:var(--muted)}
+.lectura{font-size:16px;line-height:1.55;margin-top:6px}
+.det-tabla{width:100%;border-collapse:collapse;font-size:14px}
+.det-tabla td{padding:7px 0;border-top:1px solid var(--linea)}
+.det-tabla td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.det-tabla tr.g td{font-weight:700;padding-top:14px;border-top:0}
+details.todo summary{cursor:pointer;font-weight:600}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.lista .opt-col{display:none}}
+</style>
+</head>
+<body>
+<nav class="app-nav"><div class="in">
+  <a href="/panel/" class="brand">cala<span class="dot">.</span></a>
+  <div class="links">
+    <a href="/panel/">Clientes</a>
+    <a href="/mi-cala/" class="opt-hide">Mi Cala</a>
+    <button type="button" id="salir">Salir</button>
+  </div>
+</div></nav>
+
+<main class="app hidden" id="app">
+  <div id="sin-acceso" class="hidden">
+    <h1>Sin acceso</h1>
+    <p class="muted" style="margin-top:12px">Esta sección es solo para el equipo de Cala.</p>
+  </div>
+
+  <section id="vista-lista" class="hidden">
+    <div class="eyebrow">Panel del asesor</div>
+    <h1>Clientes</h1>
+    <div class="tabs" id="tabs">
+      <button type="button" data-f="todos" class="on">Todos</button>
+      <button type="button" data-f="completo">Diagnóstico completo</button>
+      <button type="button" data-f="curso">En curso</button>
+      <button type="button" data-f="sin">Sin empezar</button>
+    </div>
+    <table class="lista">
+      <thead><tr><th>Persona</th><th>Estado</th><th>Semáforo</th><th class="num">Ahorro / mes</th><th class="num opt-col">Registro</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+    <p class="muted" id="vacio" style="margin-top:18px;font-size:14px"></p>
+  </section>
+
+  <section id="vista-detalle" class="hidden"></section>
+</main>
+
+<script src="/assets/vendor/supabase-2.119.2.js"></script>
+<script src="/assets/cala-app.js"></script>
+<script src="/assets/cala-diagnostico.js"></script>
+<script>
+(async function () {
+  var s = await cala.exigirSesion();
+  if (!s) return;
+  document.getElementById('salir').addEventListener('click', cala.salir);
+  var $ = function (id) { return document.getElementById(id); };
+  var D = window.calaDiag;
+  var esc = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; };
+
+  var r = await cala.sb.rpc('soy_asesor');
+  $('app').classList.remove('hidden');
+  if (r.error || !r.data) { $('sin-acceso').classList.remove('hidden'); return; }
+
+  var res = await Promise.all([
+    cala.sb.from('perfiles').select('*').order('creado_at', { ascending: false }),
+    cala.sb.from('diagnosticos').select('*')
+  ]);
+  if (res[0].error || res[1].error) { $('vacio').textContent = 'No pudimos cargar los datos. Recargá la página.'; $('vista-lista').classList.remove('hidden'); return; }
+  var diags = {}; (res[1].data || []).forEach(function (d) { diags[d.user_id] = d; });
+  var personas = (res[0].data || []).map(function (p) { return { p: p, d: diags[p.id] || null }; });
+
+  function nombre(p) { return [p.nombre, p.apellido].filter(Boolean).join(' ') || p.email || 'Sin nombre'; }
+  function estadoDe(d) { return !d ? 'sin' : d.estado === 'completo' ? 'completo' : 'curso'; }
+  function fecha(t) { return t ? new Date(t).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; }
+  function chipSemaforo(c) {
+    if (!c || !c.semaforo || !(c.gastos > 0)) return '<span class="muted">–</span>';
+    return '<span class="chip"><i style="background:' + c.semaforo.color + '"></i>' + esc(c.semaforo.titulo) + '</span>';
+  }
+  function whatsapp(tel) {
+    var dig = String(tel || '').replace(/\D/g, '');
+    if (!dig) return null;
+    if (dig.indexOf('54') !== 0) dig = '549' + dig.replace(/^0/, '').replace(/^(\d{2,4})15/, '$1');
+    return 'https://wa.me/' + dig;
+  }
+
+  // ---------- Lista ----------
+  var filtro = 'todos';
+  function pintarLista() {
+    var tb = $('filas'); tb.innerHTML = '';
+    var lista = personas.filter(function (x) { return filtro === 'todos' || estadoDe(x.d) === filtro; });
+    lista.sort(function (a, b) {
+      var fa = (a.d && (a.d.completado_at || a.d.actualizado_at)) || a.p.creado_at, fb = (b.d && (b.d.completado_at || b.d.actualizado_at)) || b.p.creado_at;
+      return new Date(fb) - new Date(fa);
+    });
+    lista.forEach(function (x) {
+      var c = x.d ? D.calcular(x.d) : null, e = estadoDe(x.d);
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><b>' + esc(nombre(x.p)) + '</b><div class="muted" style="font-size:13px">' + esc(x.p.email || '') + '</div></td>' +
+        '<td>' + (e === 'completo' ? '<span class="pill ok">Completo · ' + fecha(x.d.completado_at) + '</span>' : e === 'curso' ? '<span class="pill">Paso ' + x.d.paso_actual + ' de 7</span>' : '<span class="pill">Sin empezar</span>') + '</td>' +
+        '<td>' + (e === 'completo' ? chipSemaforo(c) : '<span class="muted">–</span>') + '</td>' +
+        '<td class="num">' + (e === 'completo' && c && c.ingresos > 0 && c.gastos > 0 ? D.pesos(c.ahorro) + ' <span class="muted">(' + D.pct(c.tasa) + ')</span>' : '<span class="muted">–</span>') + '</td>' +
+        '<td class="num opt-col muted">' + fecha(x.p.creado_at) + '</td>';
+      tr.addEventListener('click', function () { history.pushState({}, '', '/panel/?id=' + x.p.id); mostrar(); });
+      tb.appendChild(tr);
+    });
+    $('vacio').textContent = lista.length ? '' : 'Todavía no hay personas en esta vista.';
+  }
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    filtro = b.dataset.f;
+    $('tabs').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    pintarLista();
+  });
+
+  // ---------- Detalle ----------
+  var SENTIMIENTO = { 1: 'Me angustia', 2: 'Me preocupa', 3: 'Más o menos', 4: 'Bastante bien', 5: 'Tranquilo/a' };
+  var TARJETA = { pago_total: 'Paga el total todos los meses', pago_parcial: 'A veces paga el mínimo o una parte', no_uso: 'No usa tarjeta de crédito' };
+  var RINDE = { si: 'Sí, generan rendimiento', no: 'No, están quietos', no_se: 'No sabe' };
+  function montoOrig(x) { return x ? (x.c === 'USD' ? 'US$ ' + cala.formatear(x.m) : '$ ' + cala.formatear(x.m)) : ''; }
+  function tablaDetalle(titulo, catalogo, obj) {
+    var h = '';
+    catalogo.forEach(function (g) {
+      var filas = g.items.filter(function (it) { return obj && obj[it.k] && Number(obj[it.k].m) > 0; });
+      if (!filas.length) return;
+      h += '<tr class="g"><td colspan="2">' + esc(g.g) + '</td></tr>';
+      filas.forEach(function (it) { h += '<tr><td>' + esc(it.t) + '</td><td>' + montoOrig(obj[it.k]) + '</td></tr>'; });
+    });
+    return '<h2 style="margin-top:24px">' + titulo + '</h2>' + (h ? '<table class="det-tabla">' + h + '</table>' : '<p class="muted">Sin datos.</p>');
+  }
+
+  function detalle(x) {
+    var p = x.p, d = x.d, v = $('vista-detalle');
+    var wa = whatsapp(p.telefono);
+    var h = '<a href="/panel/" class="textlink" id="volver" style="font-size:14px">← Volver a clientes</a>';
+    h += '<div class="det-head" style="margin-top:22px"><div><div class="eyebrow">Ficha del cliente</div><h1>' + esc(nombre(p)) + '</h1>' +
+      '<p class="muted" style="margin-top:6px">' + esc(p.email || '') + (p.telefono ? ' · ' + esc(p.telefono) : '') + ' · Registrado el ' + fecha(p.creado_at) + '</p></div>' +
+      '<div class="acciones">' + (wa ? '<a class="btn" target="_blank" rel="noopener" href="' + wa + '">Escribir por WhatsApp</a>' : '') +
+      (p.email ? '<a class="btn ghost" href="mailto:' + esc(p.email) + '">Mandar mail</a>' : '') + '</div></div>';
+
+    if (!d) { v.innerHTML = h + '<div class="panel"><p>Todavía no empezó el diagnóstico.</p></div>'; return; }
+    var a = D.analizar(d), c = a.calc;
+    if (d.estado !== 'completo') h += '<div class="msg" style="background:var(--bruma);margin-top:20px">Diagnóstico en curso: va por el paso ' + d.paso_actual + ' de 7. Los números pueden estar incompletos.</div>';
+
+    h += '<div class="panel"><div class="eyebrow">Lectura rápida</div><p class="lectura">' + esc(a.lectura) + '</p><p class="lectura" style="margin-top:10px">' + esc(a.conclusion) + '</p></div>';
+
+    h += '<div class="cols"><div class="panel"><h2>Indicadores del mes</h2><div class="kv" style="margin-top:14px">' +
+      '<span>Ingresos</span><b>' + D.pesos(c.ingresos) + '</b>' +
+      '<span>Gastos totales</span><b>' + D.pesos(c.gastos) + '</b>' +
+      '<span>Gastos fijos (incluye cuotas de tarjeta)</span><b>' + D.pesos(c.fijos) + '</b>' +
+      '<span>Gastos variables</span><b>' + D.pesos(c.variables) + '</b>' +
+      '<span>Ahorro del mes</span><b>' + D.pesos(c.ahorro) + '</b>' +
+      '<span>Tasa de ahorro</span><b>' + D.pct(c.tasa) + '</b>' +
+      '<span>Peso de gastos fijos sobre ingreso</span><b>' + D.pct(c.pctFijosIngresos) + '</b>' +
+      '<span>Peso de gastos variables sobre ingreso</span><b>' + D.pct(c.ingresos ? c.variables / c.ingresos : null) + '</b>' +
+      '<span>Dólar usado</span><b>$ ' + cala.formatear(c.dolar) + '</b></div></div>';
+    h += '<div class="panel"><h2>Banderas para la sesión</h2><ul class="clean flags" style="margin-top:10px">' +
+      a.banderas.map(function (b) { return '<li class="' + (b.on ? (b.grave ? 'on grave' : 'on') : 'off') + '"><span class="ic">' + (b.on ? '!' : '✓') + '</span>' + esc(b.t) + (b.on ? '' : ' <span class="muted">— no</span>') + '</li>'; }).join('') +
+      '</ul></div></div>';
+
+    h += '<div class="cols"><div class="panel"><h2>Su foto</h2><div id="foto" style="margin-top:12px"></div></div>';
+    h += '<div class="panel"><h2>Fondo de emergencia</h2><div class="kv" style="margin-top:14px">' +
+      '<span>Ahorros (pesos)</span><b>' + D.pesos(Number(d.ahorro_ars) || 0) + '</b>' +
+      '<span>Ahorros (dólares)</span><b>US$ ' + cala.formatear(d.ahorro_usd || 0) + '</b>' +
+      '<span>Total en pesos</span><b>' + D.pesos(c.ahorros) + '</b>' +
+      '<span>Meta (' + a.mesesMeta + ' meses' + (c.fondoMeses ? '' : ', por defecto') + ')</span><b>' + D.pesos(a.objetivoFondo) + '</b>' +
+      '<span>Cubre</span><b>' + (c.mesesCubiertos === null ? '–' : (Math.floor(c.mesesCubiertos * 10) / 10).toLocaleString('es-AR') + ' meses') + '</b>' +
+      '<span>¿Sus ahorros rinden?</span><b>' + esc(RINDE[d.ahorro_rinde] || '–') + '</b></div>';
+    h += '<h2 style="margin-top:26px">Mayores gastos variables</h2><table class="det-tabla">' +
+      (a.topVariables.slice(0, 5).map(function (t) { return '<tr><td>' + esc(t.t) + '</td><td>' + D.pesos(t.v) + ' <span class="muted">· ' + D.pct(c.variables ? t.v / c.variables : 0) + '</span></td></tr>'; }).join('') || '<tr><td class="muted">Sin datos</td><td></td></tr>') + '</table>';
+    h += '<h2 style="margin-top:26px">Mayores gastos fijos</h2><table class="det-tabla">' +
+      (a.topFijos.slice(0, 5).map(function (t) { return '<tr><td>' + esc(t.t) + '</td><td>' + D.pesos(t.v) + '</td></tr>'; }).join('') || '<tr><td class="muted">Sin datos</td><td></td></tr>') + '</table></div></div>';
+
+    var de = d.deudas || {};
+    h += '<div class="cols"><div class="panel"><h2>Objetivos</h2>';
+    if (!a.objetivos.length) h += '<p class="muted">No cargó objetivos.</p>';
+    else h += '<ul class="clean" style="margin-top:8px">' + a.objetivos.map(function (o) {
+      var extra = [];
+      if (o.monto) extra.push((o.moneda === 'USD' ? 'US$ ' : '$ ') + cala.formatear(o.monto));
+      if (o.fechaTexto) extra.push('para ' + o.fechaTexto);
+      var viab = o.porMes ? '<div style="font-size:13.5px;margin-top:4px">Necesita ahorrar <b>' + D.pesos(o.porMes) + '/mes</b> durante ' + o.meses + ' meses. ' +
+        (o.alcanza ? '<span style="color:var(--ok)">Hoy le alcanza con su capacidad de ahorro.</span>' : '<span style="color:var(--error)">Hoy no le alcanza con su capacidad de ahorro.</span>') + '</div>' : '';
+      return '<li><b>' + esc(o.que) + '</b><div class="muted" style="font-size:13.5px">' + esc(extra.join(' · ')) + '</div>' + viab + '</li>';
+    }).join('') + '</ul>';
+    h += '</div><div class="panel"><h2>Deudas</h2><div class="kv" style="margin-top:14px">' +
+      '<span>Tarjeta</span><b>' + esc(TARJETA[de.tarjeta] || '–') + '</b>' +
+      '<span>Saldo de tarjeta arrastrado</span><b>' + (montoOrig(de.tarjeta_saldo) || '–') + '</b>' +
+      '<span>Cuotas de tarjeta por mes</span><b>' + (montoOrig(de.cuotas_tarjeta) || '–') + '</b>' +
+      '<span>Saldo de préstamos</span><b>' + (montoOrig(de.prestamo_saldo) || '–') + '</b></div>' +
+      '<h2 style="margin-top:26px">Perfil</h2><div class="kv" style="margin-top:14px">' +
+      '<span>Edad</span><b>' + esc(d.edad_rango || '–') + '</b>' +
+      '<span>Ocupación</span><b>' + esc(d.ocupacion || '–') + '</b>' +
+      '<span>Convive</span><b>' + esc(d.convivencia || '–') + '</b>' +
+      '<span>Personas a cargo</span><b>' + (d.personas_a_cargo == null ? '–' : d.personas_a_cargo) + '</b>' +
+      '<span>Ingresos</span><b>' + esc({ fijo: 'Fijos', variable: 'Variables', mixto: 'Fijos y variables' }[d.ingreso_tipo] || '–') + '</b>' +
+      '<span>Cómo se siente con su plata</span><b>' + esc(SENTIMIENTO[d.sentimiento] || '–') + '</b>' +
+      '<span>Cómo nos conoció</span><b>' + esc(d.como_nos_conociste || '–') + '</b></div>' +
+      (d.preocupacion ? '<h2 style="margin-top:26px">Lo que más le preocupa</h2><p style="margin-top:8px;font-size:15px">' + esc(d.preocupacion) + '</p>' : '') +
+      '</div></div>';
+
+    var ING = [{ g: 'Ingresos', items: D.INGRESOS }];
+    h += '<div class="panel"><details class="todo"><summary>Ver todo lo que cargó (montos en la moneda original)</summary>' +
+      tablaDetalle('Ingresos', ING, d.ingresos) + tablaDetalle('Gastos fijos', D.FIJOS, d.gastos_fijos) + tablaDetalle('Gastos variables', D.VARIABLES, d.gastos_variables) +
+      '</details></div>';
+
+    v.innerHTML = h;
+    D.render($('foto'), c, { sinTitulo: true });
+    $('volver').addEventListener('click', function (e) { e.preventDefault(); history.pushState({}, '', '/panel/'); mostrar(); });
+  }
+
+  function mostrar() {
+    var id = new URLSearchParams(location.search).get('id');
+    var x = id && personas.find(function (y) { return y.p.id === id; });
+    $('vista-lista').classList.toggle('hidden', !!x);
+    $('vista-detalle').classList.toggle('hidden', !x);
+    if (x) detalle(x); else pintarLista();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('popstate', mostrar);
+  mostrar();
+})();
+</script>
+</body>
+</html>
