@@ -33,14 +33,28 @@
 
   <!-- Diagnóstico completo -->
   <section class="hidden" id="completo">
+    <div id="msg-cierre" class="msg ok hidden" role="status" style="margin-top:24px"></div>
+    <div class="panel dark hidden" id="cierre-pendiente">
+      <h2 id="cp-titulo">Tu cierre del mes está pendiente</h2>
+      <p style="opacity:.86;max-width:56ch;margin-bottom:20px">Cargá cómo te fue en el mes para ver tu evolución. Te dejamos los números del mes anterior: solo cambiás lo que se movió.</p>
+      <a href="/mi-cala/cierre/" class="btn" id="cp-btn">Hacer mi cierre</a>
+    </div>
+    <div class="panel" id="evolucion">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2>Tu evolución</h2><a href="/mi-cala/cierre/" class="textlink hidden" id="evo-cargar" style="font-size:14px">Cargar o editar un cierre</a></div>
+      <div id="evo-vacio" class="hidden">
+        <p style="max-width:60ch;margin:6px 0 18px">Tu diagnóstico es la foto de hoy. Cada mes hacés un cierre corto (ingresos, gastos, tarjeta y ahorros) y acá vas a ver cómo cambia tu Índice CALA, cuánto ahorrás y cómo crece tu fondo de emergencia.</p>
+        <a href="/mi-cala/cierre/" class="btn">Hacer mi primer cierre</a>
+      </div>
+      <div id="evo-cont" style="margin-top:10px"></div>
+    </div>
     <div class="panel">
       <h2>Tu Índice CALA</h2>
       <p class="muted" style="font-size:14px;margin-bottom:22px">Un número de 0 a 100 que resume tu salud financiera a partir de cuatro pilares. Abajo te mostramos cómo llegamos a tu número.</p>
       <div id="panel-indice"></div>
     </div>
     <div class="panel">
-      <h2>Tu foto de hoy</h2>
-      <p class="muted" style="font-size:14px;margin-bottom:20px">Una estimación con lo que cargaste. En la charla la repasamos juntos.</p>
+      <h2 id="foto-titulo">Tu foto de hoy</h2>
+      <p class="muted" style="font-size:14px;margin-bottom:20px" id="foto-sub">Una estimación con lo que cargaste. En la charla la repasamos juntos.</p>
       <div id="panel-foto" style="max-width:560px"></div>
     </div>
     <div class="grid2">
@@ -74,6 +88,7 @@
         <div class="field"><label for="d-email">Mail</label><input type="email" id="d-email" disabled></div>
         <div class="field"><label for="d-telefono">WhatsApp</label><input type="tel" id="d-telefono" maxlength="30" autocomplete="tel" placeholder="11 2345 6789"></div>
       </div>
+      <label class="check" style="margin-top:4px"><input type="checkbox" id="d-recordatorios"> <span>Quiero recibir por mail el recordatorio para hacer mi cierre del mes (el día 1 y, si no lo hice, el día 5).</span></label>
       <button type="submit" class="btn ghost" id="guardar-datos">Guardar cambios</button>
     </form>
     <p class="muted" style="font-size:13px;margin-top:22px">¿Querés darte de baja o que borremos tus datos? Escribinos a hola@somoscala.lat.</p>
@@ -83,6 +98,7 @@
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js"></script>
 <script src="/assets/cala-diagnostico.js"></script>
+<script src="/assets/cala-evolucion.js"></script>
 <script>
 (async function () {
   var s = await cala.exigirSesion();
@@ -92,17 +108,22 @@
 
   var uid = s.user.id;
   var res = await Promise.all([
-    cala.sb.from('perfiles').select('nombre, apellido, telefono').eq('id', uid).maybeSingle(),
-    cala.sb.from('diagnosticos').select('*').eq('user_id', uid).maybeSingle()
+    cala.sb.from('perfiles').select('nombre, apellido, telefono, recordatorios').eq('id', uid).maybeSingle(),
+    cala.sb.from('diagnosticos').select('*').eq('user_id', uid).maybeSingle(),
+    cala.sb.from('cierres').select('*').eq('user_id', uid).order('periodo', { ascending: true }),
+    cala.sb.from('ipc').select('periodo, indice')
   ]);
   var perfil = res[0].data || {};
   var diag = res[1].data;
+  var cierres = res[2].data || [], ipc = res[3].data || [];
+  var E = window.calaEvo;
 
   document.getElementById('saludo').textContent = perfil.nombre ? 'Hola, ' + perfil.nombre + '.' : 'Hola.';
   document.getElementById('d-nombre').value = perfil.nombre || '';
   document.getElementById('d-apellido').value = perfil.apellido || '';
   document.getElementById('d-telefono').value = perfil.telefono || '';
   document.getElementById('d-email').value = s.user.email || '';
+  document.getElementById('d-recordatorios').checked = perfil.recordatorios !== false;
 
   var TOTAL_PASOS = 7;
   if (!diag || diag.estado !== 'completo') {
@@ -117,14 +138,43 @@
     }
   } else {
     document.getElementById('completo').classList.remove('hidden');
-    var c = calaDiag.calcular(diag);
+    // Lo último que cargó: el cierre más reciente o, si no hay, el diagnóstico
+    var ultimo = cierres.length ? cierres[cierres.length - 1] : null;
+    var actual = E.combinar(diag, ultimo);
+    var c = calaDiag.calcular(actual);
     calaDiag.render(document.getElementById('panel-foto'), c, { sinTitulo: true });
-    calaDiag.renderIndice(document.getElementById('panel-indice'), calaDiag.indiceCala(diag));
+    calaDiag.renderIndice(document.getElementById('panel-indice'), calaDiag.indiceCala(actual));
+    if (ultimo) {
+      document.getElementById('foto-titulo').textContent = 'Tu foto de ' + E.periodoTexto(ultimo.periodo, false);
+      document.getElementById('foto-sub').textContent = 'Con lo que cargaste en tu último cierre.';
+    }
+
+    // Evolución y cierre pendiente
+    var anterior = E.mesAnterior(new Date());
+    var hechoAnterior = cierres.some(function (x) { return x.periodo === anterior; });
+    var diagDelMes = E.periodoDe(diag.completado_at || new Date()) >= E.periodoDe(new Date());
+    if (!hechoAnterior && !diagDelMes) {
+      document.getElementById('cierre-pendiente').classList.remove('hidden');
+      document.getElementById('cp-titulo').textContent = 'Tu cierre de ' + E.periodoTexto(anterior, false) + ' está pendiente';
+      document.getElementById('cp-btn').href = '/mi-cala/cierre/?periodo=' + anterior.slice(0, 7);
+      document.getElementById('cp-btn').textContent = 'Cerrar ' + E.periodoTexto(anterior, false);
+    }
+    if (cierres.length) {
+      document.getElementById('evo-cargar').classList.remove('hidden');
+      E.render(document.getElementById('evo-cont'), diag, cierres, ipc, { editable: true });
+    } else {
+      document.getElementById('evo-vacio').classList.remove('hidden');
+    }
+    var ok = new URLSearchParams(location.search).get('cierre');
+    if (ok && /^\d{4}-\d{2}$/.test(ok)) {
+      cala.mostrar(document.getElementById('msg-cierre'), 'ok', 'Guardamos tu cierre de ' + E.periodoTexto(ok + '-01', false) + '. Abajo ves cómo vas.');
+      setTimeout(function () { var ev = document.getElementById('evolucion'); if (ev) ev.scrollIntoView({ behavior: 'smooth' }); }, 120);
+    }
 
     var ah = document.getElementById('s-ahorros');
     var items = [];
-    items.push('En pesos: <b>' + cala.pesos(diag.ahorro_ars) + '</b>');
-    items.push('En dólares: <b>US$ ' + cala.formatear(diag.ahorro_usd || 0) + '</b>');
+    items.push('En pesos: <b>' + cala.pesos(actual.ahorro_ars) + '</b>');
+    items.push('En dólares: <b>US$ ' + cala.formatear(actual.ahorro_usd || 0) + '</b>');
     if (c.mesesCubiertos !== null) {
       var m = c.mesesCubiertos;
       items.push('Tus ahorros cubren <b>' + (m < 1 ? 'menos de 1 mes' : (Math.floor(m * 10) / 10).toLocaleString('es-AR') + ' meses') + '</b> de gastos' +
@@ -158,7 +208,8 @@
     var r = await cala.sb.from('perfiles').update({
       nombre: document.getElementById('d-nombre').value.trim() || null,
       apellido: document.getElementById('d-apellido').value.trim() || null,
-      telefono: document.getElementById('d-telefono').value.trim() || null
+      telefono: document.getElementById('d-telefono').value.trim() || null,
+      recordatorios: document.getElementById('d-recordatorios').checked
     }).eq('id', uid);
     cala.ocupado(btn, false);
     if (r.error) cala.mostrar(msg, 'error', cala.traducirError(r.error));

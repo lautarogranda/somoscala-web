@@ -38,6 +38,11 @@ table.lista{width:100%;border-collapse:collapse;background:var(--fbfa);border:1p
 .det-tabla tr.g td{font-weight:700;padding-top:14px;border-top:0}
 details.todo summary{cursor:pointer;font-weight:600}
 @media(max-width:860px){.cols{grid-template-columns:1fr}.lista .opt-col{display:none}}
+.cartera{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.cartera .stat .v{font-size:24px}.cartera .stat .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.delta{font-size:12.5px;font-weight:700;margin-left:6px}.delta.up{color:#2f6b3b}.delta.down{color:#A4513B}
+.plan-sel{display:flex;align-items:center;gap:8px;font-size:13.5px}.plan-sel select{width:auto;padding:9px 34px 9px 12px;font-size:14px}
+@media(max-width:860px){.cartera{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -59,14 +64,16 @@ details.todo summary{cursor:pointer;font-weight:600}
   <section id="vista-lista" class="hidden">
     <div class="eyebrow">Panel del asesor</div>
     <h1>Clientes</h1>
+    <div class="cartera" id="cartera"></div>
     <div class="tabs" id="tabs">
       <button type="button" data-f="todos" class="on">Todos</button>
       <button type="button" data-f="completo">Diagnóstico completo</button>
+      <button type="button" data-f="sincierre" id="tab-sincierre">Sin cierre del mes</button>
       <button type="button" data-f="curso">En curso</button>
       <button type="button" data-f="sin">Sin empezar</button>
     </div>
     <table class="lista">
-      <thead><tr><th>Persona</th><th>Estado</th><th>Índice CALA</th><th class="num">Ahorro / mes</th><th class="num opt-col">Registro</th></tr></thead>
+      <thead><tr><th>Persona</th><th>Estado</th><th class="opt-col">Plan</th><th>Índice CALA</th><th class="opt-col">Último cierre</th><th class="num">Ahorro / mes</th><th class="num opt-col">Registro</th></tr></thead>
       <tbody id="filas"></tbody>
     </table>
     <p class="muted" id="vacio" style="margin-top:18px;font-size:14px"></p>
@@ -78,6 +85,7 @@ details.todo summary{cursor:pointer;font-weight:600}
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js"></script>
 <script src="/assets/cala-diagnostico.js"></script>
+<script src="/assets/cala-evolucion.js"></script>
 <script>
 (async function () {
   var s = await cala.exigirSesion();
@@ -93,23 +101,54 @@ details.todo summary{cursor:pointer;font-weight:600}
 
   var res = await Promise.all([
     cala.sb.from('perfiles').select('*').order('creado_at', { ascending: false }),
-    cala.sb.from('diagnosticos').select('*')
+    cala.sb.from('diagnosticos').select('*'),
+    cala.sb.from('cierres').select('*').order('periodo', { ascending: true }),
+    cala.sb.from('ipc').select('periodo, indice')
   ]);
-  if (res[0].error || res[1].error) { $('vacio').textContent = 'No pudimos cargar los datos. Recargá la página.'; $('vista-lista').classList.remove('hidden'); return; }
+  if (res[0].error || res[1].error || res[2].error) { $('vacio').textContent = 'No pudimos cargar los datos. Recargá la página.'; $('vista-lista').classList.remove('hidden'); return; }
   var diags = {}; (res[1].data || []).forEach(function (d) { diags[d.user_id] = d; });
-  var personas = (res[0].data || []).map(function (p) { return { p: p, d: diags[p.id] || null }; });
+  var E = window.calaEvo, ipc = res[3].data || [];
+  var cierresDe = {}; (res[2].data || []).forEach(function (c) { (cierresDe[c.user_id] = cierresDe[c.user_id] || []).push(c); });
+  var personas = (res[0].data || []).map(function (p) { return { p: p, d: diags[p.id] || null, cs: cierresDe[p.id] || [] }; });
+  var ANTERIOR = E.mesAnterior(new Date()), HOY = E.periodoDe(new Date());
+  var PLANES = { esencial: 'Esencial', acompanamiento: 'Acompañamiento', hogar: 'Hogar' };
+  $('tab-sincierre').textContent = 'Sin cierre de ' + E.periodoTexto(ANTERIOR, false);
+  // Serie de cada persona con diagnóstico completo (inicio + cierres)
+  personas.forEach(function (x) { x.serie = x.d && x.d.estado === 'completo' ? E.serie(x.d, x.cs, ipc) : null; });
+  function debeCierre(x) { return x.d && x.d.estado === 'completo' && E.periodoDe(x.d.completado_at || new Date()) < HOY && !x.cs.some(function (c) { return c.periodo === ANTERIOR; }); }
 
   function nombre(p) { return [p.nombre, p.apellido].filter(Boolean).join(' ') || p.email || 'Sin nombre'; }
   function estadoDe(d) { return !d ? 'sin' : d.estado === 'completo' ? 'completo' : 'curso'; }
+  function pintarCartera() {
+    var activos = personas.filter(function (x) { return x.serie; });
+    var deben = activos.filter(debeCierre), conCierres = activos.filter(function (x) { return x.serie.length > 1; });
+    var debenMes = activos.filter(function (x) { return E.periodoDe(x.d.completado_at || new Date()) < HOY; });
+    var prom = conCierres.length ? conCierres.reduce(function (t, x) { var a = x.serie[0].indice, b = x.serie[x.serie.length - 1].indice; return t + ((b || 0) - (a || 0)); }, 0) / conCierres.length : null;
+    var veinte = activos.filter(function (x) { var u = x.serie[x.serie.length - 1]; return u.tasa !== null && u.tasa >= 0.2; }).length;
+    var st = function (k, v, sub) { return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + sub + '</div></div>'; };
+    $('cartera').innerHTML =
+      st('Con diagnóstico completo', activos.length, personas.length + ' personas registradas') +
+      st('Cierre de ' + E.periodoTexto(ANTERIOR, false), debenMes.length ? (debenMes.length - deben.length) + ' de ' + debenMes.length : '–', deben.length ? deben.length + ' sin cargar' : 'todos al día') +
+      st('Índice: cambio promedio', prom === null ? '–' : (prom > 0 ? '+' : '') + (Math.round(prom * 10) / 10).toLocaleString('es-AR'), conCierres.length ? 'desde el inicio, ' + conCierres.length + ' con cierres' : 'todavía no hay cierres') +
+      st('Ahorran 20% o más', activos.length ? Math.round(veinte / activos.length * 100) + '%' : '–', 'según su último dato');
+  }
+  function chipUltimo(x) {
+    if (!x.serie || x.serie.length < 2) return x.serie ? (debeCierre(x) ? '<span class="pill">Debe ' + E.periodoCorto(ANTERIOR) + '</span>' : '<span class="muted">Sin cierres</span>') : '<span class="muted">–</span>';
+    var u = x.serie[x.serie.length - 1];
+    return E.periodoTexto(u.periodo, false) + (debeCierre(x) ? ' <span class="pill">Debe ' + E.periodoCorto(ANTERIOR) + '</span>' : '');
+  }
   function fecha(t) { return t ? new Date(t).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; }
   function chipSemaforo(c) {
     if (!c || !c.semaforo || !(c.gastos > 0)) return '<span class="muted">–</span>';
     return '<span class="chip"><i style="background:' + c.semaforo.color + '"></i>' + esc(c.semaforo.titulo) + '</span>';
   }
-  function chipIndice(d) {
-    var ix = D.indiceCala(d);
-    if (ix.total === null) return '<span class="muted">–</span>';
-    return '<span class="chip"><i style="background:' + ix.banda.color + '"></i>' + ix.total + ' · ' + esc(ix.banda.nombre.replace(' salud financiera', '')) + '</span>';
+  function chipIndice(x) {
+    var se = x.serie; if (!se) return '<span class="muted">–</span>';
+    var u = se[se.length - 1], i0 = se[0];
+    if (u.indice === null || u.indice === undefined) return '<span class="muted">–</span>';
+    var dl = se.length > 1 && i0.indice != null ? u.indice - i0.indice : null;
+    return '<span class="chip"><i style="background:' + (u.color || '#8A8576') + '"></i>' + u.indice + ' · ' + esc(String(u.banda || '').replace(' salud financiera', '')) + '</span>' +
+      (dl !== null && dl !== 0 ? '<span class="delta ' + (dl > 0 ? 'up' : 'down') + '">' + (dl > 0 ? '▲ +' : '▼ ') + dl + '</span>' : '');
   }
   function whatsapp(tel) {
     var dig = String(tel || '').replace(/\D/g, '');
@@ -122,18 +161,21 @@ details.todo summary{cursor:pointer;font-weight:600}
   var filtro = 'todos';
   function pintarLista() {
     var tb = $('filas'); tb.innerHTML = '';
-    var lista = personas.filter(function (x) { return filtro === 'todos' || estadoDe(x.d) === filtro; });
+    pintarCartera();
+    var lista = personas.filter(function (x) { return filtro === 'todos' || (filtro === 'sincierre' ? debeCierre(x) : estadoDe(x.d) === filtro); });
     lista.sort(function (a, b) {
       var fa = (a.d && (a.d.completado_at || a.d.actualizado_at)) || a.p.creado_at, fb = (b.d && (b.d.completado_at || b.d.actualizado_at)) || b.p.creado_at;
       return new Date(fb) - new Date(fa);
     });
     lista.forEach(function (x) {
-      var c = x.d ? D.calcular(x.d) : null, e = estadoDe(x.d);
+      var e = estadoDe(x.d), u = x.serie ? x.serie[x.serie.length - 1] : null;
       var tr = document.createElement('tr');
       tr.innerHTML = '<td><b>' + esc(nombre(x.p)) + '</b><div class="muted" style="font-size:13px">' + esc(x.p.email || '') + '</div></td>' +
         '<td>' + (e === 'completo' ? '<span class="pill ok">Completo · ' + fecha(x.d.completado_at) + '</span>' : e === 'curso' ? '<span class="pill">Paso ' + x.d.paso_actual + ' de 7</span>' : '<span class="pill">Sin empezar</span>') + '</td>' +
-        '<td>' + (e === 'completo' ? chipIndice(x.d) : '<span class="muted">–</span>') + '</td>' +
-        '<td class="num">' + (e === 'completo' && c && c.ingresos > 0 && c.gastos > 0 ? D.pesos(c.ahorro) + ' <span class="muted">(' + D.pct(c.tasa) + ')</span>' : '<span class="muted">–</span>') + '</td>' +
+        '<td class="opt-col">' + (x.p.plan ? esc(PLANES[x.p.plan]) : '<span class="muted">–</span>') + '</td>' +
+        '<td>' + chipIndice(x) + '</td>' +
+        '<td class="opt-col">' + chipUltimo(x) + '</td>' +
+        '<td class="num">' + (u && u.ingresos > 0 && u.gastos > 0 ? D.pesos(u.ahorro) + ' <span class="muted">(' + D.pct(u.tasa) + ')</span>' : '<span class="muted">–</span>') + '</td>' +
         '<td class="num opt-col muted">' + fecha(x.p.creado_at) + '</td>';
       tr.addEventListener('click', function () { history.pushState({}, '', '/panel/?id=' + x.p.id); mostrar(); });
       tb.appendChild(tr);
@@ -169,15 +211,22 @@ details.todo summary{cursor:pointer;font-weight:600}
     var h = '<a href="/panel/" class="textlink" id="volver" style="font-size:14px">← Volver a clientes</a>';
     h += '<div class="det-head" style="margin-top:22px"><div><div class="eyebrow">Ficha del cliente</div><h1>' + esc(nombre(p)) + '</h1>' +
       '<p class="muted" style="margin-top:6px">' + esc(p.email || '') + (p.telefono ? ' · ' + esc(p.telefono) : '') + ' · Registrado el ' + fecha(p.creado_at) + '</p></div>' +
-      '<div class="acciones">' + (wa ? '<a class="btn" target="_blank" rel="noopener" href="' + wa + '">Escribir por WhatsApp</a>' : '') +
+      '<div class="acciones"><label class="plan-sel">Plan <select id="plan"><option value="">Sin plan</option>' +
+      Object.keys(PLANES).map(function (k) { return '<option value="' + k + '"' + (p.plan === k ? ' selected' : '') + '>' + PLANES[k] + '</option>'; }).join('') + '</select></label>' +
+      (wa ? '<a class="btn" target="_blank" rel="noopener" href="' + wa + '">Escribir por WhatsApp</a>' : '') +
       (p.email ? '<a class="btn ghost" href="mailto:' + esc(p.email) + '">Mandar mail</a>' : '') + '</div></div>';
 
-    if (!d) { v.innerHTML = h + '<div class="panel"><p>Todavía no empezó el diagnóstico.</p></div>'; return; }
+    if (!d) { v.innerHTML = h + '<div class="panel"><p>Todavía no empezó el diagnóstico.</p></div>'; conectarPlan(x); return; }
     var a = D.analizar(d), c = a.calc;
     if (d.estado !== 'completo') h += '<div class="msg" style="background:var(--bruma);margin-top:20px">Diagnóstico en curso: va por el paso ' + d.paso_actual + ' de 7. Los números pueden estar incompletos.</div>';
 
     var ix = a.indice;
-    h += '<div class="panel"><div class="eyebrow">Conclusión</div>' +
+    if (d.estado === 'completo') {
+      h += '<div class="panel"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2>Evolución</h2>' +
+        (debeCierre(x) ? '<span class="pill">No cargó el cierre de ' + E.periodoTexto(ANTERIOR, false) + '</span>' : '') + '</div>' +
+        (x.cs.length ? '<div id="evo" style="margin-top:10px"></div>' : '<p class="muted" style="margin-top:6px">Todavía no cargó ningún cierre mensual. Lo de abajo es su diagnóstico inicial.</p>') + '</div>';
+    }
+    h += '<div class="panel"><div class="eyebrow">Conclusión del diagnóstico inicial</div>' +
       (ix.total !== null ? '<p style="margin:6px 0 4px"><span class="chip" style="font-size:15px"><i style="background:' + ix.banda.color + '"></i>Índice CALA ' + ix.total + '/100 · ' + esc(ix.banda.nombre) + '</span></p>' : '') +
       '<p class="lectura">' + esc(a.conclusion) + '</p><p class="lectura muted" style="margin-top:10px;font-size:14.5px">' + esc(a.lectura) + '</p></div>';
     h += '<div class="cols"><div class="panel"><h2>Puntos de mejora</h2>' +
@@ -248,9 +297,22 @@ details.todo summary{cursor:pointer;font-weight:600}
       '</details></div>';
 
     v.innerHTML = h;
+    if ($('evo')) E.render($('evo'), d, x.cs, ipc, { asesor: true });
+    conectarPlan(x);
     D.render($('foto'), c, { sinTitulo: true });
     D.renderIndice($('indice'), a.indice);
     $('volver').addEventListener('click', function (e) { e.preventDefault(); history.pushState({}, '', '/panel/'); mostrar(); });
+  }
+
+  function conectarPlan(x) {
+    var sel = $('plan'); if (!sel) return;
+    sel.addEventListener('change', async function () {
+      sel.disabled = true;
+      var r = await cala.sb.rpc('asignar_plan', { p_user: x.p.id, p_plan: sel.value || null });
+      sel.disabled = false;
+      if (r.error) { alert('No pudimos guardar el plan. Probá de nuevo.'); sel.value = x.p.plan || ''; return; }
+      x.p.plan = sel.value || null;
+    });
   }
 
   function mostrar() {
