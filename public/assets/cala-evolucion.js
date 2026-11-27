@@ -413,38 +413,52 @@
   function mesDesdeHoy(n) { var f = new Date(); f.setDate(1); f.setMonth(f.getMonth() + n); return f; }
   function mesTxt(f, corto) { var t = MESES[f.getMonth()]; return (corto ? t.slice(0, 3) : t) + ' ' + (corto ? String(f.getFullYear()).slice(2) : f.getFullYear()); }
   function graficoProyeccion(obj, r, o) {
-    var W = o.W || 640, H = 230, L = 52, R = 18, T = 18, B = 30, w = W - L - R, h = H - T - B;
+    var W = o.W || 640, H = 262, L = 52, R = 18, T = 48, B = 30, w = W - L - R, h = H - T - B;
+    var col = o.color || COLOR.linea;
     var plazo = D.mesesHasta(obj.fecha);
-    var horizonte = Math.max(r.meses != null && r.alcanza ? r.meses + 2 : 0, plazo != null && plazo > 0 ? plazo + 1 : 0, 6);
+    var llega = r.alcanza && r.meses > 0 ? r.meses : null;
+    var horizonte = Math.max(llega != null ? llega + 2 : 0, plazo != null && plazo > 0 ? plazo + 1 : 0, 6);
     horizonte = Math.min(horizonte, MAX_MESES);
     var max = Math.max(r.meta, r.inicio) * 1.15;
     var x = function (m) { return L + m / horizonte * w; }, y = function (v) { return T + h - Math.max(0, Math.min(v, max)) / max * h; };
     var mon = obj.moneda === 'USD' ? 'US$ ' : '$ ', fmt = function (v) { return mon + compacto(v); };
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="' + ESC('Proyección de ahorro hacia ' + obj.que) + '" style="display:block;overflow:visible">';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="' + ESC('Proyección de ahorro hacia ' + obj.que + (llega != null ? ': llega en ' + mesTxt(mesDesdeHoy(llega)) : '')) + '" style="display:block;overflow:visible;font-variant-numeric:tabular-nums">';
     [0, 0.5, 1].forEach(function (k) { var v = max * k; s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + COLOR.grid + '"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="' + COLOR.texto + '">' + ESC(compacto(v)) + '</text>'; });
-    // meta
-    s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(r.meta) + '" y2="' + y(r.meta) + '" stroke="' + COLOR.tinta + '" stroke-width="1.2" stroke-dasharray="5 4"/>' +
-      '<text x="' + (L + 4) + '" y="' + (y(r.meta) - 6) + '" font-size="11.5" font-weight="600" fill="' + COLOR.tinta + '">Meta: ' + ESC(mon + Math.round(r.meta).toLocaleString('es-AR')) + '</text>';
-    // fecha elegida
+    // Línea de la meta
+    s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(r.meta) + '" y2="' + y(r.meta) + '" stroke="' + COLOR.tinta + '" stroke-width="1.2" stroke-dasharray="5 4" opacity=".75"/>' +
+      '<text x="' + (L + 4) + '" y="' + (y(r.meta) - 7) + '" font-size="11.5" font-weight="600" fill="' + COLOR.tinta + '">Meta: ' + ESC(mon + Math.round(r.meta).toLocaleString('es-AR')) + '</text>';
+    // Fecha que eligió (si entra en el gráfico): línea punteada arcilla, etiqueta abajo
     if (plazo != null && plazo > 0 && plazo <= horizonte) {
-      s += '<line x1="' + x(plazo) + '" x2="' + x(plazo) + '" y1="' + T + '" y2="' + (T + h) + '" stroke="#B58B73" stroke-width="1.2" stroke-dasharray="3 3"/>' +
-        '<text x="' + (x(plazo) - 4) + '" y="' + (T + h - 6) + '" text-anchor="end" font-size="11" fill="#9a6f57">tu fecha</text>';
+      var px = x(plazo), izq = llega != null && Math.abs(px - x(llega)) < 70 && px < x(llega);
+      s += '<line x1="' + px + '" x2="' + px + '" y1="' + (T - 4) + '" y2="' + (T + h) + '" stroke="#B58B73" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+        '<text x="' + (izq ? px - 5 : px + 5) + '" y="' + (T + h - 7) + '" text-anchor="' + (izq ? 'end' : 'start') + '" font-size="11" fill="#9a6f57">' + (px + 70 > L + w && !izq ? '' : '') + 'tu fecha</text>';
     }
-    // eje x: etiquetas cada k meses
+    // Eje x: meses (se ocultan los que chocan con el mes de llegada)
     var paso = horizonte <= 12 ? 2 : horizonte <= 24 ? 4 : horizonte <= 48 ? 6 : 12;
-    for (var m = 0; m <= horizonte; m += paso) s += '<text x="' + x(m) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="' + COLOR.texto + '">' + (m === 0 ? 'hoy' : ESC(mesTxt(mesDesdeHoy(m), true))) + '</text>';
+    for (var m = 0; m <= horizonte; m += paso) {
+      if (llega != null && m !== 0 && Math.abs(x(m) - x(llega)) < 34) continue;
+      s += '<text x="' + x(m) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="' + COLOR.texto + '">' + (m === 0 ? 'hoy' : ESC(mesTxt(mesDesdeHoy(m), true))) + '</text>';
+    }
     s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + (T + h) + '" y2="' + (T + h) + '" stroke="' + COLOR.base + '"/>';
-    // línea del escenario
+    // Línea del escenario + área suave
     var fin = r.alcanza ? Math.min(r.meses, horizonte) : horizonte;
     var area = 'M' + x(0) + ' ' + (T + h), linea = '';
     for (var i = 0; i <= fin; i++) { var v = r.inicio + Math.max(0, r.mensual) * i; if (r.alcanza && i === fin) v = Math.max(v, r.meta); linea += (i ? 'L' : 'M') + x(i) + ' ' + y(v); area += 'L' + x(i) + ' ' + y(v); }
     area += 'L' + x(fin) + ' ' + (T + h) + 'Z';
-    s += '<path d="' + area + '" fill="' + (o.color || COLOR.linea) + '" opacity=".08"/><path d="' + linea + '" fill="none" stroke="' + (o.color || COLOR.linea) + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
-    s += '<circle cx="' + x(0) + '" cy="' + y(r.inicio) + '" r="4" fill="' + (o.color || COLOR.linea) + '" stroke="#FBFAF6" stroke-width="2"><title>Hoy: ' + ESC(fmt(r.inicio)) + '</title></circle>';
-    if (r.alcanza && r.meses > 0) {
-      var lx = x(r.meses), ly = y(r.meta), der = lx > L + w * 0.7;
-      s += '<circle cx="' + lx + '" cy="' + ly + '" r="7" fill="#119B7F" stroke="#FBFAF6" stroke-width="2.5"><title>' + ESC('Llegás en ' + mesTxt(mesDesdeHoy(r.meses))) + '</title></circle>' +
-        '<text x="' + (der ? lx - 12 : lx + 12) + '" y="' + (ly + 22) + '" text-anchor="' + (der ? 'end' : 'start') + '" font-size="12.5" font-weight="700" fill="' + COLOR.tinta + '">' + ESC(mesTxt(mesDesdeHoy(r.meses))) + '</text>';
+    s += '<path d="' + area + '" fill="' + col + '" opacity=".08"/><path d="' + linea + '" fill="none" stroke="' + col + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+    s += '<circle cx="' + x(0) + '" cy="' + y(r.inicio) + '" r="4" fill="' + col + '" stroke="#FBFAF6" stroke-width="2"><title>Hoy: ' + ESC(fmt(r.inicio)) + '</title></circle>';
+    // Momento de llegada: línea vertical del color del escenario, etiqueta arriba y mes resaltado en el eje
+    if (llega != null) {
+      var lx = x(llega), ly = y(r.meta), fecha = mesTxt(mesDesdeHoy(llega));
+      var etq = 'Llegás en ' + fecha + ' · ' + llega + (llega === 1 ? ' mes' : ' meses');
+      if (o.asesor) etq = etq.replace('Llegás', 'Llega');
+      var pw = Math.round(etq.length * 6.7 + 24), ph = 24, pxp = Math.max(L, Math.min(lx - pw / 2, L + w - pw)), py = 6;
+      s += '<line x1="' + lx + '" x2="' + lx + '" y1="' + (py + ph) + '" y2="' + (T + h) + '" stroke="' + col + '" stroke-width="1.6"/>' +
+        '<rect x="' + pxp + '" y="' + py + '" width="' + pw + '" height="' + ph + '" rx="12" fill="' + col + '"/>' +
+        '<text x="' + (pxp + pw / 2) + '" y="' + (py + 16) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">' + ESC(etq) + '</text>' +
+        '<circle cx="' + lx + '" cy="' + ly + '" r="6.5" fill="' + col + '" stroke="#FBFAF6" stroke-width="2.5"><title>' + ESC(fecha + ': ' + mon + Math.round(r.meta).toLocaleString('es-AR')) + '</title></circle>' +
+        '<rect x="' + (lx - 26) + '" y="' + (H - 21) + '" width="52" height="18" rx="9" fill="' + col + '" opacity=".14"/>' +
+        '<text x="' + lx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + COLOR.tinta + '">' + ESC(mesTxt(mesDesdeHoy(llega), true)) + '</text>';
     }
     return s + '</svg>';
   }
@@ -488,7 +502,7 @@
         tit += '</span>';
       }
       cont.querySelector('.pr-titular').innerHTML = tit;
-      cont.querySelector('.pr-graf').innerHTML = (r.mensual > 0 || r.yaCubierto) ? graficoProyeccion(obj, r, { W: AW, color: esc.k === 'optimista' ? '#119B7F' : esc.k === 'pesimista' ? '#C46E36' : '#2C66B5' }) : '';
+      cont.querySelector('.pr-graf').innerHTML = (r.mensual > 0 || r.yaCubierto) ? graficoProyeccion(obj, r, { W: AW, asesor: as, color: esc.k === 'optimista' ? '#119B7F' : esc.k === 'pesimista' ? '#C46E36' : '#2C66B5' }) : '';
       cont.querySelector('.pr-esc').innerHTML = (r.mensual > 0 && !r.yaCubierto) ? ESCENARIOS.map(function (e) {
         var q = proyectar(obj, base, e.f);
         return '<button type="button" class="pr-chip' + (e.k === esc.k ? ' on' : '') + '" data-k="' + e.k + '"><span>' + e.t.replace('Escenario ', '') + '</span><b>' + (q.alcanza ? mesTxt(mesDesdeHoy(q.meses)) : '+10 años') + '</b><small>' + plata(q.mensual) + '/mes</small></button>';
