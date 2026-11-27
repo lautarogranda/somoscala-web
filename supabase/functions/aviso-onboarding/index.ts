@@ -136,7 +136,7 @@ Deno.serve(async (req: Request) => {
       usuario = e2 ? "error: " + e2 : "enviado";
     }
     await sb.from("diagnosticos").update({ aviso_enviado_at: new Date().toISOString() }).eq("user_id", user_id);
-    return Response.json({ ok: true, usuario });
+    return Response.json({ ok: true, usuario, fuentes: fts ? "marca" : "estandar" });
   } catch (e) {
     return Response.json({ error: String(e) }, { status: 500 });
   }
