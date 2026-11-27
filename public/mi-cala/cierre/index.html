@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cierre del mes · Mi Cala</title>
+<link rel="stylesheet" href="/assets/cala.css">
+<style>
+.app{max-width:780px;padding-bottom:150px}
+.sec{background:var(--fbfa);border:1px solid var(--linea);border-radius:22px;padding:26px 28px;margin-top:18px}
+.sec h2{font-size:21px;margin-bottom:4px}
+.sec .intro{font-size:14px;color:var(--muted);margin-bottom:16px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) 150px 130px;gap:8px;align-items:center;padding:6px 0}
+.f2.cab{padding:0 0 4px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.f2.cab span:not(:first-child){text-align:right;padding-right:4px}
+.f2 label{font-size:14.5px;font-weight:500;line-height:1.3}
+.f2 label small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.f2 input{padding:11px 12px 11px 34px;font-size:15px;text-align:right}
+.f2 .money.usd input{padding-left:46px}
+.money.sm span{font-size:13.5px}
+details.fijos{background:#fff;border:1px solid var(--linea);border-radius:16px}
+details.fijos summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;font-weight:600}
+details.fijos summary::-webkit-details-marker{display:none}
+details.fijos summary .sub{font-weight:500;font-size:14px;color:var(--muted)}
+details.fijos[open] summary{border-bottom:1px solid var(--linea)}
+details.fijos .cuerpo{padding:10px 18px 14px}
+.subtot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--linea);margin-top:10px;padding-top:12px;font-weight:600;font-size:14.5px}
+.subtot b{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 420;font-size:21px}
+.resumen{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--tinta2);color:var(--papel)}
+.resumen .in{max-width:780px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.resumen .datos{display:flex;gap:24px;flex-wrap:wrap;font-size:13px}
+.resumen .datos b{display:block;font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 420;font-size:20px;font-weight:400}
+.resumen .btn{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+.periodo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.periodo select{width:auto;min-width:220px}
+.dolar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13.5px;margin-top:12px;color:var(--muted)}
+.dolar input{width:130px;padding:8px 10px 8px 34px;font-size:14px;text-align:right}
+@media(max-width:620px){
+  .sec{padding:22px 18px}
+  .f2{grid-template-columns:1fr 1fr;row-gap:6px}
+  .f2 label{grid-column:1/-1}
+  .f2.cab{display:none}
+  .f2 .money span{font-size:13px}
+  .resumen .datos{gap:16px}
+}
+</style>
+</head>
+<body>
+<nav class="app-nav"><div class="in">
+  <a href="/mi-cala/" class="brand">cala<span class="dot">.</span></a>
+  <div class="links">
+    <a href="/mi-cala/">Volver a Mi Cala</a>
+    <button type="button" id="salir" class="opt-hide">Salir</button>
+  </div>
+</div></nav>
+
+<main class="app hidden" id="app">
+  <div class="eyebrow">Cierre del mes</div>
+  <h1 id="titulo">Cerrá tu mes</h1>
+  <p class="muted" id="bajada" style="margin-top:10px;max-width:60ch">Te dejamos cargados los números del mes anterior. Cambiá solo lo que se movió: te lleva unos minutos.</p>
+  <div class="periodo"><label for="periodo" class="label" style="margin:0">Mes que estás cerrando</label><select id="periodo"></select></div>
+  <div id="msg" class="msg hidden" role="alert" style="margin-top:18px"></div>
+
+  <form id="form" novalidate>
+    <section class="sec">
+      <h2>Ingresos del mes</h2>
+      <p class="intro">Todo lo que entró: sueldo, honorarios, extras. Si cobrás una parte en dólares, ponela en la columna de dólares.</p>
+      <div class="f2 cab"><span></span><span>En pesos</span><span>En dólares</span></div>
+      <div class="f2"><label for="ing_ars">Ingresos totales</label>
+        <div class="money sm"><span>$</span><input type="text" id="ing_ars" data-monto placeholder="0"></div>
+        <div class="money sm usd"><span>US$</span><input type="text" id="ing_usd" data-monto placeholder="0"></div></div>
+      <div class="dolar"><label for="dolar_referencia">Dólar de referencia para convertir</label><div class="money sm"><span>$</span><input type="text" id="dolar_referencia" data-monto></div><span>oficial venta de hoy; cambialo si usás otro.</span></div>
+    </section>
+
+    <section class="sec">
+      <h2>Gastos fijos</h2>
+      <p class="intro">Alquiler, servicios, cuotas, prepaga, suscripciones. Suelen repetirse: si no cambió nada, dejalos como están.</p>
+      <details class="fijos" id="det-fijos">
+        <summary><span>Gastos fijos del mes</span><span class="sub" id="sub-fijos"></span></summary>
+        <div class="cuerpo"><div class="f2 cab"><span></span><span>En pesos</span><span>En dólares</span></div><div id="filas-fijos"></div></div>
+      </details>
+    </section>
+
+    <section class="sec">
+      <h2>Gastos variables</h2>
+      <p class="intro">Una estimación alcanza: mirá el resumen de la tarjeta y tus transferencias del mes.</p>
+      <div class="f2 cab"><span></span><span>En pesos</span><span>En dólares</span></div>
+      <div id="filas-variables"></div>
+      <div class="subtot"><span>Total de gastos variables</span><b id="tot-var">$ 0</b></div>
+    </section>
+
+    <section class="sec">
+      <h2>Tarjeta y deudas</h2>
+      <div class="field" style="margin-top:12px"><span class="label">¿Cómo pagaste la tarjeta de crédito este mes?</span>
+        <div class="options">
+          <label class="opt"><input type="radio" name="tarjeta" value="pago_total"> Pagué el total del resumen</label>
+          <label class="opt"><input type="radio" name="tarjeta" value="pago_parcial"> Pagué el mínimo o una parte</label>
+          <label class="opt"><input type="radio" name="tarjeta" value="no_uso"> No usé tarjeta de crédito</label>
+        </div></div>
+      <div class="field hidden" id="campo-saldo"><label for="tarjeta_saldo">¿Cuánto quedó sin pagar?</label><div class="money"><span>$</span><input type="text" id="tarjeta_saldo" data-monto placeholder="0"></div></div>
+      <div class="grid2">
+        <div class="field"><label for="cuotas_tarjeta">Cuotas de compras con tarjeta</label><div class="money"><span>$</span><input type="text" id="cuotas_tarjeta" data-monto placeholder="0"></div><div class="hint">Lo que pagaste este mes en cuotas.</div></div>
+        <div class="field"><label for="prestamo_saldo">Lo que debés de préstamos</label><div class="money"><span>$</span><input type="text" id="prestamo_saldo" data-monto placeholder="0"></div><div class="hint">El saldo total, no la cuota.</div></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Tus ahorros hoy</h2>
+      <p class="intro">Todo lo que tenés ahorrado al cierre del mes: cuentas, plazos fijos, inversiones, efectivo.</p>
+      <div class="grid2">
+        <div class="field"><label for="ahorro_ars">En pesos</label><div class="money"><span>$</span><input type="text" id="ahorro_ars" data-monto placeholder="0"></div></div>
+        <div class="field"><label for="ahorro_usd">En dólares</label><div class="money usd"><span>US$</span><input type="text" id="ahorro_usd" data-monto placeholder="0"></div></div>
+      </div>
+    </section>
+
+    <section class="sec hidden" id="sec-objetivos">
+      <h2>Tus objetivos</h2>
+      <p class="intro">¿Separaste algo este mes para alguno? Así vemos cuánto te falta.</p>
+      <div id="filas-objetivos"></div>
+    </section>
+
+    <section class="sec">
+      <h2>¿Algo para contarnos?</h2>
+      <p class="intro">Opcional. Un gasto extraordinario, un aumento, algo que te preocupe. Lo vemos en el próximo encuentro.</p>
+      <textarea id="nota" maxlength="1000" placeholder="Este mes cambié el auto, por eso los gastos de transporte vinieron más altos."></textarea>
+    </section>
+  </form>
+</main>
+
+<div class="resumen hidden" id="resumen"><div class="in">
+  <div class="datos">
+    <div>Te quedó este mes<b id="r-ahorro">–</b></div>
+    <div>Ahorro sobre ingresos<b id="r-tasa">–</b></div>
+    <div>Índice CALA estimado<b id="r-indice">–</b></div>
+  </div>
+  <button type="submit" form="form" class="btn" id="guardar">Guardar cierre</button>
+</div></div>
+
+<script src="/assets/vendor/supabase-2.119.2.js"></script>
+<script src="/assets/cala-app.js"></script>
+<script src="/assets/cala-diagnostico.js"></script>
+<script src="/assets/cala-evolucion.js"></script>
+<script>
+(async function () {
+  var s = await cala.exigirSesion();
+  if (!s) return;
+  document.getElementById('salir').addEventListener('click', cala.salir);
+  var $ = function (id) { return document.getElementById(id); };
+  var D = window.calaDiag, E = window.calaEvo, uid = s.user.id, msg = $('msg');
+
+  var res = await Promise.all([
+    cala.sb.from('diagnosticos').select('*').eq('user_id', uid).maybeSingle(),
+    cala.sb.from('cierres').select('*').eq('user_id', uid).order('periodo', { ascending: true })
+  ]);
+  var diag = res[0].data, cierres = res[1].data || [];
+  if (!diag || diag.estado !== 'completo') { location.replace('/mi-cala/'); return; }
+
+  // ---------- Período: mes anterior por defecto; se puede elegir el actual o hasta 3 meses atrás ----------
+  var hoy = E.periodoDe(new Date());
+  var opciones = [hoy, E.sumarMeses(hoy, -1), E.sumarMeses(hoy, -2), E.sumarMeses(hoy, -3)];
+  var pedido = new URLSearchParams(location.search).get('periodo');
+  var cerrados = {}; cierres.forEach(function (c) { cerrados[c.periodo] = c; });
+  var periodo = pedido && /^\d{4}-\d{2}$/.test(pedido) && opciones.indexOf(pedido + '-01') >= 0 ? pedido + '-01'
+    : (!cerrados[opciones[1]] ? opciones[1] : !cerrados[hoy] ? hoy : opciones[1]);
+  $('periodo').innerHTML = opciones.map(function (p) {
+    return '<option value="' + p + '">' + E.periodoTexto(p).replace(/^./, function (c) { return c.toUpperCase(); }) + (p === hoy ? ' (en curso)' : '') + (cerrados[p] ? ' · ya cargado' : '') + '</option>';
+  }).join('');
+  $('periodo').value = periodo;
+
+  // ---------- Filas ----------
+  function fila(prefijo, g) {
+    var div = document.createElement('div'); div.className = 'f2';
+    div.innerHTML = '<label for="' + prefijo + g.k + '_ars">' + g.t + (g.h ? '<small>' + g.h + '</small>' : '') + '</label>' +
+      '<div class="money sm"><span>$</span><input type="text" id="' + prefijo + g.k + '_ars" data-monto placeholder="0" aria-label="' + g.t + ' en pesos"></div>' +
+      '<div class="money sm usd"><span>US$</span><input type="text" id="' + prefijo + g.k + '_usd" data-monto placeholder="0" aria-label="' + g.t + ' en dólares"></div>';
+    return div;
+  }
+  E.GRUPOS_FIJOS.forEach(function (g) { $('filas-fijos').appendChild(fila('f_', g)); });
+  E.GRUPOS_VARIABLES.forEach(function (g) { $('filas-variables').appendChild(fila('v_', g)); });
+  var objetivos = (Array.isArray(diag.objetivos) ? diag.objetivos : []).map(function (o, i) { return Object.assign({ i: i }, o); }).filter(function (o) { return o && o.que; });
+  if (objetivos.length) {
+    $('sec-objetivos').classList.remove('hidden');
+    objetivos.forEach(function (o) {
+      var usd = o.moneda === 'USD';
+      var div = document.createElement('div'); div.className = 'field';
+      div.innerHTML = '<label for="ap_' + o.i + '"></label><div class="money' + (usd ? ' usd' : '') + '" style="max-width:260px"><span>' + (usd ? 'US$' : '$') + '</span><input type="text" id="ap_' + o.i + '" data-monto placeholder="0"></div>';
+      div.querySelector('label').textContent = 'Lo que separaste para “' + o.que + '”';
+      $('filas-objetivos').appendChild(div);
+    });
+  }
+  cala.activarMontos();
+
+  // ---------- Cargar valores ----------
+  function setM(id, v) { $(id).value = v ? cala.formatear(v) : ''; }
+  function getM(id) { return cala.aNumero($(id).value); }
+  function radio(n) { var r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : null; }
+  function cargar() {
+    var existente = cerrados[periodo];
+    var previo = null;
+    cierres.forEach(function (c) { if (c.periodo < periodo) previo = c; });
+    var fuente = existente || previo || diag;
+    var pre = E.precarga(fuente);
+    setM('ing_ars', pre.ingresos.ars); setM('ing_usd', pre.ingresos.usd);
+    E.GRUPOS_FIJOS.forEach(function (g) { setM('f_' + g.k + '_ars', pre.fijos[g.k].ars); setM('f_' + g.k + '_usd', pre.fijos[g.k].usd); });
+    E.GRUPOS_VARIABLES.forEach(function (g) { setM('v_' + g.k + '_ars', pre.variables[g.k].ars); setM('v_' + g.k + '_usd', pre.variables[g.k].usd); });
+    document.querySelectorAll('input[name="tarjeta"]').forEach(function (r) { r.checked = existente ? r.value === pre.tarjeta : false; });
+    setM('tarjeta_saldo', existente ? pre.tarjeta_saldo : null);
+    setM('cuotas_tarjeta', pre.cuotas_tarjeta); setM('prestamo_saldo', pre.prestamo_saldo);
+    setM('ahorro_ars', pre.ahorro_ars); setM('ahorro_usd', pre.ahorro_usd);
+    objetivos.forEach(function (o) { var a = existente && (existente.aportes || {})[String(o.i)]; setM('ap_' + o.i, a ? a.m : null); });
+    $('nota').value = existente && existente.nota || '';
+    setM('dolar_referencia', existente ? existente.dolar_referencia : (pre.dolar_referencia || D.DOLAR_POR_DEFECTO));
+    if (!existente) D.dolarHoy().then(function (v) { if (v) { setM('dolar_referencia', v); actualizar(); } });
+    var nombreMes = E.periodoTexto(periodo, false);
+    $('titulo').textContent = (existente ? 'Tu cierre de ' : 'Cerrá ') + nombreMes;
+    $('bajada').textContent = existente ? 'Ya cargaste este mes. Podés corregir lo que quieras y volver a guardar.'
+      : 'Te dejamos cargados los números ' + (previo ? 'de tu cierre de ' + E.periodoTexto(previo.periodo, false) : 'de tu diagnóstico inicial') + '. Cambiá solo lo que se movió: te lleva unos minutos.';
+    $('guardar').textContent = 'Guardar cierre de ' + nombreMes;
+    $('det-fijos').open = false;
+    toggleSaldo(); actualizar();
+  }
+  function formulario() {
+    var par = function (p, k) { return { ars: getM(p + k + '_ars'), usd: getM(p + k + '_usd') }; };
+    var f = { ingresos: { ars: getM('ing_ars'), usd: getM('ing_usd') }, fijos: {}, variables: {},
+      tarjeta: radio('tarjeta'), tarjeta_saldo: getM('tarjeta_saldo'), cuotas_tarjeta: getM('cuotas_tarjeta'), prestamo_saldo: getM('prestamo_saldo'),
+      ahorro_ars: getM('ahorro_ars'), ahorro_usd: getM('ahorro_usd'), dolar_referencia: getM('dolar_referencia') || D.DOLAR_POR_DEFECTO };
+    E.GRUPOS_FIJOS.forEach(function (g) { f.fijos[g.k] = par('f_', g.k); });
+    E.GRUPOS_VARIABLES.forEach(function (g) { f.variables[g.k] = par('v_', g.k); });
+    return f;
+  }
+  function toggleSaldo() { $('campo-saldo').classList.toggle('hidden', radio('tarjeta') !== 'pago_parcial'); }
+  document.querySelectorAll('input[name="tarjeta"]').forEach(function (r) { r.addEventListener('change', function () { toggleSaldo(); actualizar(); }); });
+
+  // ---------- Resumen en vivo ----------
+  var raf = 0;
+  function actualizar() {
+    var cierre = E.aCierre(formulario()), d = E.combinar(diag, cierre), c = D.calcular(d);
+    var dl = cierre.dolar_referencia, sumaGrupos = function (obj, grupos) { return grupos.reduce(function (t, g) { return t + (getM(obj + g.k + '_ars') || 0) + (getM(obj + g.k + '_usd') || 0) * dl; }, 0); };
+    $('sub-fijos').textContent = D.pesos(sumaGrupos('f_', E.GRUPOS_FIJOS)) + ' · tocá si algo cambió';
+    $('tot-var').textContent = D.pesos(sumaGrupos('v_', E.GRUPOS_VARIABLES));
+    $('r-ahorro').textContent = c.ingresos > 0 ? D.pesos(c.ahorro) : '–';
+    $('r-tasa').textContent = c.ingresos > 0 ? D.pct(c.tasa) : '–';
+    var ix = D.indiceCala(d);
+    $('r-indice').textContent = ix.total === null ? '–' : ix.total + '/100';
+  }
+  document.querySelectorAll('input[data-monto]').forEach(function (inp) { inp.addEventListener('monto', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(actualizar); }); });
+  $('periodo').addEventListener('change', function () { periodo = $('periodo').value; cala.ocultar(msg); cargar(); history.replaceState({}, '', '?periodo=' + periodo.slice(0, 7)); });
+
+  // ---------- Guardar ----------
+  $('form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    cala.ocultar(msg);
+    var f = formulario();
+    var faltan = [];
+    if (!f.ingresos.ars && !f.ingresos.usd) faltan.push('tus ingresos del mes');
+    if (!f.tarjeta) faltan.push('cómo pagaste la tarjeta');
+    if (faltan.length) { cala.mostrar(msg, 'error', 'Nos falta ' + faltan.join(' y ') + '.'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    var cierre = E.aCierre(f);
+    var aportes = {};
+    objetivos.forEach(function (o) { var v = getM('ap_' + o.i); if (v) aportes[String(o.i)] = { m: v, c: o.moneda === 'USD' ? 'USD' : 'ARS' }; });
+    var fila = Object.assign({ user_id: uid, periodo: periodo, aportes: aportes, nota: $('nota').value.trim() || null }, cierre);
+    fila.indice = E.fotoIndice(diag, fila);
+    var btn = $('guardar');
+    cala.ocupado(btn, true, 'Guardando…');
+    var r = cerrados[periodo]
+      ? await cala.sb.from('cierres').update({ ingresos: fila.ingresos, gastos_fijos: fila.gastos_fijos, gastos_variables: fila.gastos_variables, deudas: fila.deudas, aportes: fila.aportes,
+          ahorro_ars: fila.ahorro_ars, ahorro_usd: fila.ahorro_usd, dolar_referencia: fila.dolar_referencia, nota: fila.nota, indice: fila.indice }).eq('user_id', uid).eq('periodo', periodo)
+      : await cala.sb.from('cierres').insert(fila);
+    cala.ocupado(btn, false);
+    if (r.error) { cala.mostrar(msg, 'error', cala.traducirError(r.error)); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    location.href = '/mi-cala/?cierre=' + periodo.slice(0, 7) + '#evolucion';
+  });
+
+  cargar();
+  $('app').classList.remove('hidden');
+  $('resumen').classList.remove('hidden');
+})();
+</script>
+</body>
+</html>

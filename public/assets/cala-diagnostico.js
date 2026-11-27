@@ -246,31 +246,39 @@
     var p1 = t === null ? null : t <= 0 ? 0 : t <= 0.20 ? t / 0.20 * 80 : t <= 0.40 ? 80 + (t - 0.20) / 0.20 * 20 : 100;
     p.push({ k: 'ahorro', nombre: 'Capacidad de ahorro', puntos: p1 === null ? null : lim(p1),
       dato: t === null ? 'Sin ingresos cargados' : 'Te queda el ' + pct(Math.max(t, -9.99)) + ' de tus ingresos',
-      regla: 'Cuánto de tus ingresos te queda después de todos tus gastos. Ahorrar el 20% es lo recomendado y vale 80 puntos; el 40% o más vale 100.' });
+      regla: 'Cuánto de tus ingresos te queda después de todos tus gastos. Ahorrar el 20% es lo recomendado y vale 80 puntos; el 40% o más vale 100.',
+      dato3: t === null ? 'Sin ingresos cargados' : (t >= 0 ? 'Le queda el ' + pct(t) + ' de sus ingresos' : 'Gasta ' + pct(-t) + ' más de lo que gana'),
+      regla3: 'Lo que le queda después de todos sus gastos, sobre sus ingresos. 20% vale 80 puntos; 40% o más, 100.' });
     // P2
-    var p2 = null, dato2 = 'Sin ingresos cargados';
+    var p2 = null, dato2 = 'Sin ingresos cargados', dato2b = dato2;
     if (c.ingresos > 0) {
       var f = c.fijos / c.ingresos, v = c.variables / c.ingresos;
       p2 = 100 - 200 * (Math.max(0, f - 0.50) + Math.max(0, v - 0.30));
       dato2 = 'Gastos fijos: ' + pct(f) + ' de tus ingresos · variables: ' + pct(v);
+      var dato2b = 'Fijos: ' + pct(f) + ' de sus ingresos (tope 50%) · variables: ' + pct(v) + ' (tope 30%)';
     }
     p.push({ k: 'gastos', nombre: 'Control de gastos', puntos: p2 === null ? null : lim(p2), dato: dato2,
-      regla: 'Usamos la regla 50/30/20: hasta el 50% de tus ingresos en gastos fijos y hasta el 30% en variables. Cada punto por encima de esos límites resta 2 puntos.' });
+      regla: 'Usamos la regla 50/30/20: hasta el 50% de tus ingresos en gastos fijos y hasta el 30% en variables. Cada punto por encima de esos límites resta 2 puntos.',
+      dato3: dato2b, regla3: 'Regla 50/30/20: hasta 50% del ingreso en fijos y 30% en variables. Cada punto por encima resta 2.' });
     // P3
     var p3 = c.mesesCubiertos === null ? null : c.mesesCubiertos / 6 * 100;
     p.push({ k: 'patrimonio', nombre: 'Patrimonio', puntos: p3 === null ? null : lim(p3),
       dato: c.mesesCubiertos === null ? 'Sin gastos cargados' : 'Tus ahorros cubren ' + mesesTexto(c.mesesCubiertos) + ' de gastos',
-      regla: 'Cuántos meses podrías cubrir tus gastos con lo que tenés ahorrado. Tener 6 meses cubiertos vale 100 puntos.' });
+      regla: 'Cuántos meses podrías cubrir tus gastos con lo que tenés ahorrado. Tener 6 meses cubiertos vale 100 puntos.',
+      dato3: c.mesesCubiertos === null ? 'Sin gastos cargados' : 'Sus ahorros cubren ' + mesesTexto(c.mesesCubiertos) + ' de gastos',
+      regla3: 'Meses de gastos que cubren sus ahorros. 6 meses o más vale 100.' });
     // P4
     var conPlan = objs.filter(function (o) { return o.porMes; });
-    var p4 = null, dato4 = 'Cargá monto y fecha en tus objetivos para medir este pilar';
+    var p4 = null, dato4 = 'Cargá monto y fecha en tus objetivos para medir este pilar', dato4b = 'No cargó objetivos con monto y fecha';
     if (conPlan.length) {
       var necesita = conPlan.reduce(function (t2, o) { return t2 + o.porMes; }, 0);
       p4 = c.ahorro <= 0 ? 0 : Math.min(1, c.ahorro / necesita) * 100;
       dato4 = 'Necesitás ahorrar ' + pesos(necesita) + ' por mes para tus objetivos; hoy te quedan ' + pesos(Math.max(0, c.ahorro));
+      dato4b = 'Necesita ' + pesos(necesita) + ' por mes para sus objetivos; hoy le quedan ' + pesos(Math.max(0, c.ahorro));
     }
     p.push({ k: 'objetivo', nombre: 'Progreso hacia tus objetivos', puntos: p4 === null ? null : lim(p4), dato: dato4,
-      regla: 'Si lo que te queda por mes alcanza para llegar a tus objetivos en la fecha que elegiste. Si alcanza, son 100 puntos; si alcanza la mitad, 50.' });
+      regla: 'Si lo que te queda por mes alcanza para llegar a tus objetivos en la fecha que elegiste. Si alcanza, son 100 puntos; si alcanza la mitad, 50.',
+      dato3: dato4b, regla3: 'Si lo que le queda por mes alcanza para todos sus objetivos en las fechas elegidas. Si alcanza la mitad, 50.' });
     var validos = p.filter(function (x) { return x.puntos !== null; });
     var total = validos.length ? Math.round(validos.reduce(function (s, x) { return s + x.puntos; }, 0) / validos.length) : null;
     var banda = total === null ? null : BANDAS.filter(function (b) { return total >= b.min; })[0];
@@ -383,7 +391,7 @@
 
     // --- Puntos de mejora ---
     var mejoras = [];
-    if (deudas.tarjeta === 'pago_parcial') mejoras.push('Prioridad: cancelar el saldo de tarjeta' + (g(deudas, 'tarjeta_saldo') ? ' (' + pesos(g(deudas, 'tarjeta_saldo')) + ')' : '') + ' antes de cualquier otro objetivo, por los intereses.');
+    if (deudas.tarjeta === 'pago_parcial') mejoras.push('Cancelar el saldo de tarjeta' + (g(deudas, 'tarjeta_saldo') ? ' (' + pesos(g(deudas, 'tarjeta_saldo')) + ')' : '') + ' antes de cualquier otro objetivo, por los intereses.');
     if (c.ingresos > 0 && c.tasa < 0.20) mejoras.push('Para llegar a ahorrar el 20% de sus ingresos necesita liberar ' + pesos(c.ingresos * 0.20 - c.ahorro) + ' por mes.');
     if (c.pctFijosIngresos > 0.5 && topF.length) mejoras.push('Sus gastos fijos son el ' + pct(c.pctFijosIngresos) + ' de sus ingresos. Los más pesados: ' + topF.slice(0, 3).map(function (x) { return x.t.toLowerCase() + ' (' + pesos(x.v) + ')'; }).join(', ') + '.');
     // Solo se proponen recortes sobre gastos opcionales; supermercado, transporte y otros básicos no se restringen.
