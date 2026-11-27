@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nueva contraseña · cala</title>
+<link rel="stylesheet" href="/assets/cala.css">
+</head>
+<body>
+<main class="auth">
+  <div class="auth-top"><a href="/" class="brand">cala<span class="dot">.</span></a></div>
+  <div class="card">
+    <h1>Creá tu nueva contraseña.</h1>
+    <div id="msg" class="msg hidden" role="alert"></div>
+    <p class="intro" id="esperando">Verificando el link…</p>
+    <form id="form" class="hidden" novalidate>
+      <div class="field">
+        <label for="clave">Nueva contraseña</label>
+        <input type="password" id="clave" autocomplete="new-password" minlength="8" required>
+        <div class="hint">Al menos 8 caracteres, con letras y números.</div>
+      </div>
+      <div class="field">
+        <label for="clave2">Repetila</label>
+        <input type="password" id="clave2" autocomplete="new-password" required>
+      </div>
+      <button type="submit" class="btn block" id="enviar">Guardar contraseña</button>
+    </form>
+  </div>
+  <div class="auth-foot"><p><a href="/recuperar/" class="textlink">Pedir un link nuevo</a></p></div>
+</main>
+<script src="/assets/vendor/supabase-2.119.2.js"></script>
+<script src="/assets/cala-app.js"></script>
+<script>
+(function () {
+  var msg = document.getElementById('msg');
+  var form = document.getElementById('form');
+  var esperando = document.getElementById('esperando');
+  var listo = false;
+
+  function habilitar() { if (listo) return; listo = true; esperando.classList.add('hidden'); form.classList.remove('hidden'); }
+
+  // El link del mail abre esta página con una sesión temporal de recuperación
+  cala.sb.auth.onAuthStateChange(function (evento, s) {
+    if (evento === 'PASSWORD_RECOVERY' || (s && evento === 'SIGNED_IN')) habilitar();
+  });
+
+  var hash = new URLSearchParams(window.location.hash.slice(1));
+  var q = new URLSearchParams(window.location.search);
+  var err = hash.get('error_code') || q.get('error_code');
+  if (err) {
+    esperando.classList.add('hidden');
+    cala.mostrar(msg, 'error', cala.traducirError({ code: err }));
+    return;
+  }
+
+  setTimeout(async function () {
+    if (listo) return;
+    if (await cala.sesion()) { habilitar(); return; }
+    esperando.classList.add('hidden');
+    cala.mostrar(msg, 'error', 'Este link no es válido o ya venció. Pedí uno nuevo.');
+  }, 2500);
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('enviar');
+    var clave = document.getElementById('clave').value;
+    var clave2 = document.getElementById('clave2').value;
+    if (clave.length < 8 || !/[a-zA-Z]/.test(clave) || !/\d/.test(clave)) { cala.mostrar(msg, 'error', 'La contraseña tiene que tener al menos 8 caracteres, con letras y números.'); return; }
+    if (clave !== clave2) { cala.mostrar(msg, 'error', 'Las dos contraseñas no coinciden.'); return; }
+    cala.ocultar(msg); cala.ocupado(btn, true, 'Guardando…');
+    var r = await cala.sb.auth.updateUser({ password: clave });
+    if (r.error) { cala.ocupado(btn, false); cala.mostrar(msg, 'error', cala.traducirError(r.error)); return; }
+    window.location.href = '/mi-cala/';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mi Cala</title>
+<link rel="stylesheet" href="/assets/cala.css">
+</head>
+<body>
+<nav class="app-nav"><div class="in">
+  <a href="/mi-cala/" class="brand">cala<span class="dot">.</span></a>
+  <div class="links">
+    <a href="/mi-cala/">Mi Cala</a>
+    <a href="#mis-datos" class="opt-hide">Mis datos</a>
+    <button type="button" id="salir">Salir</button>
+  </div>
+</div></nav>
+
+<main class="app hidden" id="app">
+  <div class="eyebrow">Mi Cala</div>
+  <h1 id="saludo">Hola.</h1>
+
+  <!-- Sin diagnóstico o a medias -->
+  <section class="panel dark hidden" id="pendiente">
+    <h2 id="pend-titulo">Tu primer paso: el diagnóstico inicial</h2>
+    <p style="opacity:.86;max-width:56ch">Contanos cómo están hoy tus ingresos, tus gastos, tus deudas y tus ahorros. Son 6 pasos y se guarda solo, así que podés hacerlo en partes.</p>
+    <div class="progress" style="background:rgba(244,241,234,.18)"><i id="pend-barra" style="width:0%"></i></div>
+    <p style="font-size:13px;opacity:.7;margin-bottom:20px" id="pend-texto">Todavía no empezaste.</p>
+    <a href="/mi-cala/diagnostico/" class="btn" id="pend-btn">Empezar mi diagnóstico</a>
+  </section>
+
+  <!-- Diagnóstico completo -->
+  <section class="hidden" id="completo">
+    <div class="panel">
+      <h2>Tu foto de hoy</h2>
+      <p class="muted" style="font-size:14px">Una estimación con lo que cargaste. En la charla la repasamos juntos y armamos tu Índice CALA.</p>
+      <div class="stats">
+        <div class="stat"><div class="k">Ingresos por mes</div><div class="v" id="s-ingresos">–</div></div>
+        <div class="stat"><div class="k">Gastos fijos y cuotas</div><div class="v" id="s-gastos">–</div></div>
+        <div class="stat"><div class="k">Te queda por mes</div><div class="v" id="s-margen">–</div></div>
+      </div>
+      <p style="margin-top:18px;font-size:15px" id="s-lectura"></p>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h2>Tus ahorros</h2>
+        <ul class="clean" id="s-ahorros"></ul>
+      </div>
+      <div class="panel">
+        <h2>Tus objetivos</h2>
+        <ul class="clean" id="s-objetivos"></ul>
+      </div>
+    </div>
+    <div class="panel dark">
+      <h2>Siguiente paso: tu charla de diagnóstico</h2>
+      <p style="opacity:.86;max-width:56ch;margin-bottom:20px">Ya tenemos tus respuestas. Escribinos y coordinamos una charla gratuita para revisarlas juntos y contarte cómo te podemos acompañar.</p>
+      <a href="#" class="btn" id="charla" target="_blank" rel="noopener">Reservar mi charla</a>
+      <a href="/mi-cala/diagnostico/" class="textlink" style="color:var(--papel);margin-left:18px">Editar mis respuestas</a>
+    </div>
+  </section>
+
+  <!-- Datos personales -->
+  <section class="panel" id="mis-datos">
+    <h2>Mis datos</h2>
+    <div id="msg-datos" class="msg hidden" role="alert"></div>
+    <form id="form-datos" novalidate>
+      <div class="grid2">
+        <div class="field"><label for="d-nombre">Nombre</label><input type="text" id="d-nombre" maxlength="80" autocomplete="given-name"></div>
+        <div class="field"><label for="d-apellido">Apellido</label><input type="text" id="d-apellido" maxlength="80" autocomplete="family-name"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="d-email">Mail</label><input type="email" id="d-email" disabled></div>
+        <div class="field"><label for="d-telefono">WhatsApp</label><input type="tel" id="d-telefono" maxlength="30" autocomplete="tel" placeholder="11 2345 6789"></div>
+      </div>
+      <button type="submit" class="btn ghost" id="guardar-datos">Guardar cambios</button>
+    </form>
+    <p class="muted" style="font-size:13px;margin-top:22px">¿Querés darte de baja o que borremos tus datos? Escribinos a hola@somoscala.lat.</p>
+  </section>
+</main>
+
+<script src="/assets/vendor/supabase-2.119.2.js"></script>
+<script src="/assets/cala-app.js"></script>
+<script>
+(async function () {
+  var s = await cala.exigirSesion();
+  if (!s) return;
+  document.getElementById('salir').addEventListener('click', cala.salir);
+
+  var uid = s.user.id;
+  var res = await Promise.all([
+    cala.sb.from('perfiles').select('nombre, apellido, telefono').eq('id', uid).maybeSingle(),
+    cala.sb.from('diagnosticos').select('*').eq('user_id', uid).maybeSingle()
+  ]);
+  var perfil = res[0].data || {};
+  var diag = res[1].data;
+
+  document.getElementById('saludo').textContent = perfil.nombre ? 'Hola, ' + perfil.nombre + '.' : 'Hola.';
+  document.getElementById('d-nombre').value = perfil.nombre || '';
+  document.getElementById('d-apellido').value = perfil.apellido || '';
+  document.getElementById('d-telefono').value = perfil.telefono || '';
+  document.getElementById('d-email').value = s.user.email || '';
+
+  var TOTAL_PASOS = 6;
+  if (!diag || diag.estado !== 'completo') {
+    var el = document.getElementById('pendiente');
+    el.classList.remove('hidden');
+    if (diag) {
+      var hechos = Math.max(0, Math.min(TOTAL_PASOS, (diag.paso_actual || 1) - 1));
+      document.getElementById('pend-titulo').textContent = 'Seguí con tu diagnóstico inicial';
+      document.getElementById('pend-barra').style.width = Math.round(hechos / TOTAL_PASOS * 100) + '%';
+      document.getElementById('pend-texto').textContent = 'Completaste ' + hechos + ' de ' + TOTAL_PASOS + ' pasos.';
+      document.getElementById('pend-btn').textContent = 'Continuar donde lo dejé';
+    }
+  } else {
+    document.getElementById('completo').classList.remove('hidden');
+    var g = diag.gastos || {}, d = diag.deudas || {};
+    var suma = function (o, claves) { return claves.reduce(function (t, k) { return t + (Number(o[k]) || 0); }, 0); };
+    var ingresos = (Number(diag.ingreso_mensual) || 0) + (Number(diag.otros_ingresos) || 0);
+    var gastos = suma(g, Object.keys(g)) + suma(d, ['cuotas_mensuales', 'prestamo_cuota']);
+    var margen = ingresos - gastos;
+    document.getElementById('s-ingresos').textContent = cala.pesos(ingresos);
+    document.getElementById('s-gastos').textContent = cala.pesos(gastos);
+    document.getElementById('s-margen').textContent = (margen < 0 ? '−' : '') + cala.pesos(Math.abs(margen));
+    var lectura = document.getElementById('s-lectura');
+    if (ingresos <= 0) lectura.textContent = 'No cargaste ingresos, así que no podemos estimar tu margen. Lo vemos en la charla.';
+    else if (margen < 0) lectura.textContent = 'Hoy tus gastos fijos y cuotas superan tus ingresos. Es más común de lo que parece, y es justo el punto de partida para ordenar.';
+    else {
+      var pct = Math.round(margen / ingresos * 100);
+      lectura.textContent = 'Después de tus gastos fijos y cuotas te queda cerca del ' + pct + '% de tus ingresos para el resto de tus gastos y para ahorrar.';
+    }
+
+    var ah = document.getElementById('s-ahorros');
+    var items = [];
+    items.push('En pesos: <b>' + cala.pesos(diag.ahorro_ars) + '</b>');
+    items.push('En dólares: <b>US$ ' + cala.formatear(diag.ahorro_usd || 0) + '</b>');
+    if (gastos > 0 && diag.ahorro_ars) {
+      var meses = (Number(diag.ahorro_ars) || 0) / gastos;
+      items.push('Tus pesos ahorrados cubren unos <b>' + (meses < 1 ? 'menos de 1 mes' : Math.floor(meses) + (Math.floor(meses) === 1 ? ' mes' : ' meses')) + '</b> de gastos fijos y cuotas.');
+    }
+    ah.innerHTML = items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+
+    var ob = document.getElementById('s-objetivos');
+    var objs = Array.isArray(diag.objetivos) ? diag.objetivos.filter(function (o) { return o && o.que; }) : [];
+    if (!objs.length) ob.innerHTML = '<li class="muted">No cargaste objetivos todavía.</li>';
+    else {
+      ob.innerHTML = '';
+      objs.forEach(function (o) {
+        var li = document.createElement('li');
+        var b = document.createElement('b'); b.textContent = o.que; li.appendChild(b);
+        var extra = [];
+        if (o.monto) extra.push((o.moneda === 'USD' ? 'US$ ' : '$ ') + cala.formatear(o.monto));
+        if (o.plazo) extra.push(o.plazo);
+        if (extra.length) { var sp = document.createElement('div'); sp.className = 'muted'; sp.style.fontSize = '13.5px'; sp.textContent = extra.join(' · '); li.appendChild(sp); }
+        ob.appendChild(li);
+      });
+    }
+    document.getElementById('charla').href = cala.linkWhatsapp('¡Hola Cala! Completé mi diagnóstico en la web y quiero reservar mi charla. Soy ' + (perfil.nombre || '') + ' (' + s.user.email + ').');
+  }
+
+  document.getElementById('form-datos').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('guardar-datos');
+    var msg = document.getElementById('msg-datos');
+    cala.ocupado(btn, true, 'Guardando…');
+    var r = await cala.sb.from('perfiles').update({
+      nombre: document.getElementById('d-nombre').value.trim() || null,
+      apellido: document.getElementById('d-apellido').value.trim() || null,
+      telefono: document.getElementById('d-telefono').value.trim() || null
+    }).eq('id', uid);
+    cala.ocupado(btn, false);
+    if (r.error) cala.mostrar(msg, 'error', cala.traducirError(r.error));
+    else cala.mostrar(msg, 'ok', 'Guardamos tus datos.');
+  });
+
+  document.getElementById('app').classList.remove('hidden');
+})();
+</script>
+</body>
+</html>

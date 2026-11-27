@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diagnóstico inicial · Mi Cala</title>
+<link rel="stylesheet" href="/assets/cala.css">
+</head>
+<body>
+<nav class="app-nav"><div class="in">
+  <a href="/mi-cala/" class="brand">cala<span class="dot">.</span></a>
+  <div class="links">
+    <a href="/mi-cala/">Volver a Mi Cala</a>
+    <button type="button" id="salir" class="opt-hide">Salir</button>
+  </div>
+</div></nav>
+
+<main class="app hidden" id="app" style="max-width:720px">
+  <div class="steps-head"><span>Diagnóstico inicial</span><span id="contador">Paso 1 de 6</span></div>
+  <div class="progress"><i id="barra" style="width:0%"></i></div>
+  <div id="msg" class="msg hidden" role="alert" style="margin-top:18px"></div>
+
+  <form id="form" novalidate>
+
+    <!-- PASO 1 -->
+    <section class="paso" data-paso="1">
+      <h1 class="step-title">Sobre vos</h1>
+      <p class="step-intro">Para entender tu punto de partida. Todo lo que cargues es privado: solo lo ven Camil y Lautaro.</p>
+      <div class="grid2">
+        <div class="field"><label for="edad_rango">Edad</label>
+          <select id="edad_rango"><option value="">Elegí</option><option>18 a 24</option><option>25 a 34</option><option>35 a 44</option><option>45 a 54</option><option>55 a 64</option><option>65 o más</option></select></div>
+        <div class="field"><label for="telefono">WhatsApp <span class="muted">(opcional)</span></label>
+          <input type="tel" id="telefono" maxlength="30" autocomplete="tel" placeholder="11 2345 6789"></div>
+      </div>
+      <div class="field"><label for="ocupacion">¿A qué te dedicás?</label>
+        <select id="ocupacion"><option value="">Elegí</option><option>En relación de dependencia</option><option>Monotributista o independiente</option><option>Empresario/a o comerciante</option><option>Jubilado/a</option><option>Estudiante</option><option>Otro</option></select></div>
+      <div class="grid2">
+        <div class="field"><label for="convivencia">¿Con quién vivís?</label>
+          <select id="convivencia"><option value="">Elegí</option><option>Solo/a</option><option>En pareja</option><option>En pareja con hijos</option><option>Con mi familia</option><option>Comparto con otras personas</option></select></div>
+        <div class="field"><label for="personas_a_cargo">Personas a tu cargo</label>
+          <select id="personas_a_cargo"><option value="">Elegí</option><option value="0">Ninguna</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4 o más</option></select></div>
+      </div>
+    </section>
+
+    <!-- PASO 2 -->
+    <section class="paso hidden" data-paso="2">
+      <h1 class="step-title">Tus ingresos</h1>
+      <p class="step-intro">Lo que te entra por mes, en mano (después de impuestos y descuentos). Un número aproximado está perfecto.</p>
+      <div class="field"><label for="ingreso_mensual">Ingreso mensual principal</label>
+        <div class="money"><span>$</span><input type="text" id="ingreso_mensual" data-monto placeholder="0"></div></div>
+      <div class="field"><span class="label">Ese ingreso es…</span>
+        <div class="options">
+          <label class="opt"><input type="radio" name="ingreso_tipo" value="fijo">Fijo: cobro lo mismo todos los meses</label>
+          <label class="opt"><input type="radio" name="ingreso_tipo" value="variable">Variable: cambia mes a mes</label>
+          <label class="opt"><input type="radio" name="ingreso_tipo" value="mixto">Una parte fija y otra variable</label>
+        </div></div>
+      <div class="field"><label for="otros_ingresos">Otros ingresos por mes <span class="muted">(alquileres, changas, ayuda familiar…)</span></label>
+        <div class="money"><span>$</span><input type="text" id="otros_ingresos" data-monto placeholder="0"></div></div>
+    </section>
+
+    <!-- PASO 3 -->
+    <section class="paso hidden" data-paso="3">
+      <h1 class="step-title">Tus gastos fijos</h1>
+      <p class="step-intro">Lo que pagás todos los meses sí o sí, en pesos. Si no sabés el número exacto, poné uno aproximado; si algo no aplica, dejalo vacío.</p>
+      <div class="grid2">
+        <div class="field"><label for="g_vivienda">Vivienda <span class="muted">(alquiler, expensas, hipoteca)</span></label><div class="money"><span>$</span><input type="text" id="g_vivienda" data-monto data-gasto placeholder="0"></div></div>
+        <div class="field"><label for="g_servicios">Servicios <span class="muted">(luz, gas, agua, internet, celular)</span></label><div class="money"><span>$</span><input type="text" id="g_servicios" data-monto data-gasto placeholder="0"></div></div>
+        <div class="field"><label for="g_supermercado">Supermercado y comida</label><div class="money"><span>$</span><input type="text" id="g_supermercado" data-monto data-gasto placeholder="0"></div></div>
+        <div class="field"><label for="g_transporte">Transporte <span class="muted">(nafta, SUBE, auto)</span></label><div class="money"><span>$</span><input type="text" id="g_transporte" data-monto data-gasto placeholder="0"></div></div>
+        <div class="field"><label for="g_salud">Salud <span class="muted">(prepaga, remedios)</span></label><div class="money"><span>$</span><input type="text" id="g_salud" data-monto data-gasto placeholder="0"></div></div>
+        <div class="field"><label for="g_educacion">Educación</label><div class="money"><span>$</span><input type="text" id="g_educacion" data-monto data-gasto placeholder="0"></div></div>
+        <div class="field"><label for="g_suscripciones">Suscripciones <span class="muted">(streaming, gimnasio, apps)</span></label><div class="money"><span>$</span><input type="text" id="g_suscripciones" data-monto data-gasto placeholder="0"></div></div>
+        <div class="field"><label for="g_otros">Otros gastos fijos</label><div class="money"><span>$</span><input type="text" id="g_otros" data-monto data-gasto placeholder="0"></div></div>
+      </div>
+      <div class="total"><span>Total de gastos fijos</span><b id="total-gastos">$ 0</b></div>
+    </section>
+
+    <!-- PASO 4 -->
+    <section class="paso hidden" data-paso="4">
+      <h1 class="step-title">Tus deudas y cuotas</h1>
+      <p class="step-intro">Sin juzgar: es solo para saber desde dónde arrancamos.</p>
+      <div class="field"><span class="label">Con la tarjeta de crédito…</span>
+        <div class="options">
+          <label class="opt"><input type="radio" name="tarjeta" value="pago_total">Pago el total todos los meses</label>
+          <label class="opt"><input type="radio" name="tarjeta" value="pago_parcial">A veces pago el mínimo o una parte</label>
+          <label class="opt"><input type="radio" name="tarjeta" value="no_uso">No uso tarjeta de crédito</label>
+        </div></div>
+      <div class="field" id="campo-saldo"><label for="d_tarjeta_saldo">Saldo de tarjeta que venís arrastrando</label>
+        <div class="money"><span>$</span><input type="text" id="d_tarjeta_saldo" data-monto placeholder="0"></div></div>
+      <div class="field"><label for="d_cuotas_mensuales">Cuotas que pagás por mes <span class="muted">(compras en cuotas, con o sin interés)</span></label>
+        <div class="money"><span>$</span><input type="text" id="d_cuotas_mensuales" data-monto placeholder="0"></div></div>
+      <div class="grid2">
+        <div class="field"><label for="d_prestamo_saldo">Préstamos: cuánto debés en total</label>
+          <div class="money"><span>$</span><input type="text" id="d_prestamo_saldo" data-monto placeholder="0"></div></div>
+        <div class="field"><label for="d_prestamo_cuota">Préstamos: cuota por mes</label>
+          <div class="money"><span>$</span><input type="text" id="d_prestamo_cuota" data-monto placeholder="0"></div></div>
+      </div>
+    </section>
+
+    <!-- PASO 5 -->
+    <section class="paso hidden" data-paso="5">
+      <h1 class="step-title">Tus ahorros</h1>
+      <p class="step-intro">Lo que tenés guardado hoy, sumando todo (en cuentas, en efectivo o donde sea).</p>
+      <div class="grid2">
+        <div class="field"><label for="ahorro_ars">Ahorros en pesos</label>
+          <div class="money"><span>$</span><input type="text" id="ahorro_ars" data-monto placeholder="0"></div></div>
+        <div class="field"><label for="ahorro_usd">Ahorros en dólares</label>
+          <div class="money"><span>US$</span><input type="text" id="ahorro_usd" data-monto placeholder="0"></div></div>
+      </div>
+      <div class="field"><span class="label">¿Tus ahorros generan algún rendimiento?</span>
+        <div class="options">
+          <label class="opt"><input type="radio" name="ahorro_rinde" value="si">Sí, generan algún interés o rendimiento</label>
+          <label class="opt"><input type="radio" name="ahorro_rinde" value="no">No, están quietos</label>
+          <label class="opt"><input type="radio" name="ahorro_rinde" value="no_se">No sé</label>
+        </div></div>
+    </section>
+
+    <!-- PASO 6 -->
+    <section class="paso hidden" data-paso="6">
+      <h1 class="step-title">Tus objetivos</h1>
+      <p class="step-intro">¿Para qué querés ordenar tu plata? Pueden ser hasta tres objetivos, grandes o chicos.</p>
+      <div id="objetivos"></div>
+      <div class="field" style="margin-top:28px"><span class="label">Hoy, ¿cómo te sentís con tu plata?</span>
+        <div class="scale">
+          <label class="opt"><input type="radio" name="sentimiento" value="1"><span>Me angustia</span></label>
+          <label class="opt"><input type="radio" name="sentimiento" value="2"><span>Me preocupa</span></label>
+          <label class="opt"><input type="radio" name="sentimiento" value="3"><span>Más o menos</span></label>
+          <label class="opt"><input type="radio" name="sentimiento" value="4"><span>Bastante bien</span></label>
+          <label class="opt"><input type="radio" name="sentimiento" value="5"><span>Tranquilo/a</span></label>
+        </div></div>
+      <div class="field"><label for="preocupacion">¿Qué es lo que más te preocupa o te gustaría resolver? <span class="muted">(opcional)</span></label>
+        <textarea id="preocupacion" maxlength="2000"></textarea></div>
+      <div class="field"><label for="como_nos_conociste">¿Cómo nos conociste?</label>
+        <select id="como_nos_conociste"><option value="">Elegí</option><option>Instagram</option><option>Me lo recomendó alguien</option><option>WhatsApp</option><option>Google</option><option>Otro</option></select></div>
+    </section>
+
+    <div class="form-nav">
+      <button type="button" class="btn ghost" id="atras">Atrás</button>
+      <button type="submit" class="btn" id="siguiente">Siguiente</button>
+    </div>
+    <div class="saved" id="guardado"></div>
+  </form>
+</main>
+
+<script src="/assets/vendor/supabase-2.119.2.js"></script>
+<script src="/assets/cala-app.js"></script>
+<script>
+(async function () {
+  var s = await cala.exigirSesion();
+  if (!s) return;
+  document.getElementById('salir').addEventListener('click', cala.salir);
+
+  var uid = s.user.id;
+  var TOTAL = 6;
+  var paso = 1;
+  var msg = document.getElementById('msg');
+  var $ = function (id) { return document.getElementById(id); };
+  var GASTOS = ['vivienda', 'servicios', 'supermercado', 'transporte', 'salud', 'educacion', 'suscripciones', 'otros'];
+  var PLAZOS = ['Menos de 1 año', '1 a 3 años', '3 a 5 años', 'Más de 5 años'];
+
+  // Objetivos: tres filas
+  var cont = $('objetivos');
+  for (var i = 0; i < 3; i++) {
+    var div = document.createElement('div');
+    div.className = 'obj';
+    div.innerHTML =
+      '<div class="field"><label for="o' + i + '_que">Objetivo ' + (i + 1) + (i ? ' <span class="muted">(opcional)</span>' : '') + '</label>' +
+      '<input type="text" id="o' + i + '_que" maxlength="140" placeholder="' + ['Ej.: armar un fondo para imprevistos', 'Ej.: irme de viaje', 'Ej.: cancelar la tarjeta'][i] + '"></div>' +
+      '<div class="grid2"><div class="field" style="margin:0"><label for="o' + i + '_monto">¿Cuánto necesitás?</label>' +
+      '<div style="display:flex;gap:8px"><select id="o' + i + '_moneda" style="width:96px;flex:none"><option value="ARS">$</option><option value="USD">US$</option></select>' +
+      '<input type="text" id="o' + i + '_monto" data-monto placeholder="0"></div></div>' +
+      '<div class="field" style="margin:0"><label for="o' + i + '_plazo">¿Para cuándo?</label><select id="o' + i + '_plazo"><option value="">Elegí</option>' +
+      PLAZOS.map(function (p) { return '<option>' + p + '</option>'; }).join('') + '</select></div></div>';
+    cont.appendChild(div);
+  }
+  cala.activarMontos();
+
+  function radio(nombre) { var r = document.querySelector('input[name="' + nombre + '"]:checked'); return r ? r.value : null; }
+  function setRadio(nombre, v) { if (v === null || v === undefined) return; var r = document.querySelector('input[name="' + nombre + '"][value="' + v + '"]'); if (r) r.checked = true; }
+  function setMonto(id, v) { $(id).value = (v === null || v === undefined) ? '' : cala.formatear(v); }
+  function val(id) { var v = $(id).value.trim(); return v === '' ? null : v; }
+
+  function totalGastos() {
+    var t = GASTOS.reduce(function (a, k) { return a + (cala.aNumero($('g_' + k).value) || 0); }, 0);
+    $('total-gastos').textContent = cala.pesos(t);
+  }
+  document.querySelectorAll('[data-gasto]').forEach(function (inp) { inp.addEventListener('monto', totalGastos); });
+
+  function toggleSaldo() { $('campo-saldo').classList.toggle('hidden', radio('tarjeta') !== 'pago_parcial'); }
+  document.querySelectorAll('input[name="tarjeta"]').forEach(function (r) { r.addEventListener('change', toggleSaldo); });
+
+  // Cargar lo guardado
+  var res = await Promise.all([
+    cala.sb.from('diagnosticos').select('*').eq('user_id', uid).maybeSingle(),
+    cala.sb.from('perfiles').select('telefono').eq('id', uid).maybeSingle()
+  ]);
+  var d = res[0].data;
+  if (res[1].data && res[1].data.telefono) $('telefono').value = res[1].data.telefono;
+  if (d) {
+    ['edad_rango', 'ocupacion', 'convivencia', 'como_nos_conociste'].forEach(function (k) { if (d[k]) $(k).value = d[k]; });
+    if (d.personas_a_cargo !== null && d.personas_a_cargo !== undefined) $('personas_a_cargo').value = String(Math.min(d.personas_a_cargo, 4));
+    setMonto('ingreso_mensual', d.ingreso_mensual); setMonto('otros_ingresos', d.otros_ingresos);
+    setRadio('ingreso_tipo', d.ingreso_tipo);
+    var g = d.gastos || {}; GASTOS.forEach(function (k) { setMonto('g_' + k, g[k]); });
+    var de = d.deudas || {};
+    setRadio('tarjeta', de.tarjeta);
+    ['tarjeta_saldo', 'cuotas_mensuales', 'prestamo_saldo', 'prestamo_cuota'].forEach(function (k) { setMonto('d_' + k, de[k]); });
+    setMonto('ahorro_ars', d.ahorro_ars); setMonto('ahorro_usd', d.ahorro_usd); setRadio('ahorro_rinde', d.ahorro_rinde);
+    (d.objetivos || []).slice(0, 3).forEach(function (o, i) {
+      if (!o) return;
+      $('o' + i + '_que').value = o.que || ''; $('o' + i + '_moneda').value = o.moneda === 'USD' ? 'USD' : 'ARS';
+      setMonto('o' + i + '_monto', o.monto); $('o' + i + '_plazo').value = o.plazo || '';
+    });
+    setRadio('sentimiento', d.sentimiento);
+    $('preocupacion').value = d.preocupacion || '';
+    if (d.estado !== 'completo' && d.paso_actual) paso = Math.min(Math.max(d.paso_actual, 1), TOTAL);
+  }
+  totalGastos(); toggleSaldo();
+
+  function datosDelForm() {
+    var gastos = {}; GASTOS.forEach(function (k) { var n = cala.aNumero($('g_' + k).value); if (n !== null) gastos[k] = n; });
+    var tarjeta = radio('tarjeta');
+    var deudas = { tarjeta: tarjeta };
+    ['cuotas_mensuales', 'prestamo_saldo', 'prestamo_cuota'].forEach(function (k) { var n = cala.aNumero($('d_' + k).value); if (n !== null) deudas[k] = n; });
+    if (tarjeta === 'pago_parcial') { var sd = cala.aNumero($('d_tarjeta_saldo').value); if (sd !== null) deudas.tarjeta_saldo = sd; }
+    var objetivos = [];
+    for (var i = 0; i < 3; i++) {
+      var que = $('o' + i + '_que').value.trim();
+      if (que) objetivos.push({ que: que, moneda: $('o' + i + '_moneda').value, monto: cala.aNumero($('o' + i + '_monto').value), plazo: $('o' + i + '_plazo').value || null });
+    }
+    var pac = $('personas_a_cargo').value;
+    var sent = radio('sentimiento');
+    return {
+      user_id: uid,
+      edad_rango: val('edad_rango'), ocupacion: val('ocupacion'), convivencia: val('convivencia'),
+      personas_a_cargo: pac === '' ? null : Number(pac),
+      ingreso_mensual: cala.aNumero($('ingreso_mensual').value), ingreso_tipo: radio('ingreso_tipo'),
+      otros_ingresos: cala.aNumero($('otros_ingresos').value),
+      gastos: gastos, deudas: deudas,
+      ahorro_ars: cala.aNumero($('ahorro_ars').value), ahorro_usd: cala.aNumero($('ahorro_usd').value), ahorro_rinde: radio('ahorro_rinde'),
+      objetivos: objetivos, sentimiento: sent ? Number(sent) : null,
+      preocupacion: val('preocupacion'), como_nos_conociste: val('como_nos_conociste')
+    };
+  }
+
+  async function guardar(extra) {
+    var datos = Object.assign(datosDelForm(), extra || {});
+    var r = await cala.sb.from('diagnosticos').upsert(datos, { onConflict: 'user_id' });
+    if (r.error) return r.error;
+    if (paso === 1) {
+      var tel = $('telefono').value.trim();
+      var r2 = await cala.sb.from('perfiles').update({ telefono: tel || null }).eq('id', uid);
+      if (r2.error) return r2.error;
+    }
+    var h = new Date();
+    $('guardado').textContent = 'Guardado a las ' + h.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+    return null;
+  }
+
+  function validar() {
+    if (paso === 2 && cala.aNumero($('ingreso_mensual').value) === null) return 'Cargá tu ingreso mensual aproximado (si hoy no tenés ingresos, poné 0).';
+    if (paso === 6 && !$('o0_que').value.trim()) return 'Contanos al menos un objetivo.';
+    return null;
+  }
+
+  function mostrarPaso() {
+    document.querySelectorAll('.paso').forEach(function (s) { s.classList.toggle('hidden', Number(s.dataset.paso) !== paso); });
+    $('contador').textContent = 'Paso ' + paso + ' de ' + TOTAL;
+    $('barra').style.width = Math.round((paso - 1) / TOTAL * 100) + '%';
+    $('atras').style.visibility = paso === 1 ? 'hidden' : 'visible';
+    $('siguiente').textContent = paso === TOTAL ? 'Terminar mi diagnóstico' : 'Siguiente';
+    cala.ocultar(msg);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  $('atras').addEventListener('click', async function () {
+    if (paso <= 1) return;
+    paso--; mostrarPaso();
+  });
+
+  $('form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var error = validar();
+    if (error) { cala.mostrar(msg, 'error', error); return; }
+    var btn = $('siguiente');
+    cala.ocupado(btn, true, 'Guardando…');
+    var fin = paso === TOTAL;
+    var err = await guardar(fin
+      ? { estado: 'completo', paso_actual: TOTAL, completado_at: new Date().toISOString() }
+      : { paso_actual: Math.max(paso + 1, (d && d.estado !== 'completo' && d.paso_actual) || 1) });
+    cala.ocupado(btn, false);
+    if (err) { cala.mostrar(msg, 'error', cala.traducirError(err)); return; }
+    if (fin) { window.location.href = '/mi-cala/'; return; }
+    paso++; mostrarPaso();
+  });
+
+  mostrarPaso();
+  $('app').classList.remove('hidden');
+})();
+</script>
+</body>
+</html>

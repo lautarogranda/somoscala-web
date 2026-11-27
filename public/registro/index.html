@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Creá tu cuenta · cala</title>
+<link rel="stylesheet" href="/assets/cala.css">
+</head>
+<body>
+<main class="auth">
+  <div class="auth-top"><a href="/" class="brand">cala<span class="dot">.</span></a></div>
+  <div class="card" id="card-form">
+    <h1>Empecemos con calma.</h1>
+    <p class="intro">Creá tu cuenta gratis y completá tu diagnóstico inicial. Te lleva unos 10 minutos.</p>
+
+    <div id="msg" class="msg hidden" role="alert"></div>
+
+    <div id="google-box" class="hidden">
+      <button type="button" id="google" class="btn ghost block">Registrarme con Google</button>
+      <div class="divider">o con tu mail</div>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" autocomplete="given-name" maxlength="80" required>
+      </div>
+      <div class="field">
+        <label for="email">Mail</label>
+        <input type="email" id="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="clave">Contraseña</label>
+        <input type="password" id="clave" autocomplete="new-password" minlength="8" required>
+        <div class="hint">Al menos 8 caracteres, con letras y números.</div>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="acepto" required>
+        <span>Soy mayor de 18 años, leí y acepto los <a href="/terminos/" target="_blank" class="textlink">términos y condiciones</a> y la <a href="/privacidad/" target="_blank" class="textlink">política de privacidad</a>, y presto mi consentimiento para el tratamiento de mis datos.</span>
+      </label>
+      <button type="submit" class="btn block" id="enviar">Crear mi cuenta</button>
+    </form>
+  </div>
+
+  <div class="card hidden" id="card-ok">
+    <h1>Revisá tu mail.</h1>
+    <p class="intro">Te mandamos un mail a <b id="email-ok"></b> para confirmar tu cuenta. Hacé clic en el link y vas a entrar directo a Mi Cala.</p>
+    <p class="muted" style="font-size:14px">¿No te llegó? Fijate en spam o en "Promociones". Puede tardar un par de minutos.</p>
+  </div>
+
+  <div class="auth-foot" id="foot">
+    <p class="muted">¿Ya tenés cuenta? <a href="/ingresar/" class="textlink">Ingresá</a></p>
+  </div>
+</main>
+<script src="/assets/vendor/supabase-2.119.2.js"></script>
+<script src="/assets/cala-app.js"></script>
+<script>
+(async function () {
+  var msg = document.getElementById('msg');
+  if (await cala.sesion()) { window.location.replace('/mi-cala/'); return; }
+
+  if (cala.GOOGLE_HABILITADO) {
+    document.getElementById('google-box').classList.remove('hidden');
+    document.getElementById('google').addEventListener('click', async function () {
+      if (!document.getElementById('acepto').checked) {
+        cala.mostrar(msg, 'error', 'Para continuar, aceptá los términos y la política de privacidad.'); return;
+      }
+      var r = await cala.ingresarConGoogle();
+      if (r.error) cala.mostrar(msg, 'error', cala.traducirError(r.error));
+    });
+  }
+
+  document.getElementById('form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('enviar');
+    var nombre = document.getElementById('nombre').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var clave = document.getElementById('clave').value;
+    var acepto = document.getElementById('acepto').checked;
+
+    if (!nombre || !email || !clave) { cala.mostrar(msg, 'error', 'Completá tu nombre, tu mail y una contraseña.'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { cala.mostrar(msg, 'error', 'Ese mail no parece válido. Revisalo.'); return; }
+    if (clave.length < 8 || !/[a-zA-Z]/.test(clave) || !/\d/.test(clave)) { cala.mostrar(msg, 'error', 'La contraseña tiene que tener al menos 8 caracteres, con letras y números.'); return; }
+    if (!acepto) { cala.mostrar(msg, 'error', 'Para crear tu cuenta, aceptá los términos y la política de privacidad.'); return; }
+
+    cala.ocultar(msg); cala.ocupado(btn, true, 'Creando tu cuenta…');
+    var r = await cala.sb.auth.signUp({
+      email: email,
+      password: clave,
+      options: { data: { nombre: nombre, acepto_terminos: true }, emailRedirectTo: cala.url('/mi-cala/') }
+    });
+    if (r.error) { cala.ocupado(btn, false); cala.mostrar(msg, 'error', cala.traducirError(r.error)); return; }
+
+    // Si la confirmación por mail está desactivada, ya hay sesión: entramos directo
+    if (r.data && r.data.session) { window.location.href = '/mi-cala/'; return; }
+
+    document.getElementById('email-ok').textContent = email;
+    document.getElementById('card-form').classList.add('hidden');
+    document.getElementById('foot').classList.add('hidden');
+    document.getElementById('card-ok').classList.remove('hidden');
+  });
+})();
+</script>
+</body>
+</html>

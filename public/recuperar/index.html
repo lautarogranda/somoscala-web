@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Recuperar contraseña · cala</title>
+<link rel="stylesheet" href="/assets/cala.css">
+</head>
+<body>
+<main class="auth">
+  <div class="auth-top"><a href="/" class="brand">cala<span class="dot">.</span></a></div>
+  <div class="card" id="card-form">
+    <h1>¿Te olvidaste la contraseña?</h1>
+    <p class="intro">Le pasa a cualquiera. Dejanos tu mail y te mandamos un link para crear una nueva.</p>
+    <div id="msg" class="msg hidden" role="alert"></div>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="email">Mail</label>
+        <input type="email" id="email" autocomplete="email" required>
+      </div>
+      <button type="submit" class="btn block" id="enviar">Mandame el link</button>
+    </form>
+  </div>
+  <div class="card hidden" id="card-ok">
+    <h1>Revisá tu mail.</h1>
+    <p class="intro">Si hay una cuenta con <b id="email-ok"></b>, en unos minutos te llega un link para crear tu nueva contraseña.</p>
+    <p class="muted" style="font-size:14px">Fijate también en spam o en "Promociones".</p>
+  </div>
+  <div class="auth-foot"><p><a href="/ingresar/" class="textlink">Volver a ingresar</a></p></div>
+</main>
+<script src="/assets/vendor/supabase-2.119.2.js"></script>
+<script src="/assets/cala-app.js"></script>
+<script>
+(function () {
+  var msg = document.getElementById('msg');
+  document.getElementById('form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('enviar');
+    var email = document.getElementById('email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { cala.mostrar(msg, 'error', 'Escribí un mail válido.'); return; }
+    cala.ocultar(msg); cala.ocupado(btn, true, 'Enviando…');
+    var r = await cala.sb.auth.resetPasswordForEmail(email, { redirectTo: cala.url('/nueva-clave/') });
+    cala.ocupado(btn, false);
+    if (r.error && /rate|limit/i.test(r.error.message || r.error.code || '')) { cala.mostrar(msg, 'error', cala.traducirError(r.error)); return; }
+    // Por seguridad no revelamos si el mail tiene cuenta o no
+    document.getElementById('email-ok').textContent = email;
+    document.getElementById('card-form').classList.add('hidden');
+    document.getElementById('card-ok').classList.remove('hidden');
+  });
+})();
+</script>
+</body>
+</html>

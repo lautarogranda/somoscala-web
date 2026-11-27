@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ingresar · cala</title>
+<link rel="stylesheet" href="/assets/cala.css">
+</head>
+<body>
+<main class="auth">
+  <div class="auth-top"><a href="/" class="brand">cala<span class="dot">.</span></a></div>
+  <div class="card">
+    <h1>Hola de nuevo.</h1>
+    <p class="intro">Ingresá a Mi Cala para ver tu diagnóstico y tu avance.</p>
+
+    <div id="msg" class="msg hidden" role="alert"></div>
+
+    <div id="google-box" class="hidden">
+      <button type="button" id="google" class="btn ghost block">Ingresar con Google</button>
+      <div class="divider">o con tu mail</div>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="email">Mail</label>
+        <input type="email" id="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="clave">Contraseña</label>
+        <input type="password" id="clave" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn block" id="enviar">Ingresar</button>
+    </form>
+  </div>
+  <div class="auth-foot">
+    <p><a href="/recuperar/" class="textlink">Me olvidé la contraseña</a></p>
+    <p class="muted">¿No tenés cuenta? <a href="/registro/" class="textlink">Creala gratis</a></p>
+  </div>
+</main>
+<script src="/assets/vendor/supabase-2.119.2.js"></script>
+<script src="/assets/cala-app.js"></script>
+<script>
+(async function () {
+  var msg = document.getElementById('msg');
+  if (await cala.sesion()) { window.location.replace(cala.destinoSeguro()); return; }
+
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('clave') === 'ok') cala.mostrar(msg, 'ok', 'Listo, ya actualizaste tu contraseña. Ingresá con la nueva.');
+
+  if (cala.GOOGLE_HABILITADO) {
+    document.getElementById('google-box').classList.remove('hidden');
+    document.getElementById('google').addEventListener('click', async function () {
+      var r = await cala.ingresarConGoogle();
+      if (r.error) cala.mostrar(msg, 'error', cala.traducirError(r.error));
+    });
+  }
+
+  document.getElementById('form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('enviar');
+    var email = document.getElementById('email').value.trim();
+    var clave = document.getElementById('clave').value;
+    if (!email || !clave) { cala.mostrar(msg, 'error', 'Completá tu mail y tu contraseña.'); return; }
+    cala.ocultar(msg); cala.ocupado(btn, true, 'Ingresando…');
+    var r = await cala.sb.auth.signInWithPassword({ email: email, password: clave });
+    if (r.error) { cala.ocupado(btn, false); cala.mostrar(msg, 'error', cala.traducirError(r.error)); return; }
+    window.location.href = cala.destinoSeguro();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+/* Estilos compartidos de las páginas de cuenta y de Mi Cala.
+   Misma identidad que la home: Tinta / Arcilla / Papel, Fraunces + Plus Jakarta Sans. */
+
+@font-face{font-family:'Fraunces';src:url(/assets/fonts/fraunces.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Fraunces';src:url(/assets/fonts/fraunces-italic.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Jakarta';src:url(/assets/fonts/jakarta.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --papel:#F4F1EA; --fbfa:#FBFAF6; --tinta:#383F45; --tinta2:#2B3137;
+  --arcilla:#B58B73; --arcilla-cl:#DCC9BA; --bruma:#E7E1D5; --linea:#D8D1C4;
+  --muted:#8A8576; --error:#A4513B; --ok:#4F7A5A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Jakarta',sans-serif;background:var(--papel);color:var(--tinta);
+  -webkit-font-smoothing:antialiased;line-height:1.6;min-height:100vh}
+a{color:inherit}
+.serif{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 360}
+.dot{color:var(--arcilla)}
+.brand{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 380;font-size:28px;letter-spacing:.01em;text-decoration:none}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Jakarta';font-weight:600;font-size:15px;
+  background:var(--tinta);color:var(--papel);padding:14px 26px;border-radius:100px;border:1px solid var(--tinta);
+  cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,opacity .2s}
+.btn:hover{background:var(--tinta2);transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.btn.ghost{background:transparent;color:var(--tinta);border-color:var(--linea)}
+.btn.ghost:hover{background:var(--fbfa)}
+.btn.block{width:100%}
+.textlink{font-weight:600;color:var(--tinta);text-decoration:none;border-bottom:1.5px solid var(--arcilla);padding-bottom:1px}
+
+/* Páginas de acceso (ingresar, registro, recuperar) */
+.auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 20px 60px}
+.auth-top{width:100%;max-width:440px;margin-bottom:36px}
+.card{background:var(--fbfa);border:1px solid var(--linea);border-radius:22px;padding:40px 36px;width:100%;max-width:440px}
+.card h1{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 360;font-size:34px;line-height:1.12;margin-bottom:8px}
+.card .intro{font-size:15px;opacity:.82;margin-bottom:28px}
+.auth-foot{margin-top:24px;font-size:14px;text-align:center}
+.auth-foot p+p{margin-top:8px}
+
+/* Formularios */
+.field{margin-bottom:18px}
+.field label,.label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.field .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+input[type=text],input[type=email],input[type=password],input[type=tel],select,textarea{
+  width:100%;font-family:'Jakarta';font-size:16px;color:var(--tinta);background:#fff;border:1px solid var(--linea);
+  border-radius:12px;padding:13px 14px;transition:border-color .2s,box-shadow .2s;appearance:none}
+textarea{min-height:110px;resize:vertical}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--arcilla);box-shadow:0 0 0 3px rgba(181,139,115,.18)}
+.money{position:relative}
+.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.money input{padding-left:46px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:6px 0 22px}
+.check input{margin-top:4px;width:17px;height:17px;accent-color:var(--tinta);flex:none}
+.options{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:13px 15px;cursor:pointer;font-size:15px;transition:border-color .2s,background .2s}
+.opt input{accent-color:var(--tinta);width:17px;height:17px;flex:none}
+.opt:has(input:checked){border-color:var(--tinta);background:var(--fbfa)}
+.divider{display:flex;align-items:center;gap:14px;margin:22px 0;font-size:13px;color:var(--muted)}
+.divider:before,.divider:after{content:'';flex:1;height:1px;background:var(--linea)}
+
+/* Mensajes */
+.msg{border-radius:12px;padding:13px 15px;font-size:14px;margin-bottom:18px}
+.msg.error{background:#F6E7E1;color:var(--error)}
+.msg.ok{background:#E5EEE6;color:var(--ok)}
+
+/* Área privada */
+.app-nav{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.app-nav .in{max-width:960px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between}
+.app-nav .links{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:500}
+.app-nav .links a,.app-nav .links button{color:var(--tinta);opacity:.82;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+.app-nav .links a:hover,.app-nav .links button:hover{opacity:1}
+.app{max-width:960px;margin:0 auto;padding:48px 24px 80px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--arcilla);margin-bottom:12px}
+.app h1{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 360;font-size:clamp(32px,5vw,46px);line-height:1.1}
+.app h2{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 380;font-size:25px;line-height:1.2;margin-bottom:8px}
+.panel{background:var(--fbfa);border:1px solid var(--linea);border-radius:22px;padding:32px;margin-top:24px}
+.panel.dark{background:var(--tinta2);border-color:var(--tinta2);color:var(--papel)}
+.panel.dark .btn{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.stat{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px}
+.stat .k{font-size:12.5px;color:var(--muted);font-weight:600}
+.stat .v{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 400;font-size:26px;margin-top:4px}
+.progress{height:6px;background:var(--bruma);border-radius:10px;overflow:hidden;margin:18px 0 8px}
+.progress i{display:block;height:100%;background:var(--arcilla);border-radius:10px;transition:width .4s}
+ul.clean{list-style:none}
+ul.clean li{padding:10px 0;border-top:1px solid var(--linea);font-size:15px}
+ul.clean li:first-child{border-top:0}
+
+/* Cuestionario */
+.steps-head{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600}
+.step-title{margin:26px 0 6px}
+.step-intro{opacity:.82;margin-bottom:26px;max-width:56ch}
+.form-nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--linea);margin-top:8px;padding-top:16px;font-weight:600}
+.total b{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 420;font-size:24px}
+.obj{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px;margin-bottom:14px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale .opt{flex-direction:column;gap:6px;text-align:center;font-size:12.5px;padding:12px 6px}
+.saved{font-size:12.5px;color:var(--muted);text-align:right;min-height:18px;margin-top:10px}
+
+/* Páginas legales */
+.legal{max-width:760px;margin:0 auto;padding:48px 24px 90px}
+.legal h1{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 360;font-size:clamp(32px,5vw,44px);line-height:1.1;margin-bottom:8px}
+.legal h2{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 400;font-size:22px;margin:36px 0 10px}
+.legal p,.legal li{font-size:15.5px;margin-bottom:12px}
+.legal ul{padding-left:22px}
+.legal .box{background:var(--fbfa);border:1px solid var(--linea);border-radius:16px;padding:20px;font-size:14px;margin-top:24px}
+
+@media(max-width:720px){
+  .card{padding:32px 22px}
+  .grid2,.stats{grid-template-columns:1fr}
+  .app-nav .links{gap:16px}
+  .app-nav .links .opt-hide{display:none}
+  .scale{grid-template-columns:1fr}
+  .scale .opt{flex-direction:row;text-align:left;font-size:14px}
+  .panel{padding:24px 20px}
+}
