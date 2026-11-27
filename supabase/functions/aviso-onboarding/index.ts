@@ -7,7 +7,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import "./shim.ts";
 // Mismo archivo que usa la web, fijado a un commit para que no cambie solo:
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@9d4535a2f14e83b70fb96e27d2e14f22749c2009/public/assets/cala-diagnostico.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@78daa49b4f1a00faa2c5b526eb5fb9efbb606884/public/assets/cala-diagnostico.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import * as PDFLib from "npm:pdf-lib@1.17.1";
 import fontkit from "npm:@pdf-lib/fontkit@1.1.1";
@@ -18,7 +18,7 @@ const WEB = "https://somoscala.lat";
 const WHATSAPP = "5491171722509";
 const D = (globalThis as any).calaDiag;
 // Fuentes de la marca para el PDF (mismo commit que el script). Si fallan, el informe usa fuentes estándar.
-const REPO = "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@SHA_FUENTES/public/assets/fonts/pdf/";
+const REPO = "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@78daa49b4f1a00faa2c5b526eb5fb9efbb606884/public/assets/fonts/pdf/";
 let fuentesCache: any = null;
 async function fuentes() {
   if (fuentesCache) return fuentesCache;
