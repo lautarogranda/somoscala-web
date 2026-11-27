@@ -1,18 +1,22 @@
 // Cierres mensuales de Cala. Tres tareas, según { accion }:
 //  - "aviso": alguien guardó un cierre (lo dispara un trigger). Si su plan es Acompañamiento u Hogar, mail al asesor.
 //  - "recordatorios": el día 1 y el día 5 (pg_cron) recuerda el cierre del mes anterior a quien no lo hizo.
+//  - "actualizaciones": (pg_cron cada 5 min) si alguien editó un cierre ya avisado y hace 10 minutos que no lo toca,
+//    manda al asesor el aviso actualizado con qué cambió (solo planes Acompañamiento y Hogar).
 //  - "ipc": actualiza la tabla ipc con la serie oficial del INDEC (para mostrar montos en pesos de hoy).
 // Todo es idempotente: llamarla de más no manda mails repetidos.
 // Secrets: RESEND_API_KEY, AVISO_EMAIL, AVISO_FROM (opcional).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import "./shim.ts";
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@b543591d313ee2c71ac87cee6179636fb526e24a/public/assets/cala-diagnostico.js";
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@b543591d313ee2c71ac87cee6179636fb526e24a/public/assets/cala-evolucion.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@4691e1ea68db6b1a43668ac41994f86857acc6e7/public/assets/cala-diagnostico.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@4691e1ea68db6b1a43668ac41994f86857acc6e7/public/assets/cala-evolucion.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const WEB = "https://somoscala.lat";
 const D = (globalThis as any).calaDiag;
 const E = (globalThis as any).calaEvo;
+const META = ["id", "user_id", "estado", "paso_actual", "creado_at", "actualizado_at", "completado_at", "aviso_enviado_at", "aviso_snapshot", "cambios_pendientes_at", "indice"];
+const datosDe = (row: any) => Object.fromEntries(Object.entries(row || {}).filter(([k]) => !META.includes(k)));
 // Serie del IPC nacional, nivel general (INDEC, base dic-2016), en la API de series de tiempo del Estado.
 const IPC_URL = "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELNAL_DICI_M_26&format=json&limit=1000";
 
@@ -40,7 +44,7 @@ function hoyAR() {
   return { y, m, d };
 }
 
-function mailAviso(p: any, c: any, serie: any[], diag: any) {
+function mailAviso(p: any, c: any, serie: any[], diag: any, extra = "") {
   const nombre = [p?.nombre, p?.apellido].filter(Boolean).join(" ") || p?.email || "Cliente";
   const u = serie[serie.length - 1], ant = serie.length > 1 ? serie[serie.length - 2] : null, ini = serie[0];
   const dl = (a: number | null, b: number | null) => (a == null || b == null) ? "" : (b - a > 0 ? " (▲ +" + (b - a) + ")" : b - a < 0 ? " (▼ " + (b - a) + ")" : " (igual)");
@@ -53,6 +57,7 @@ function mailAviso(p: any, c: any, serie: any[], diag: any) {
   <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#B58B73;margin:0">Cierre de ${esc(E.periodoTexto(c.periodo))}</p>
   <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:28px;margin:6px 0 4px">${esc(nombre)}</h1>
   <p style="margin:0 0 16px;color:#6b665a">${esc(PLANES[p?.plan] || "")} · ${serie.length - 1} ${serie.length - 1 === 1 ? "cierre cargado" : "cierres cargados"}</p>
+  ${extra}
   <div style="border:1px solid #D8D1C4;border-radius:14px;padding:16px;background:#FBFAF6">
     <table style="width:100%;border-collapse:collapse;font-size:14px">
       ${fila("Índice CALA", (u.indice ?? "–") + dl(ant?.indice ?? null, u.indice) + " · al inicio " + (ini.indice ?? "–"))}
@@ -100,9 +105,8 @@ Deno.serve(async (req: Request) => {
 
     if (!key) return Response.json({ omitido: "falta RESEND_API_KEY" });
 
-    if (accion === "aviso") {
-      const { data: c } = await sb.from("cierres").select("*").eq("id", body.cierre_id).maybeSingle();
-      if (!c || c.aviso_enviado_at) return Response.json({ omitido: "no corresponde" });
+    // Aviso al asesor de un cierre (nuevo o actualizado)
+    const avisar = async (c: any, actualizacion: null | { antes: any; cambios: string[] | null }) => {
       const { data: p } = await sb.from("perfiles").select("*").eq("id", c.user_id).maybeSingle();
       let enviado = false;
       if (para && (p?.plan === "acompanamiento" || p?.plan === "hogar")) {
@@ -115,14 +119,46 @@ Deno.serve(async (req: Request) => {
           const serie = E.serie(diag, cs || [], ipc || []);
           const nombre = [p?.nombre, p?.apellido].filter(Boolean).join(" ") || p?.email || "Cliente";
           const u = serie[serie.length - 1];
+          let extra = "";
+          if (actualizacion) {
+            const cambios = actualizacion.cambios;
+            extra = `<div style="border:1px solid #fbb315;background:#FFF7E3;border-radius:14px;padding:16px;margin:0 0 16px">
+              <p style="margin:0;font-weight:bold">${esc(p?.nombre || "La persona")} corrigió su cierre después del último aviso.</p>
+              <p style="margin:4px 0 0;font-size:14px">Estos son los números actualizados; reemplazan a los del mail anterior.</p>
+              ${actualizacion.antes && actualizacion.antes.indice?.total != null ? `<p style="margin:10px 0 0;font-size:14px"><b>Índice CALA:</b> ${actualizacion.antes.indice.total} → ${u.indice ?? "–"}</p>` : ""}
+              <p style="margin:12px 0 0;font-weight:bold;font-size:14px">Qué cambió</p>
+              ${cambios && cambios.length ? "<ul style='margin:8px 0 0;padding-left:18px'>" + cambios.slice(0, 14).map((x) => `<li style="margin-bottom:4px">${esc(x)}</li>`).join("") + "</ul>" : "<p style='margin:8px 0 0'>No tenemos guardada la versión anterior para detallarlo.</p>"}</div>`;
+          }
           const err = await enviar(key, from, para.split(",").map((x) => x.trim()).filter(Boolean),
-            `Cierre de ${E.periodoTexto(c.periodo, false)}: ${nombre}` + (u.indice != null ? ` · Índice ${u.indice}` : ""), mailAviso(p, c, serie, diag));
-          if (err) return Response.json({ error: "resend", detalle: err }, { status: 502 });
+            (actualizacion ? "Corrigió su cierre de " : "Cierre de ") + `${E.periodoTexto(c.periodo, false)}: ${nombre}` + (u.indice != null ? ` · Índice ${u.indice}` : ""), mailAviso(p, c, serie, diag, extra));
+          if (err) return { err };
           enviado = true;
         }
       }
-      await sb.from("cierres").update({ aviso_enviado_at: new Date().toISOString() }).eq("id", c.id);
-      return Response.json({ ok: true, enviado, plan: p?.plan || null });
+      await sb.from("cierres").update({ aviso_enviado_at: new Date().toISOString(), aviso_snapshot: Object.assign(datosDe(c), { indice: c.indice }), cambios_pendientes_at: null }).eq("id", c.id);
+      return { err: null, enviado, plan: p?.plan || null };
+    };
+
+    if (accion === "aviso") {
+      const { data: c } = await sb.from("cierres").select("*").eq("id", body.cierre_id).maybeSingle();
+      if (!c || c.aviso_enviado_at) return Response.json({ omitido: "no corresponde" });
+      const r = await avisar(c, null);
+      if (r.err) return Response.json({ error: "resend", detalle: r.err }, { status: 502 });
+      return Response.json({ ok: true, enviado: r.enviado, plan: r.plan });
+    }
+
+    if (accion === "actualizaciones") {
+      const limite = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+      const { data: lista } = await sb.from("cierres").select("*").lt("cambios_pendientes_at", limite);
+      const hechos: any[] = [];
+      for (const c of lista || []) {
+        const antes = c.aviso_snapshot || null;
+        const cambios = antes ? E.diferencias(antes, c) : null;
+        if (antes && !cambios.length) { await sb.from("cierres").update({ cambios_pendientes_at: null }).eq("id", c.id); continue; }
+        const r = await avisar(c, { antes, cambios });
+        hechos.push({ cierre: c.id, enviado: r.enviado, error: r.err || undefined });
+      }
+      return Response.json({ ok: true, hechos });
     }
 
     if (accion === "recordatorios") {

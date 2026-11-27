@@ -2,12 +2,15 @@
 // Lo dispara un trigger de la base (diagnosticos.estado -> 'completo').
 // 1) Mail a Cala con un resumen y el informe completo en PDF adjunto.
 // 2) Mail al usuario con su Índice CALA y cómo se calculó (activable con ENVIAR_AL_USUARIO).
+// 3) { accion: "actualizaciones" } (pg_cron cada 5 min): si alguien editó su diagnóstico después del aviso y hace
+//    10 minutos que no toca nada, manda a Cala un mail de actualización con qué cambió y el PDF nuevo.
 // El cálculo usa el MISMO archivo que la web (cala-diagnostico.js), importado por commit.
 // Secrets: RESEND_API_KEY, AVISO_EMAIL (uno o varios, separados por coma), AVISO_FROM (opcional).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import "./shim.ts";
 // Mismo archivo que usa la web, fijado a un commit para que no cambie solo:
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@78daa49b4f1a00faa2c5b526eb5fb9efbb606884/public/assets/cala-diagnostico.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@4691e1ea68db6b1a43668ac41994f86857acc6e7/public/assets/cala-diagnostico.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@4691e1ea68db6b1a43668ac41994f86857acc6e7/public/assets/cala-evolucion.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import * as PDFLib from "npm:pdf-lib@1.17.1";
 import fontkit from "npm:@pdf-lib/fontkit@1.1.1";
@@ -17,6 +20,9 @@ const ENVIAR_AL_USUARIO = true; // mail al usuario con su Índice CALA (aprobado
 const WEB = "https://somoscala.lat";
 const WHATSAPP = "5491171722509";
 const D = (globalThis as any).calaDiag;
+const E = (globalThis as any).calaEvo;
+const META = ["id", "user_id", "estado", "paso_actual", "creado_at", "actualizado_at", "completado_at", "aviso_enviado_at", "aviso_snapshot", "cambios_pendientes_at", "indice"];
+const datosDe = (row: any) => Object.fromEntries(Object.entries(row || {}).filter(([k]) => !META.includes(k)));
 // Fuentes de la marca para el PDF (mismo commit que el script). Si fallan, el informe usa fuentes estándar.
 const REPO = "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@78daa49b4f1a00faa2c5b526eb5fb9efbb606884/public/assets/fonts/pdf/";
 let fuentesCache: any = null;
@@ -43,7 +49,7 @@ function pilaresHtml(ix: any) {
     <div style="font-size:14px">${esc(p.dato)}</div><div style="font-size:12.5px;color:#8A8576">${esc(p.regla)}</div></div>`).join("");
 }
 
-function mailAsesor(p: any, d: any, a: any) {
+function mailAsesor(p: any, d: any, a: any, extra = "") {
   const c = a.calc, ix = a.indice;
   const nombre = [p?.nombre, p?.apellido].filter(Boolean).join(" ") || p?.email || "Sin nombre";
   const tel = String(p?.telefono || "").replace(/\D/g, "");
@@ -54,6 +60,7 @@ function mailAsesor(p: any, d: any, a: any) {
   <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#B58B73;margin:0">Nuevo diagnóstico</p>
   <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:28px;margin:6px 0 4px">${esc(nombre)}</h1>
   <p style="margin:0 0 16px;color:#6b665a">${esc(p?.email || "")}${p?.telefono ? " · " + esc(p.telefono) : ""}</p>
+  ${extra}
   <div style="border:1px solid #D8D1C4;border-radius:14px;padding:16px;background:#FBFAF6">
     ${ix.total !== null ? `<p style="margin:0 0 6px;font-weight:bold"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${ix.banda.color};vertical-align:middle;margin-right:8px"></span>Índice CALA ${ix.total}/100 · ${esc(ix.banda.nombre)}</p>` : ""}
     <p style="margin:0;font-size:14px;color:#6b665a">Semáforo: ${esc(a.lectura)}</p>
@@ -106,37 +113,86 @@ async function enviar(key: string, from: string, to: string[], subject: string, 
   return r.ok ? null : await r.text();
 }
 
+function nombreDe(p: any, def = "Nuevo cliente") { return [p?.nombre, p?.apellido].filter(Boolean).join(" ") || p?.email || def; }
+function archivoPDF(nombre: string, sufijo = "") {
+  return ("Cala - Diagnostico - " + nombre + sufijo).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w .()-]/g, "") + ".pdf";
+}
+const fechaAR = (t: string | number | Date, conHora = false) => new Date(t).toLocaleString("es-AR", { timeZone: "America/Argentina/Buenos_Aires", day: "2-digit", month: "2-digit", year: "numeric", ...(conHora ? { hour: "2-digit", minute: "2-digit" } : {}) });
+
+function bloqueCambios(p: any, d: any, antes: any, cambios: string[] | null) {
+  const nom = esc(p?.nombre || "La persona");
+  const ixA = antes ? D.indiceCala(antes).total : null, ixN = D.indiceCala(d).total;
+  const cA = antes ? D.calcular(antes) : null, cN = D.calcular(d);
+  const lista = cambios && cambios.length
+    ? "<ul style='margin:8px 0 0;padding-left:18px'>" + cambios.slice(0, 14).map((x) => `<li style="margin-bottom:4px">${esc(x)}</li>`).join("") + "</ul>" + (cambios.length > 14 ? `<p style="margin:6px 0 0;font-size:13px">Y ${cambios.length - 14} cambios más.</p>` : "")
+    : "<p style='margin:8px 0 0'>No tenemos guardada la versión anterior, así que esta vez no podemos detallar qué cambió (desde ahora sí). Mirá el informe adjunto completo.</p>";
+  return `<div style="border:1px solid #fbb315;background:#FFF7E3;border-radius:14px;padding:16px;margin:0 0 16px">
+    <p style="margin:0;font-weight:bold">${nom} modificó sus respuestas después del último aviso.</p>
+    <p style="margin:4px 0 0;font-size:14px">Este mail reemplaza al anterior: el PDF adjunto es el informe actualizado.</p>
+    ${antes ? `<p style="margin:10px 0 0;font-size:14px"><b>Índice CALA:</b> ${ixA ?? "–"} → ${ixN ?? "–"} · <b>Le queda por mes:</b> ${D.pesos(cA.ahorro)} → ${D.pesos(cN.ahorro)}</p>` : ""}
+    <p style="margin:12px 0 0;font-weight:bold;font-size:14px">Qué cambió</p>${lista}</div>`;
+}
+
+async function enviarAsesor(sb: any, key: string, from: string, para: string, d: any, p: any, actualizacion: null | { antes: any; cambios: string[] | null }) {
+  const a = D.analizar(d);
+  const nombre = nombreDe(p), ix = a.indice;
+  const asunto = actualizacion
+    ? `Actualizó su diagnóstico: ${nombre}` + (ix.total !== null ? ` · Índice ${ix.total}` + (actualizacion.antes && D.indiceCala(actualizacion.antes).total !== ix.total ? ` (antes ${D.indiceCala(actualizacion.antes).total})` : "") : "")
+    : `Nuevo diagnóstico: ${nombre}` + (ix.total !== null ? ` · Índice ${ix.total}` : "");
+  const fecha = fechaAR(d.completado_at || Date.now()) + (actualizacion ? " · actualizado el " + fechaAR(d.actualizado_at || Date.now(), true) : "");
+  const fts = await fuentes();
+  const pdf = await generarInforme({ PDFLib, fontkit: fts ? fontkit : undefined, fuentes: fts, D, p, d, a, fecha });
+  const html = mailAsesor(p, d, a, actualizacion ? bloqueCambios(p, d, actualizacion.antes, actualizacion.cambios) : "");
+  const err = await enviar(key, from, para.split(",").map((x) => x.trim()).filter(Boolean), asunto, html, [{ filename: archivoPDF(nombre, actualizacion ? " (actualizado)" : ""), content: base64(pdf) }]);
+  if (err) return { err, fts };
+  await sb.from("diagnosticos").update({ aviso_enviado_at: new Date().toISOString(), aviso_snapshot: datosDe(d), cambios_pendientes_at: null }).eq("user_id", d.user_id);
+  return { err: null, fts, a };
+}
+
 Deno.serve(async (req: Request) => {
   try {
-    const { user_id } = await req.json();
-    if (!user_id) return Response.json({ error: "falta user_id" }, { status: 400 });
+    const body = await req.json().catch(() => ({}));
     const key = Deno.env.get("RESEND_API_KEY"), para = Deno.env.get("AVISO_EMAIL");
     if (!key || !para) return Response.json({ omitido: "faltan RESEND_API_KEY o AVISO_EMAIL" });
     const from = Deno.env.get("AVISO_FROM") || "Cala <hola@somoscala.lat>";
-
     const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+    // Cambios hechos después del aviso: un mail por persona cuando pasan 10 minutos sin nuevos cambios
+    if (body?.accion === "actualizaciones") {
+      const limite = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+      const { data: lista } = await sb.from("diagnosticos").select("*").lt("cambios_pendientes_at", limite).eq("estado", "completo");
+      const hechos: any[] = [];
+      for (const d of lista || []) {
+        const antes = d.aviso_snapshot || null;
+        const cambios = antes ? E.diferencias(antes, d) : null;
+        if (antes && !cambios.length) {
+          await sb.from("diagnosticos").update({ cambios_pendientes_at: null }).eq("user_id", d.user_id);
+          hechos.push({ user_id: d.user_id, omitido: "sin cambios reales" });
+          continue;
+        }
+        const { data: p } = await sb.from("perfiles").select("*").eq("id", d.user_id).maybeSingle();
+        const r = await enviarAsesor(sb, key, from, para, d, p, { antes, cambios });
+        hechos.push({ user_id: d.user_id, enviado: !r.err, cambios: cambios ? cambios.length : null, error: r.err || undefined });
+      }
+      return Response.json({ ok: true, hechos });
+    }
+
+    const { user_id } = body || {};
+    if (!user_id) return Response.json({ error: "falta user_id" }, { status: 400 });
     const { data: d } = await sb.from("diagnosticos").select("*").eq("user_id", user_id).maybeSingle();
     if (!d || d.estado !== "completo" || d.aviso_enviado_at) return Response.json({ omitido: "no corresponde" });
     const { data: p } = await sb.from("perfiles").select("*").eq("id", user_id).maybeSingle();
 
-    const a = D.analizar(d);
-    const nombre = [p?.nombre, p?.apellido].filter(Boolean).join(" ") || p?.email || "Nuevo cliente";
-    const ix = a.indice;
-    const asunto = `Nuevo diagnóstico: ${nombre}` + (ix.total !== null ? ` · Índice ${ix.total}` : "");
-    const fecha = new Date(d.completado_at || Date.now()).toLocaleDateString("es-AR", { timeZone: "America/Argentina/Buenos_Aires" });
-    const fts = await fuentes();
-    const pdf = await generarInforme({ PDFLib, fontkit: fts ? fontkit : undefined, fuentes: fts, D, p, d, a, fecha });
-    const archivo = ("Cala - Diagnostico - " + nombre).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w .-]/g, "") + ".pdf";
-    const err = await enviar(key, from, para.split(",").map((x) => x.trim()).filter(Boolean), asunto, mailAsesor(p, d, a), [{ filename: archivo, content: base64(pdf) }]);
-    if (err) return Response.json({ error: "resend", detalle: err }, { status: 502 });
+    const r = await enviarAsesor(sb, key, from, para, d, p, null);
+    if (r.err) return Response.json({ error: "resend", detalle: r.err }, { status: 502 });
+    const ix = r.a.indice;
 
     let usuario = "desactivado";
     if (ENVIAR_AL_USUARIO && p?.email && ix.total !== null) {
       const e2 = await enviar(key, from, [p.email], `Tu Índice CALA: ${ix.total}/100`, mailUsuario(p, ix));
       usuario = e2 ? "error: " + e2 : "enviado";
     }
-    await sb.from("diagnosticos").update({ aviso_enviado_at: new Date().toISOString() }).eq("user_id", user_id);
-    return Response.json({ ok: true, usuario, fuentes: fts ? "marca" : "estandar" });
+    return Response.json({ ok: true, usuario, fuentes: r.fts ? "marca" : "estandar" });
   } catch (e) {
     return Response.json({ error: String(e) }, { status: 500 });
   }
