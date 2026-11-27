@@ -54,11 +54,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--arcilla)
 .money{position:relative}
 .money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
 .money input{padding-left:46px}
+.money.usd input{padding-left:58px}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:6px 0 22px}
 .check input{margin-top:4px;width:17px;height:17px;accent-color:var(--tinta);flex:none}
 .options{display:grid;gap:10px}
-.opt{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:13px 15px;cursor:pointer;font-size:15px;transition:border-color .2s,background .2s}
-.opt input{accent-color:var(--tinta);width:17px;height:17px;flex:none}
+.opt{display:flex;gap:12px;align-items:center;line-height:1.35;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:13px 15px;cursor:pointer;font-size:15px;transition:border-color .2s,background .2s}
+.opt input{accent-color:var(--tinta);width:17px;height:17px;flex:none;margin:0}
+.field .opt{display:flex;font-size:15px;font-weight:400;margin:0}
+.field .scale .opt{font-size:12.5px}
 .opt:has(input:checked){border-color:var(--tinta);background:var(--fbfa)}
 .divider{display:flex;align-items:center;gap:14px;margin:22px 0;font-size:13px;color:var(--muted)}
 .divider:before,.divider:after{content:'';flex:1;height:1px;background:var(--linea)}
@@ -118,6 +121,6 @@ ul.clean li:first-child{border-top:0}
   .app-nav .links{gap:16px}
   .app-nav .links .opt-hide{display:none}
   .scale{grid-template-columns:1fr}
-  .scale .opt{flex-direction:row;text-align:left;font-size:14px}
+  .field .scale .opt{flex-direction:row;text-align:left;font-size:14px}
   .panel{padding:24px 20px}
 }

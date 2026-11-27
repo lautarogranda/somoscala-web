@@ -24,7 +24,7 @@
   <!-- Sin diagnóstico o a medias -->
   <section class="panel dark hidden" id="pendiente">
     <h2 id="pend-titulo">Tu primer paso: el diagnóstico inicial</h2>
-    <p style="opacity:.86;max-width:56ch">Contanos cómo están hoy tus ingresos, tus gastos, tus deudas y tus ahorros. Son 6 pasos y se guarda solo, así que podés hacerlo en partes.</p>
+    <p style="opacity:.86;max-width:56ch">Contanos cómo están hoy tus ingresos, tus gastos, tus deudas y tus ahorros. Son 7 pasos y se guarda solo, así que podés hacerlo en partes.</p>
     <div class="progress" style="background:rgba(244,241,234,.18)"><i id="pend-barra" style="width:0%"></i></div>
     <p style="font-size:13px;opacity:.7;margin-bottom:20px" id="pend-texto">Todavía no empezaste.</p>
     <a href="/mi-cala/diagnostico/" class="btn" id="pend-btn">Empezar mi diagnóstico</a>
@@ -34,13 +34,8 @@
   <section class="hidden" id="completo">
     <div class="panel">
       <h2>Tu foto de hoy</h2>
-      <p class="muted" style="font-size:14px">Una estimación con lo que cargaste. En la charla la repasamos juntos y armamos tu Índice CALA.</p>
-      <div class="stats">
-        <div class="stat"><div class="k">Ingresos por mes</div><div class="v" id="s-ingresos">–</div></div>
-        <div class="stat"><div class="k">Gastos fijos y cuotas</div><div class="v" id="s-gastos">–</div></div>
-        <div class="stat"><div class="k">Te queda por mes</div><div class="v" id="s-margen">–</div></div>
-      </div>
-      <p style="margin-top:18px;font-size:15px" id="s-lectura"></p>
+      <p class="muted" style="font-size:14px;margin-bottom:20px">Una estimación con lo que cargaste. En la charla la repasamos juntos y armamos tu Índice CALA.</p>
+      <div id="panel-foto" style="max-width:560px"></div>
     </div>
     <div class="grid2">
       <div class="panel">
@@ -81,6 +76,7 @@
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js"></script>
+<script src="/assets/cala-diagnostico.js"></script>
 <script>
 (async function () {
   var s = await cala.exigirSesion();
@@ -101,7 +97,7 @@
   document.getElementById('d-telefono').value = perfil.telefono || '';
   document.getElementById('d-email').value = s.user.email || '';
 
-  var TOTAL_PASOS = 6;
+  var TOTAL_PASOS = 7;
   if (!diag || diag.estado !== 'completo') {
     var el = document.getElementById('pendiente');
     el.classList.remove('hidden');
@@ -114,29 +110,17 @@
     }
   } else {
     document.getElementById('completo').classList.remove('hidden');
-    var g = diag.gastos || {}, d = diag.deudas || {};
-    var suma = function (o, claves) { return claves.reduce(function (t, k) { return t + (Number(o[k]) || 0); }, 0); };
-    var ingresos = (Number(diag.ingreso_mensual) || 0) + (Number(diag.otros_ingresos) || 0);
-    var gastos = suma(g, Object.keys(g)) + suma(d, ['cuotas_mensuales', 'prestamo_cuota']);
-    var margen = ingresos - gastos;
-    document.getElementById('s-ingresos').textContent = cala.pesos(ingresos);
-    document.getElementById('s-gastos').textContent = cala.pesos(gastos);
-    document.getElementById('s-margen').textContent = (margen < 0 ? '−' : '') + cala.pesos(Math.abs(margen));
-    var lectura = document.getElementById('s-lectura');
-    if (ingresos <= 0) lectura.textContent = 'No cargaste ingresos, así que no podemos estimar tu margen. Lo vemos en la charla.';
-    else if (margen < 0) lectura.textContent = 'Hoy tus gastos fijos y cuotas superan tus ingresos. Es más común de lo que parece, y es justo el punto de partida para ordenar.';
-    else {
-      var pct = Math.round(margen / ingresos * 100);
-      lectura.textContent = 'Después de tus gastos fijos y cuotas te queda cerca del ' + pct + '% de tus ingresos para el resto de tus gastos y para ahorrar.';
-    }
+    var c = calaDiag.calcular(diag);
+    calaDiag.render(document.getElementById('panel-foto'), c, { sinTitulo: true });
 
     var ah = document.getElementById('s-ahorros');
     var items = [];
     items.push('En pesos: <b>' + cala.pesos(diag.ahorro_ars) + '</b>');
     items.push('En dólares: <b>US$ ' + cala.formatear(diag.ahorro_usd || 0) + '</b>');
-    if (gastos > 0 && diag.ahorro_ars) {
-      var meses = (Number(diag.ahorro_ars) || 0) / gastos;
-      items.push('Tus pesos ahorrados cubren unos <b>' + (meses < 1 ? 'menos de 1 mes' : Math.floor(meses) + (Math.floor(meses) === 1 ? ' mes' : ' meses')) + '</b> de gastos fijos y cuotas.');
+    if (c.mesesCubiertos !== null) {
+      var m = c.mesesCubiertos;
+      items.push('Tus ahorros cubren <b>' + (m < 1 ? 'menos de 1 mes' : (Math.floor(m * 10) / 10).toLocaleString('es-AR') + ' meses') + '</b> de gastos' +
+        (c.fondoMeses > 0 ? ' (tu meta: ' + c.fondoMeses + ' meses).' : '.'));
     }
     ah.innerHTML = items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
 
