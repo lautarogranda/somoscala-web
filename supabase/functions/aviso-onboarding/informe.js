@@ -214,13 +214,13 @@ export async function generarInforme({ PDFLib, fontkit, fuentes, D, p, d, a, fec
   if (a.mejoras.length) {
     mini('TEMAS A TRATAR');
     a.mejoras.slice(0, 3).forEach((m, i) => item(m, (i + 1) + '.', { x: ix0, w: iw, size: 9.3, lh: 12.8, gap: 3 }));
-    if (a.mejoras.length > 3) { txt('+ ' + (a.mejoras.length - 3) + ' puntos más en la página 2', ix0 + 20, y - 7, F.sans, 8, C.muted); y -= 13; }
+    if (a.mejoras.length > 3) { txt('+ ' + (a.mejoras.length - 3) + ' puntos más en Diagnóstico', ix0 + 20, y - 7, F.sans, 8, C.muted); y -= 13; }
     y -= 3;
   }
   if (a.revisar.length) {
     mini('PREGUNTAS PARA HACERLE (DATOS A REVISAR)');
     a.revisar.slice(0, 3).forEach((r) => item(r, '?', { x: ix0, w: iw, size: 9.3, lh: 12.8, gap: 3 }));
-    if (a.revisar.length > 3) { txt('+ ' + (a.revisar.length - 3) + ' más en la página 2', ix0 + 20, y - 7, F.sans, 8, C.muted); y -= 13; }
+    if (a.revisar.length > 3) { txt('+ ' + (a.revisar.length - 3) + ' más en Diagnóstico', ix0 + 20, y - 7, F.sans, 8, C.muted); y -= 13; }
     y -= 3;
   }
   if (alertas.length) {
