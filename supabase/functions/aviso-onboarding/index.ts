@@ -7,7 +7,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import "./shim.ts";
 // Mismo archivo que usa la web, fijado a un commit para que no cambie solo:
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@f79dc1be391fc311ab651d906e0422edfc3919ae/public/assets/cala-diagnostico.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@9d4535a2f14e83b70fb96e27d2e14f22749c2009/public/assets/cala-diagnostico.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import * as PDFLib from "npm:pdf-lib@1.17.1";
 import { generarInforme } from "./informe.js";
