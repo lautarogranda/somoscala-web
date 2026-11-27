@@ -34,8 +34,13 @@
   <!-- Diagnóstico completo -->
   <section class="hidden" id="completo">
     <div class="panel">
+      <h2>Tu Índice CALA</h2>
+      <p class="muted" style="font-size:14px;margin-bottom:22px">Un número de 0 a 100 que resume tu salud financiera a partir de cuatro pilares. Abajo te mostramos cómo llegamos a tu número.</p>
+      <div id="panel-indice"></div>
+    </div>
+    <div class="panel">
       <h2>Tu foto de hoy</h2>
-      <p class="muted" style="font-size:14px;margin-bottom:20px">Una estimación con lo que cargaste. En la charla la repasamos juntos y armamos tu Índice CALA.</p>
+      <p class="muted" style="font-size:14px;margin-bottom:20px">Una estimación con lo que cargaste. En la charla la repasamos juntos.</p>
       <div id="panel-foto" style="max-width:560px"></div>
     </div>
     <div class="grid2">
@@ -114,6 +119,7 @@
     document.getElementById('completo').classList.remove('hidden');
     var c = calaDiag.calcular(diag);
     calaDiag.render(document.getElementById('panel-foto'), c, { sinTitulo: true });
+    calaDiag.renderIndice(document.getElementById('panel-indice'), calaDiag.indiceCala(diag));
 
     var ah = document.getElementById('s-ahorros');
     var items = [];

@@ -66,7 +66,7 @@ details.todo summary{cursor:pointer;font-weight:600}
       <button type="button" data-f="sin">Sin empezar</button>
     </div>
     <table class="lista">
-      <thead><tr><th>Persona</th><th>Estado</th><th>Semáforo</th><th class="num">Ahorro / mes</th><th class="num opt-col">Registro</th></tr></thead>
+      <thead><tr><th>Persona</th><th>Estado</th><th>Índice CALA</th><th class="num">Ahorro / mes</th><th class="num opt-col">Registro</th></tr></thead>
       <tbody id="filas"></tbody>
     </table>
     <p class="muted" id="vacio" style="margin-top:18px;font-size:14px"></p>
@@ -106,6 +106,11 @@ details.todo summary{cursor:pointer;font-weight:600}
     if (!c || !c.semaforo || !(c.gastos > 0)) return '<span class="muted">–</span>';
     return '<span class="chip"><i style="background:' + c.semaforo.color + '"></i>' + esc(c.semaforo.titulo) + '</span>';
   }
+  function chipIndice(d) {
+    var ix = D.indiceCala(d);
+    if (ix.total === null) return '<span class="muted">–</span>';
+    return '<span class="chip"><i style="background:' + ix.banda.color + '"></i>' + ix.total + ' · ' + esc(ix.banda.nombre.replace(' salud financiera', '')) + '</span>';
+  }
   function whatsapp(tel) {
     var dig = String(tel || '').replace(/\D/g, '');
     if (!dig) return null;
@@ -127,7 +132,7 @@ details.todo summary{cursor:pointer;font-weight:600}
       var tr = document.createElement('tr');
       tr.innerHTML = '<td><b>' + esc(nombre(x.p)) + '</b><div class="muted" style="font-size:13px">' + esc(x.p.email || '') + '</div></td>' +
         '<td>' + (e === 'completo' ? '<span class="pill ok">Completo · ' + fecha(x.d.completado_at) + '</span>' : e === 'curso' ? '<span class="pill">Paso ' + x.d.paso_actual + ' de 7</span>' : '<span class="pill">Sin empezar</span>') + '</td>' +
-        '<td>' + (e === 'completo' ? chipSemaforo(c) : '<span class="muted">–</span>') + '</td>' +
+        '<td>' + (e === 'completo' ? chipIndice(x.d) : '<span class="muted">–</span>') + '</td>' +
         '<td class="num">' + (e === 'completo' && c && c.ingresos > 0 && c.gastos > 0 ? D.pesos(c.ahorro) + ' <span class="muted">(' + D.pct(c.tasa) + ')</span>' : '<span class="muted">–</span>') + '</td>' +
         '<td class="num opt-col muted">' + fecha(x.p.creado_at) + '</td>';
       tr.addEventListener('click', function () { history.pushState({}, '', '/panel/?id=' + x.p.id); mostrar(); });
@@ -171,7 +176,14 @@ details.todo summary{cursor:pointer;font-weight:600}
     var a = D.analizar(d), c = a.calc;
     if (d.estado !== 'completo') h += '<div class="msg" style="background:var(--bruma);margin-top:20px">Diagnóstico en curso: va por el paso ' + d.paso_actual + ' de 7. Los números pueden estar incompletos.</div>';
 
-    h += '<div class="panel"><div class="eyebrow">Lectura rápida</div><p class="lectura">' + esc(a.lectura) + '</p><p class="lectura" style="margin-top:10px">' + esc(a.conclusion) + '</p></div>';
+    var ix = a.indice;
+    h += '<div class="panel"><div class="eyebrow">Conclusión</div>' +
+      (ix.total !== null ? '<p style="margin:6px 0 4px"><span class="chip" style="font-size:15px"><i style="background:' + ix.banda.color + '"></i>Índice CALA ' + ix.total + '/100 · ' + esc(ix.banda.nombre) + '</span></p>' : '') +
+      '<p class="lectura">' + esc(a.conclusion) + '</p><p class="lectura muted" style="margin-top:10px;font-size:14.5px">' + esc(a.lectura) + '</p></div>';
+    h += '<div class="cols"><div class="panel"><h2>Puntos de mejora</h2>' +
+      (a.mejoras.length ? '<ol style="margin:12px 0 0;padding-left:20px">' + a.mejoras.map(function (m) { return '<li style="margin-bottom:10px;font-size:14.5px">' + esc(m) + '</li>'; }).join('') + '</ol>' : '<p class="muted">No aparecen puntos de mejora claros.</p>') + '</div>' +
+      '<div class="panel"><h2>Datos a revisar</h2><p class="muted" style="font-size:13px">Cosas que pueden estar mal cargadas o incompletas. Conviene preguntarlas en la charla.</p>' +
+      (a.revisar.length ? '<ul class="clean flags" style="margin-top:8px">' + a.revisar.map(function (r) { return '<li class="on"><span class="ic">?</span>' + esc(r) + '</li>'; }).join('') + '</ul>' : '<p style="margin-top:10px">No encontramos inconsistencias.</p>') + '</div></div>';
 
     h += '<div class="cols"><div class="panel"><h2>Indicadores del mes</h2><div class="kv" style="margin-top:14px">' +
       '<span>Ingresos</span><b>' + D.pesos(c.ingresos) + '</b>' +
@@ -200,6 +212,7 @@ details.todo summary{cursor:pointer;font-weight:600}
     h += '<h2 style="margin-top:26px">Mayores gastos fijos</h2><table class="det-tabla">' +
       (a.topFijos.slice(0, 5).map(function (t) { return '<tr><td>' + esc(t.t) + '</td><td>' + D.pesos(t.v) + '</td></tr>'; }).join('') || '<tr><td class="muted">Sin datos</td><td></td></tr>') + '</table></div></div>';
 
+    h += '<div class="panel"><h2>Índice CALA: cómo se calculó</h2><div id="indice" style="margin-top:14px"></div></div>';
     var de = d.deudas || {};
     h += '<div class="cols"><div class="panel"><h2>Objetivos</h2>';
     if (!a.objetivos.length) h += '<p class="muted">No cargó objetivos.</p>';
@@ -221,6 +234,8 @@ details.todo summary{cursor:pointer;font-weight:600}
       '<span>Ocupación</span><b>' + esc(d.ocupacion || '–') + '</b>' +
       '<span>Convive</span><b>' + esc(d.convivencia || '–') + '</b>' +
       '<span>Personas a cargo</span><b>' + (d.personas_a_cargo == null ? '–' : d.personas_a_cargo) + '</b>' +
+      '<span>Vivienda</span><b>' + esc({ propia: 'Propia', alquilada: 'Alquilada', familiar: 'De un familiar o prestada', otra: 'Otra' }[d.vivienda_tipo] || '–') + '</b>' +
+      '<span>Vehículo</span><b>' + esc({ auto: 'Auto', moto: 'Moto', ambos: 'Auto y moto', no: 'No tiene' }[d.vehiculo] || '–') + '</b>' +
       '<span>Ingresos</span><b>' + esc({ fijo: 'Fijos', variable: 'Variables', mixto: 'Fijos y variables' }[d.ingreso_tipo] || '–') + '</b>' +
       '<span>Cómo se siente con su plata</span><b>' + esc(SENTIMIENTO[d.sentimiento] || '–') + '</b>' +
       '<span>Cómo nos conoció</span><b>' + esc(d.como_nos_conociste || '–') + '</b></div>' +
@@ -234,6 +249,7 @@ details.todo summary{cursor:pointer;font-weight:600}
 
     v.innerHTML = h;
     D.render($('foto'), c, { sinTitulo: true });
+    D.renderIndice($('indice'), a.indice);
     $('volver').addEventListener('click', function (e) { e.preventDefault(); history.pushState({}, '', '/panel/'); mostrar(); });
   }
 

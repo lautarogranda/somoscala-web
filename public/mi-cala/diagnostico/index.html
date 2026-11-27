@@ -76,6 +76,12 @@
         <div class="field"><label for="personas_a_cargo">Personas a tu cargo</label>
           <select id="personas_a_cargo"><option value="">Elegí</option><option value="0">Ninguna</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4 o más</option></select></div>
       </div>
+      <div class="grid2">
+        <div class="field"><label for="vivienda_tipo">La casa donde vivís es…</label>
+          <select id="vivienda_tipo"><option value="">Elegí</option><option value="propia">Propia</option><option value="alquilada">Alquilada</option><option value="familiar">De un familiar o prestada</option><option value="otra">Otra situación</option></select></div>
+        <div class="field"><label for="vehiculo">¿Tenés auto o moto?</label>
+          <select id="vehiculo"><option value="">Elegí</option><option value="auto">Auto</option><option value="moto">Moto</option><option value="ambos">Auto y moto</option><option value="no">No</option></select></div>
+      </div>
     </section>
 
     <section class="paso hidden" data-paso="2">
@@ -276,6 +282,7 @@
     return {
       user_id: uid,
       edad_rango: val('edad_rango'), ocupacion: val('ocupacion'), convivencia: val('convivencia'),
+      vivienda_tipo: val('vivienda_tipo'), vehiculo: val('vehiculo'),
       personas_a_cargo: pac === '' ? null : Number(pac),
       dolar_referencia: dolar(),
       ingresos: leerMontos('i', D.INGRESOS), ingreso_tipo: radio('ingreso_tipo'),
@@ -333,7 +340,7 @@
   var d = res[0].data;
   if (res[1].data && res[1].data.telefono) $('telefono').value = res[1].data.telefono;
   if (d) {
-    ['edad_rango', 'ocupacion', 'convivencia', 'como_nos_conociste'].forEach(function (k) { if (d[k]) $(k).value = d[k]; });
+    ['edad_rango', 'ocupacion', 'convivencia', 'como_nos_conociste', 'vivienda_tipo', 'vehiculo'].forEach(function (k) { if (d[k]) $(k).value = d[k]; });
     if (d.personas_a_cargo !== null && d.personas_a_cargo !== undefined) $('personas_a_cargo').value = String(Math.min(d.personas_a_cargo, 4));
     if (d.fondo_meses_objetivo !== null && d.fondo_meses_objetivo !== undefined) $('fondo_meses_objetivo').value = String(d.fondo_meses_objetivo);
     escribirMontos('i', D.INGRESOS, d.ingresos); setRadio('ingreso_tipo', d.ingreso_tipo);
