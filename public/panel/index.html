@@ -226,6 +226,7 @@ details.todo summary{cursor:pointer;font-weight:600}
         (debeCierre(x) ? '<span class="pill">No cargó el cierre de ' + E.periodoTexto(ANTERIOR, false) + '</span>' : '') + '</div>' +
         (x.cs.length ? '<div id="evo" style="margin-top:10px"></div>' : '<p class="muted" style="margin-top:6px">Todavía no cargó ningún cierre mensual. Lo de abajo es su diagnóstico inicial.</p>') + '</div>';
     }
+    if (d.estado === 'completo') h += '<div class="panel"><h2>¿Cuándo llega a sus objetivos?</h2><div id="proy" style="margin-top:6px"></div></div>';
     h += '<div class="panel"><div class="eyebrow">Conclusión del diagnóstico inicial</div>' +
       (ix.total !== null ? '<p style="margin:6px 0 4px"><span class="chip" style="font-size:15px"><i style="background:' + ix.banda.color + '"></i>Índice CALA ' + ix.total + '/100 · ' + esc(ix.banda.nombre) + '</span></p>' : '') +
       '<p class="lectura">' + esc(a.conclusion) + '</p><p class="lectura muted" style="margin-top:10px;font-size:14.5px">' + esc(a.lectura) + '</p></div>';
@@ -298,6 +299,7 @@ details.todo summary{cursor:pointer;font-weight:600}
 
     v.innerHTML = h;
     if ($('evo')) E.render($('evo'), d, x.cs, ipc, { asesor: true });
+    if ($('proy')) E.renderProyeccion($('proy'), d, x.cs, { asesor: true });
     conectarPlan(x);
     D.render($('foto'), c, { sinTitulo: true });
     D.renderIndice($('indice'), a.indice);

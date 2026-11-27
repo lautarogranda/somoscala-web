@@ -47,6 +47,11 @@
       </div>
       <div id="evo-cont" style="margin-top:10px"></div>
     </div>
+    <div class="panel" id="proyeccion">
+      <h2>¿Cuándo llegás a tu objetivo?</h2>
+      <p class="muted" style="font-size:14px;margin:4px 0 6px">Elegí un escenario y mirá en qué mes llegás si seguís ahorrando como hoy.</p>
+      <div id="proy-cont"></div>
+    </div>
     <div class="panel">
       <h2>Tu Índice CALA</h2>
       <p class="muted" style="font-size:14px;margin-bottom:22px">Un número de 0 a 100 que resume tu salud financiera a partir de cuatro pilares. Abajo te mostramos cómo llegamos a tu número.</p>
@@ -165,6 +170,7 @@
     } else {
       document.getElementById('evo-vacio').classList.remove('hidden');
     }
+    E.renderProyeccion(document.getElementById('proy-cont'), diag, cierres, {});
     var ok = new URLSearchParams(location.search).get('cierre');
     if (ok && /^\d{4}-\d{2}$/.test(ok)) {
       cala.mostrar(document.getElementById('msg-cierre'), 'ok', 'Guardamos tu cierre de ' + E.periodoTexto(ok + '-01', false) + '. Abajo ves cómo vas.');
