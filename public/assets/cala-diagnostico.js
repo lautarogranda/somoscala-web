@@ -386,7 +386,11 @@
     if (deudas.tarjeta === 'pago_parcial') mejoras.push('Prioridad: cancelar el saldo de tarjeta' + (g(deudas, 'tarjeta_saldo') ? ' (' + pesos(g(deudas, 'tarjeta_saldo')) + ')' : '') + ' antes de cualquier otro objetivo, por los intereses.');
     if (c.ingresos > 0 && c.tasa < 0.20) mejoras.push('Para llegar a ahorrar el 20% de sus ingresos necesita liberar ' + pesos(c.ingresos * 0.20 - c.ahorro) + ' por mes.');
     if (c.pctFijosIngresos > 0.5 && topF.length) mejoras.push('Sus gastos fijos son el ' + pct(c.pctFijosIngresos) + ' de sus ingresos. Los más pesados: ' + topF.slice(0, 3).map(function (x) { return x.t.toLowerCase() + ' (' + pesos(x.v) + ')'; }).join(', ') + '.');
-    if (c.ingresos > 0 && c.variables / c.ingresos > 0.30 && topV.length) mejoras.push('Los gastos variables superan el 30% de sus ingresos. El mayor es ' + topV[0].t.toLowerCase() + ' (' + pesos(topV[0].v) + '): conviene ponerle un tope mensual.');
+    // Solo se proponen recortes sobre gastos opcionales; supermercado, transporte y otros básicos no se restringen.
+    var OPCIONALES = ['comidas_afuera', 'delivery', 'uber', 'indumentaria', 'peluqueria', 'compras_impulsivas', 'salidas', 'deportes', 'viajes', 'regalos', 'hormiga'];
+    var opc = ranking(OPCIONALES.reduce(function (o, k) { if (V[k]) o[k] = V[k]; return o; }, {}), VARIABLES, dl);
+    var opcTotal = opc.reduce(function (t, x) { return t + x.v; }, 0);
+    if (c.ingresos > 0 && opcTotal > 0 && (c.variables / c.ingresos > 0.30 || opcTotal / c.ingresos > 0.15)) mejoras.push('Los gastos opcionales suman ' + pesos(opcTotal) + ' por mes (' + pct(opcTotal / c.ingresos) + ' de sus ingresos). Los más grandes: ' + opc.slice(0, 3).map(function (x) { return x.t.toLowerCase() + ' (' + pesos(x.v) + ')'; }).join(', ') + '. Conviene ponerles un presupuesto mensual.');
     if (objetivoFondo > 0 && c.ahorros < objetivoFondo) {
       var falta = objetivoFondo - c.ahorros;
       mejoras.push('Para completar un fondo de emergencia de ' + mesesMeta + ' meses le faltan ' + pesos(falta) + (c.ahorro > 0 ? ': con lo que le queda hoy, lo logra en unos ' + Math.ceil(falta / c.ahorro) + ' meses.' : '.'));
@@ -404,7 +408,10 @@
     [F, V].forEach(function (o) { Object.keys(o).forEach(function (k) { if (o[k] && o[k].c === 'USD') usdGastos += aPesos(o[k], dl); }); });
     Object.keys(d.ingresos || {}).forEach(function (k) { var x = d.ingresos[k]; if (x && x.c === 'USD') usdIngresos += aPesos(x, dl); });
     if (usdGastos > 0 && usdIngresos < usdGastos) mejoras.push('Tiene ' + pesos(usdGastos) + ' de gastos en dólares y ' + (usdIngresos ? 'menos ingresos en dólares' : 'todos sus ingresos en pesos') + ': si sube el dólar, sus gastos suben. Conviene armar una reserva en dólares para cubrirlos.');
-    objetivos.forEach(function (o) { if (o.porMes && !o.alcanza) mejoras.push('Para "' + o.que + '" necesita ' + pesos(o.porMes) + ' por mes y hoy le quedan ' + pesos(Math.max(0, c.ahorro)) + ': revisar el plazo o el monto.'); });
+    var conPlan = objetivos.filter(function (o) { return o.porMes; });
+    var necesitaTotal = conPlan.reduce(function (t, o) { return t + o.porMes; }, 0);
+    if (conPlan.length === 1 && !conPlan[0].alcanza) mejoras.push('Para "' + conPlan[0].que + '" necesita ' + pesos(conPlan[0].porMes) + ' por mes y hoy le quedan ' + pesos(Math.max(0, c.ahorro)) + ': revisar el plazo o el monto.');
+    else if (conPlan.length > 1 && necesitaTotal > c.ahorro) mejoras.push('Sus objetivos juntos necesitan ' + pesos(necesitaTotal) + ' por mes y hoy le quedan ' + pesos(Math.max(0, c.ahorro)) + ': hay que priorizar cuál va primero o estirar los plazos.');
 
     // --- Conclusión ---
     var nombre = '';

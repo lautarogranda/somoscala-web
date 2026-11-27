@@ -1,6 +1,6 @@
 // Avisos cuando alguien termina su diagnóstico inicial.
 // Lo dispara un trigger de la base (diagnosticos.estado -> 'completo').
-// 1) Mail a Cala con la conclusión, puntos de mejora y datos a revisar.
+// 1) Mail a Cala con un resumen y el informe completo en PDF adjunto.
 // 2) Mail al usuario con su Índice CALA y cómo se calculó (activable con ENVIAR_AL_USUARIO).
 // El cálculo usa el MISMO archivo que la web (cala-diagnostico.js), importado por commit.
 // Secrets: RESEND_API_KEY, AVISO_EMAIL (uno o varios, separados por coma), AVISO_FROM (opcional).
@@ -9,8 +9,10 @@ import "./shim.ts";
 // Mismo archivo que usa la web, fijado a un commit para que no cambie solo:
 import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@f79dc1be391fc311ab651d906e0422edfc3919ae/public/assets/cala-diagnostico.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import * as PDFLib from "npm:pdf-lib@1.17.1";
+import { generarInforme } from "./informe.js";
 
-const ENVIAR_AL_USUARIO = false; // se activa cuando Cala apruebe la fórmula del Índice
+const ENVIAR_AL_USUARIO = true; // mail al usuario con su Índice CALA (aprobado por Cala el 27/11/2026)
 const WEB = "https://somoscala.lat";
 const WHATSAPP = "5491171722509";
 const D = (globalThis as any).calaDiag;
@@ -34,26 +36,25 @@ function mailAsesor(p: any, d: any, a: any) {
   const tel = String(p?.telefono || "").replace(/\D/g, "");
   const wa = tel ? "https://wa.me/" + (tel.startsWith("54") ? tel : "549" + tel.replace(/^0/, "")) : "";
   const fila = (k: string, v: string) => `<tr><td style="padding:5px 0;color:#6b665a">${k}</td><td style="padding:5px 0;text-align:right;font-weight:600">${v}</td></tr>`;
+  const revisar = a.revisar.slice(0, 3);
   return marco(`
   <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#B58B73;margin:0">Nuevo diagnóstico</p>
   <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:28px;margin:6px 0 4px">${esc(nombre)}</h1>
   <p style="margin:0 0 16px;color:#6b665a">${esc(p?.email || "")}${p?.telefono ? " · " + esc(p.telefono) : ""}</p>
   <div style="border:1px solid #D8D1C4;border-radius:14px;padding:16px;background:#FBFAF6">
-    ${ix.total !== null ? `<p style="margin:0 0 8px;font-weight:bold"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${ix.banda.color};vertical-align:middle;margin-right:8px"></span>Índice CALA ${ix.total}/100 · ${esc(ix.banda.nombre)}</p>` : ""}
-    <p style="margin:0">${esc(a.conclusion)}</p>
+    ${ix.total !== null ? `<p style="margin:0 0 6px;font-weight:bold"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${ix.banda.color};vertical-align:middle;margin-right:8px"></span>Índice CALA ${ix.total}/100 · ${esc(ix.banda.nombre)}</p>` : ""}
+    <p style="margin:0;font-size:14px;color:#6b665a">Semáforo: ${esc(a.lectura)}</p>
+    <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:10px">
+      ${fila("Ingresos", D.pesos(c.ingresos))}${fila("Gastos fijos", D.pesos(c.fijos))}${fila("Gastos variables", D.pesos(c.variables))}
+      ${fila("Capacidad de ahorro", D.pesos(c.ahorro) + " (" + D.pct(c.tasa) + ")")}
+      ${fila("Ahorros", D.pesos(c.ahorros) + (c.mesesCubiertos !== null ? " · cubren " + String(Math.floor(c.mesesCubiertos * 10) / 10).replace(".", ",") + " meses" : ""))}
+    </table>
   </div>
-  ${h2("Puntos de mejora")}${lista(a.mejoras, "No aparecen puntos de mejora claros.")}
-  ${h2("Datos a revisar")}${lista(a.revisar, "No encontramos inconsistencias.")}
-  ${h2("Números del mes")}
-  <table style="width:100%;border-collapse:collapse;font-size:14px">
-    ${fila("Ingresos", D.pesos(c.ingresos))}${fila("Gastos fijos", D.pesos(c.fijos))}${fila("Gastos variables", D.pesos(c.variables))}
-    ${fila("Ahorro del mes", D.pesos(c.ahorro) + " (" + D.pct(c.tasa) + ")")}
-    ${fila("Ahorros totales", D.pesos(c.ahorros) + (c.mesesCubiertos !== null ? " · cubren " + String(Math.floor(c.mesesCubiertos * 10) / 10).replace(".", ",") + " meses" : ""))}
-    ${fila("Dólar usado", "$ " + Math.round(c.dolar).toLocaleString("es-AR"))}
-  </table>
-  ${h2("Objetivos")}${lista(a.objetivos.map((o: any) => o.que + (o.monto ? " · " + (o.moneda === "USD" ? "US$ " : "$ ") + Number(o.monto).toLocaleString("es-AR") : "") + (o.fechaTexto ? " · para " + o.fechaTexto : "") + (o.porMes ? " · necesita " + D.pesos(o.porMes) + "/mes (" + (o.alcanza ? "le alcanza" : "no le alcanza") + ")" : "")), "No cargó objetivos.")}
-  ${d.preocupacion ? h2("Lo que más le preocupa") + `<p style="margin:0">${esc(d.preocupacion)}</p>` : ""}
-  <p style="margin:26px 0 0">${boton(WEB + "/panel/?id=" + p?.id, "Ver ficha completa")}
+  ${h2("Conclusión")}<p style="margin:0">${esc(a.conclusion)}</p>
+  ${h2("Principales puntos de mejora")}${lista(a.mejoras.slice(0, 3), "No aparecen puntos de mejora claros.")}
+  ${a.revisar.length ? h2("Datos a revisar (" + a.revisar.length + ")") + lista(revisar, "") + (a.revisar.length > 3 ? `<p style="margin:6px 0 0;font-size:13px;color:#8A8576">Y ${a.revisar.length - 3} más en el informe.</p>` : "") : ""}
+  <p style="margin:22px 0 0;font-size:14px">📎 El informe completo (Índice CALA paso a paso, números, todos los puntos de mejora, objetivos, deudas, perfil y detalle de gastos) va adjunto en PDF.</p>
+  <p style="margin:20px 0 0">${boton(WEB + "/panel/?id=" + p?.id, "Ver ficha completa")}
     ${wa ? `<a href="${wa}" style="display:inline-block;margin-left:10px;color:#383F45;font-weight:bold">Escribirle por WhatsApp</a>` : ""}</p>`);
 }
 
@@ -77,11 +78,17 @@ function mailUsuario(p: any, ix: any) {
   <p style="margin:0">${boton(wa, "Reservar mi charla")} <a href="${WEB}/mi-cala/" style="display:inline-block;margin-left:10px;color:#383F45;font-weight:bold">Ver Mi Cala</a></p>`);
 }
 
-async function enviar(key: string, from: string, to: string[], subject: string, html: string) {
+function base64(u8: Uint8Array) {
+  let s = "";
+  for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+async function enviar(key: string, from: string, to: string[], subject: string, html: string, adjuntos?: { filename: string; content: string }[]) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to, subject, html, reply_to: "hola@somoscala.lat" }),
+    body: JSON.stringify({ from, to, subject, html, reply_to: "hola@somoscala.lat", ...(adjuntos ? { attachments: adjuntos } : {}) }),
   });
   return r.ok ? null : await r.text();
 }
@@ -103,7 +110,10 @@ Deno.serve(async (req: Request) => {
     const nombre = [p?.nombre, p?.apellido].filter(Boolean).join(" ") || p?.email || "Nuevo cliente";
     const ix = a.indice;
     const asunto = `Nuevo diagnóstico: ${nombre}` + (ix.total !== null ? ` · Índice ${ix.total}` : "");
-    const err = await enviar(key, from, para.split(",").map((x) => x.trim()).filter(Boolean), asunto, mailAsesor(p, d, a));
+    const fecha = new Date(d.completado_at || Date.now()).toLocaleDateString("es-AR", { timeZone: "America/Argentina/Buenos_Aires" });
+    const pdf = await generarInforme({ PDFLib, D, p, d, a, fecha });
+    const archivo = ("Cala - Diagnostico - " + nombre).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w .-]/g, "") + ".pdf";
+    const err = await enviar(key, from, para.split(",").map((x) => x.trim()).filter(Boolean), asunto, mailAsesor(p, d, a), [{ filename: archivo, content: base64(pdf) }]);
     if (err) return Response.json({ error: "resend", detalle: err }, { status: 502 });
 
     let usuario = "desactivado";
