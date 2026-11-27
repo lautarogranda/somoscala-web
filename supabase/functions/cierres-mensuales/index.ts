@@ -8,8 +8,8 @@
 // Secrets: RESEND_API_KEY, AVISO_EMAIL, AVISO_FROM (opcional).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import "./shim.ts";
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@b543591d313ee2c71ac87cee6179636fb526e24a/public/assets/cala-diagnostico.js";
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@b543591d313ee2c71ac87cee6179636fb526e24a/public/assets/cala-evolucion.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@4691e1ea68db6b1a43668ac41994f86857acc6e7/public/assets/cala-diagnostico.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@4691e1ea68db6b1a43668ac41994f86857acc6e7/public/assets/cala-evolucion.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const WEB = "https://somoscala.lat";
