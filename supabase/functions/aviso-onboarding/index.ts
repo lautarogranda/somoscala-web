@@ -10,12 +10,25 @@ import "./shim.ts";
 import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@9d4535a2f14e83b70fb96e27d2e14f22749c2009/public/assets/cala-diagnostico.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import * as PDFLib from "npm:pdf-lib@1.17.1";
+import fontkit from "npm:@pdf-lib/fontkit@1.1.1";
 import { generarInforme } from "./informe.js";
 
 const ENVIAR_AL_USUARIO = true; // mail al usuario con su Índice CALA (aprobado por Cala el 27/11/2026)
 const WEB = "https://somoscala.lat";
 const WHATSAPP = "5491171722509";
 const D = (globalThis as any).calaDiag;
+// Fuentes de la marca para el PDF (mismo commit que el script). Si fallan, el informe usa fuentes estándar.
+const REPO = "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@SHA_FUENTES/public/assets/fonts/pdf/";
+let fuentesCache: any = null;
+async function fuentes() {
+  if (fuentesCache) return fuentesCache;
+  try {
+    const bajar = async (n: string) => { const r = await fetch(REPO + n + ".ttf"); if (!r.ok) throw new Error(n); return new Uint8Array(await r.arrayBuffer()); };
+    const [serif, serifB, sans, sansM, sansB] = await Promise.all(["fraunces-400", "fraunces-600", "jakarta-400", "jakarta-600", "jakarta-700"].map(bajar));
+    fuentesCache = { serif, serifB, sans, sansM, sansB };
+  } catch (_) { fuentesCache = null; }
+  return fuentesCache;
+}
 
 const esc = (t: unknown) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
 const h2 = (t: string) => `<h2 style="font-family:Georgia,serif;font-weight:normal;font-size:20px;margin:24px 0 8px">${t}</h2>`;
@@ -111,7 +124,8 @@ Deno.serve(async (req: Request) => {
     const ix = a.indice;
     const asunto = `Nuevo diagnóstico: ${nombre}` + (ix.total !== null ? ` · Índice ${ix.total}` : "");
     const fecha = new Date(d.completado_at || Date.now()).toLocaleDateString("es-AR", { timeZone: "America/Argentina/Buenos_Aires" });
-    const pdf = await generarInforme({ PDFLib, D, p, d, a, fecha });
+    const fts = await fuentes();
+    const pdf = await generarInforme({ PDFLib, fontkit: fts ? fontkit : undefined, fuentes: fts, D, p, d, a, fecha });
     const archivo = ("Cala - Diagnostico - " + nombre).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w .-]/g, "") + ".pdf";
     const err = await enviar(key, from, para.split(",").map((x) => x.trim()).filter(Boolean), asunto, mailAsesor(p, d, a), [{ filename: archivo, content: base64(pdf) }]);
     if (err) return Response.json({ error: "resend", detalle: err }, { status: 502 });

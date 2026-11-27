@@ -1,175 +1,464 @@
-// Informe completo del diagnóstico inicial en PDF (para el asesor).
-// Recibe pdf-lib desde afuera para poder usarse igual en la función (Deno) y en pruebas locales (Node).
-export async function generarInforme({ PDFLib, D, p, d, a, fecha }) {
+// Informe del diagnóstico inicial en PDF, para el asesor.
+// Estructura: 1) Resumen para la charla  2) Diagnóstico  3) Patrimonio, objetivos y perfil  4) Anexo con el detalle.
+// Recibe pdf-lib (y opcionalmente fontkit + fuentes de la marca) desde afuera, así funciona igual en Deno y en Node.
+export async function generarInforme({ PDFLib, fontkit, fuentes, D, p, d, a, fecha }) {
   const { PDFDocument, StandardFonts, rgb } = PDFLib;
   const doc = await PDFDocument.create();
-  const F = {
-    reg: await doc.embedFont(StandardFonts.Helvetica),
-    bold: await doc.embedFont(StandardFonts.HelveticaBold),
-    serif: await doc.embedFont(StandardFonts.TimesRoman),
-  };
-  const hex = (h) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
-  const C = { tinta: hex('#383F45'), arcilla: hex('#B58B73'), muted: hex('#8A8576'), linea: hex('#D8D1C4'), bruma: hex('#E7E1D5'), azul: hex('#2C66B5'), papel: hex('#F4F1EA') };
-  // Las fuentes estándar del PDF solo aceptan caracteres latinos: reemplazamos los demás.
-  const limpio = (t) => String(t ?? '').replace(/−/g, '-').replace(/[✓✔]/g, 'OK').replace(/[✕✖]/g, 'x')
-    .replace(/[^\u0000-ÿ–—‘’“”•…€]/g, '');
+  doc.setTitle('Cala · Diagnóstico inicial · ' + ([p?.nombre, p?.apellido].filter(Boolean).join(' ') || ''));
+  doc.setAuthor('Cala'); doc.setCreator('somoscala.lat');
 
-  const W = 595, H = 842, M = 52, ancho = W - 2 * M;
-  let page, y, nro = 0;
-  const nuevaPagina = () => {
-    page = doc.addPage([W, H]); nro++; y = H - M;
-    page.drawText(limpio('cala. · Informe de diagnóstico inicial · página ' + nro), { x: M, y: 26, size: 8, font: F.reg, color: C.muted });
+  // ---------- Fuentes ----------
+  let F;
+  if (fontkit && fuentes) {
+    doc.registerFontkit(fontkit);
+    const emb = (b) => doc.embedFont(b, { subset: true });
+    F = { serif: await emb(fuentes.serif), serifB: await emb(fuentes.serifB), sans: await emb(fuentes.sans), sansM: await emb(fuentes.sansM), sansB: await emb(fuentes.sansB) };
+  } else {
+    const std = (n) => doc.embedFont(n);
+    F = { serif: await std(StandardFonts.TimesRoman), serifB: await std(StandardFonts.TimesRomanBold), sans: await std(StandardFonts.Helvetica), sansM: await std(StandardFonts.HelveticaBold), sansB: await std(StandardFonts.HelveticaBold) };
+  }
+  // Cada fuente solo dibuja los caracteres que tiene: el resto se reemplaza o se quita.
+  const sets = new Map();
+  const limpio = (t, font) => {
+    if (!sets.has(font)) sets.set(font, new Set(font.getCharacterSet()));
+    const ok = sets.get(font);
+    return String(t ?? '').replace(/−/g, '-').replace(/[✓✔]/g, '').replace(/\s+/g, ' ')
+      .split('').filter((ch) => ok.has(ch.codePointAt(0))).join('').replace(/ +([.,;:!?])/g, '$1').replace(/ {2,}/g, ' ').trim();
   };
-  const espacio = (h) => { if (y - h < M) nuevaPagina(); };
+  const ancho = (t, font, size) => font.widthOfTextAtSize(limpio(t, font), size);
+
+  // ---------- Paleta (marca + gráficos validados) ----------
+  const hex = (h) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
+  const C = {
+    tinta: hex('#383F45'), suave: hex('#5E6369'), muted: hex('#8A8576'), arcilla: hex('#B58B73'),
+    linea: hex('#D8D1C4'), bruma: hex('#E7E1D5'), papel: hex('#F4F1EA'), blanco: hex('#FBFAF6'),
+    fijos: hex('#2C66B5'), variables: hex('#C46E36'), ahorro: hex('#119B7F'),
+    good: hex('#0aac23'), warning: hex('#fbb315'), serious: hex('#f18a59'), critical: hex('#dc3c3d'),
+  };
+
+  // ---------- Página y flujo ----------
+  const W = 595.28, H = 841.89, M = 48, AN = W - 2 * M, PIE = 44;
+  const nombre = [p?.nombre, p?.apellido].filter(Boolean).join(' ') || p?.email || 'Sin nombre';
+  let page, y, seccion = '', alContinuar = null;
+
+  const rrect = (x, yTop, w, h, r, color, borde) => {
+    if (w <= 0 || h <= 0) return;
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    const path = `M ${r} 0 H ${w - r} Q ${w} 0 ${w} ${r} V ${h - r} Q ${w} ${h} ${w - r} ${h} H ${r} Q 0 ${h} 0 ${h - r} V ${r} Q 0 0 ${r} 0 Z`;
+    page.drawSvgPath(path, { x, y: yTop, color, ...(borde ? { borderColor: borde, borderWidth: 0.7 } : {}) });
+  };
+  const txt = (t, x, yBase, font, size, color = C.tinta) => { const s = limpio(t, font); if (s) page.drawText(s, { x, y: yBase, size, font, color }); };
+  const txtDer = (t, xDer, yBase, font, size, color = C.tinta) => txt(t, xDer - ancho(t, font, size), yBase, font, size, color);
   const lineas = (t, font, size, w) => {
-    const out = [];
-    limpio(t).split('\n').forEach((parr) => {
-      let linea = '';
-      parr.split(' ').forEach((pal) => {
-        const prueba = linea ? linea + ' ' + pal : pal;
-        if (font.widthOfTextAtSize(prueba, size) > w && linea) { out.push(linea); linea = pal; } else linea = prueba;
-      });
-      out.push(linea);
+    const out = []; let l = '';
+    limpio(t, font).split(' ').forEach((pal) => {
+      const prueba = l ? l + ' ' + pal : pal;
+      if (font.widthOfTextAtSize(prueba, size) > w && l) { out.push(l); l = pal; } else l = prueba;
     });
+    if (l) out.push(l);
     return out;
   };
-  const texto = (t, { font = F.reg, size = 10.5, color = C.tinta, x = M, w = ancho, gap = 4 } = {}) => {
-    lineas(t, font, size, w).forEach((l) => { espacio(size + gap); page.drawText(l, { x, y: y - size, size, font, color }); y -= size + gap; });
+  const altoParrafo = (t, font, size, w, lh) => lineas(t, font, size, w).length * lh;
+
+  const nuevaPagina = (titulo, kicker) => {
+    page = doc.addPage([W, H]); y = H - M;
+    if (titulo) {
+      seccion = titulo;
+      txt(kicker || '', M, y - 9, F.sansB, 8, C.arcilla);
+      txt(titulo, M, y - 36, F.serif, 24, C.tinta);
+      y -= 50;
+      page.drawLine({ start: { x: M, y }, end: { x: M + AN, y }, thickness: 0.7, color: C.linea });
+      y -= 18;
+    } else {
+      txt(nombre + ' · ' + seccion + ' (continuación)', M, y - 9, F.sans, 8.5, C.muted);
+      y -= 26;
+      if (alContinuar) alContinuar();
+    }
   };
-  const titulo = (t) => { espacio(48); y -= 16; page.drawText(limpio(t), { x: M, y: y - 17, size: 17, font: F.serif, color: C.tinta }); y -= 26;
-    page.drawLine({ start: { x: M, y }, end: { x: M + ancho, y }, thickness: 0.7, color: C.linea }); y -= 10; };
-  const sub = (t) => { espacio(26); y -= 6; page.drawText(limpio(t), { x: M, y: y - 11, size: 11, font: F.bold, color: C.tinta }); y -= 18; };
-  const fila = (k, v, { bold = false } = {}) => {
-    espacio(16);
-    page.drawText(limpio(k), { x: M, y: y - 10, size: 10, font: F.reg, color: C.muted });
-    const vv = limpio(v), f = bold ? F.bold : F.bold;
-    page.drawText(vv, { x: M + ancho - f.widthOfTextAtSize(vv, 10), y: y - 10, size: 10, font: f, color: C.tinta });
-    y -= 15;
+  const necesita = (h) => { if (y - h < PIE + 14) nuevaPagina(); };
+
+  const subtitulo = (t, extra = 0) => { necesita(34 + extra); y -= 6; txt(t, M, y - 13, F.serifB, 14, C.tinta); y -= 24; };
+  const parrafo = (t, { font = F.sans, size = 10, color = C.tinta, x = M, w = AN, lh = 14.5 } = {}) => {
+    lineas(t, font, size, w).forEach((l) => { necesita(lh); txt(l, x, y - size, font, size, color); y -= lh; });
   };
-  const vineta = (t, marca = '•') => {
-    const ls = lineas(t, F.reg, 10.5, ancho - 16);
-    ls.forEach((l, i) => { espacio(15); if (i === 0) page.drawText(limpio(marca), { x: M + 2, y: y - 10.5, size: 10.5, font: F.bold, color: C.arcilla });
-      page.drawText(l, { x: M + 16, y: y - 10.5, size: 10.5, font: F.reg, color: C.tinta }); y -= 14.5; });
-    y -= 3;
+  const item = (t, marca, { colorMarca = C.arcilla, size = 10, lh = 14.5, x = M, w = AN, gap = 5 } = {}) => {
+    const ls = lineas(t, F.sans, size, w - 20);
+    necesita(Math.min(ls.length, 3) * lh + 4);
+    ls.forEach((l, i) => { necesita(lh); if (i === 0) txt(marca, x, y - size, F.sansB, size, colorMarca); txt(l, x + 20, y - size, F.sans, size, C.tinta); y -= lh; });
+    y -= gap;
   };
-  const barra = (pct, color = C.azul) => {
-    espacio(12);
-    page.drawRectangle({ x: M, y: y - 7, width: ancho, height: 6, color: C.bruma });
-    page.drawRectangle({ x: M, y: y - 7, width: Math.max(0, Math.min(1, pct)) * ancho, height: 6, color });
-    y -= 13;
+  // Pares dato/valor en columnas angostas (para que la vista no tenga que cruzar toda la página).
+  const kv = (pares, x, w, { size = 9.5, lh = 19 } = {}) => {
+    let yy = y;
+    pares.forEach(([k, v], i) => {
+      txt(k, x, yy - 12, F.sans, size, C.muted);
+      txtDer(v, x + w, yy - 12, F.sansM, size, C.tinta);
+      if (i < pares.length - 1) page.drawLine({ start: { x, y: yy - lh + 1 }, end: { x: x + w, y: yy - lh + 1 }, thickness: 0.4, color: C.bruma });
+      yy -= lh;
+    });
+    return y - yy;
   };
 
-  const c = a.calc, ix = a.indice;
-  const nombre = [p?.nombre, p?.apellido].filter(Boolean).join(' ') || p?.email || 'Sin nombre';
-  const plata = (x) => x ? (x.c === 'USD' ? 'US$ ' : '$ ') + Math.round(Number(x.m) || 0).toLocaleString('es-AR') : '–';
+  // ---------- Datos ----------
+  const c = a.calc, ix = a.indice, dl = c.dolar || D.DOLAR_POR_DEFECTO;
+  const aPesos = (x) => !x ? 0 : (Number(x.m) || 0) * (x.c === 'USD' ? dl : 1);
+  const plata = (x) => x && Number(x.m) ? (x.c === 'USD' ? 'US$ ' : '$ ') + Math.round(Number(x.m)).toLocaleString('es-AR') : '–';
+  const pctDe = (v, base) => base > 0 ? Math.round(v / base * 100) + '%' : '–';
+  const meses = (m) => m === null || m === undefined ? '–' : m < 1 ? 'menos de 1 mes' : (Math.floor(m * 10) / 10).toLocaleString('es-AR') + (Math.floor(m * 10) / 10 === 1 ? ' mes' : ' meses');
+  const colorBanda = ix.banda ? hex(ix.banda.color) : C.muted;
+  const alertas = a.banderas.filter((b) => b.on);
 
-  // ---------- Portada / resumen ----------
-  nuevaPagina();
-  page.drawRectangle({ x: 0, y: H - 150, width: W, height: 150, color: C.papel });
-  page.drawText('cala', { x: M, y: H - 70, size: 30, font: F.serif, color: C.tinta });
-  page.drawText('.', { x: M + F.serif.widthOfTextAtSize('cala', 30), y: H - 70, size: 30, font: F.serif, color: C.arcilla });
-  page.drawText(limpio('INFORME DE DIAGNÓSTICO INICIAL'), { x: M, y: H - 98, size: 9, font: F.bold, color: C.arcilla });
-  page.drawText(limpio(nombre), { x: M, y: H - 124, size: 20, font: F.serif, color: C.tinta });
-  const contacto = [p?.email, p?.telefono, 'Completado el ' + fecha].filter(Boolean).join(' · ');
-  page.drawText(limpio(contacto), { x: M, y: H - 140, size: 9, font: F.reg, color: C.muted });
-  y = H - 180;
+  // =====================================================================
+  // 1) RESUMEN PARA LA CHARLA
+  // =====================================================================
+  page = doc.addPage([W, H]); seccion = 'Resumen';
+  page.drawRectangle({ x: 0, y: H - 116, width: W, height: 116, color: C.papel });
+  txt('cala', M, H - 56, F.serif, 28, C.tinta);
+  txt('.', M + ancho('cala', F.serif, 28), H - 56, F.serif, 28, C.arcilla);
+  txtDer('INFORME DE DIAGNÓSTICO INICIAL', M + AN, H - 50, F.sansB, 8, C.arcilla);
+  txtDer('Completado el ' + fecha, M + AN, H - 63, F.sans, 8.5, C.muted);
+  txt(nombre, M, H - 87, F.serif, 21, C.tinta);
+  txt([p?.email, p?.telefono].filter(Boolean).join('  ·  '), M, H - 103, F.sans, 9, C.suave);
+  y = H - 116 - 22;
 
+  // Índice + pilares
+  const yIdx = y;
+  txt('ÍNDICE CALA', M, y - 8, F.sansB, 7.5, C.muted);
   if (ix.total !== null) {
-    page.drawText(String(ix.total), { x: M, y: y - 46, size: 52, font: F.serif, color: C.tinta });
-    const wNum = F.serif.widthOfTextAtSize(String(ix.total), 52);
-    page.drawText('/100', { x: M + wNum + 4, y: y - 46, size: 16, font: F.serif, color: C.muted });
-    page.drawCircle({ x: M + wNum + 60, y: y - 26, size: 5, color: hex(ix.banda.color) });
-    page.drawText(limpio('Índice CALA · ' + ix.banda.nombre), { x: M + wNum + 72, y: y - 30, size: 12, font: F.bold, color: C.tinta });
-    page.drawText(limpio('80-100 excelente · 60-79 buena · 40-59 requiere ajustes · menos de 40 crítica'), { x: M + wNum + 72, y: y - 45, size: 8.5, font: F.reg, color: C.muted });
-    y -= 66;
+    txt(String(ix.total), M - 2, y - 62, F.serif, 58, C.tinta);
+    txt('/100', M + ancho(String(ix.total), F.serif, 58) + 2, y - 62, F.serif, 15, C.muted);
+    page.drawCircle({ x: M + 4, y: y - 79, size: 4, color: colorBanda });
+    txt(ix.banda.nombre, M + 13, y - 82.5, F.sansB, 10, C.tinta);
+    // Escala 0-100 con las cuatro bandas y la marca del puntaje
+    const sx = M, sw = 190, sy = y - 98;
+    [[0, 40, C.critical], [40, 60, C.serious], [60, 80, C.warning], [80, 100, C.good]].forEach(([de, a2, col]) => {
+      rrect(sx + de / 100 * sw + (de ? 1 : 0), sy, (a2 - de) / 100 * sw - (de ? 1 : 0) - (a2 < 100 ? 1 : 0), 5, 2, col);
+    });
+    const mx = sx + ix.total / 100 * sw;
+    page.drawSvgPath(`M 0 0 L 4 -6 L -4 -6 Z`, { x: mx, y: sy + 1, color: C.tinta });
+    [0, 40, 60, 80, 100].forEach((v) => { const t = String(v); txt(t, sx + v / 100 * sw - (v === 100 ? ancho(t, F.sans, 7) : v ? ancho(t, F.sans, 7) / 2 : 0), sy - 14, F.sans, 7, C.muted); });
+  } else {
+    txt('Sin datos suficientes', M, y - 40, F.serif, 16, C.muted);
   }
-  sub('Conclusión');
-  texto(a.conclusion);
-  sub('Lectura rápida (semáforo)');
-  texto(a.lectura);
-
-  // ---------- Números ----------
-  titulo('Números del mes');
-  fila('Ingresos', D.pesos(c.ingresos));
-  fila('Gastos fijos (incluye cuotas de tarjeta)', D.pesos(c.fijos));
-  fila('Gastos variables', D.pesos(c.variables));
-  fila('Gastos totales', D.pesos(c.gastos));
-  fila('Ahorro del mes (capacidad de ahorro)', D.pesos(c.ahorro) + ' · ' + D.pct(c.tasa));
-  fila('Dólar usado para convertir', '$ ' + Math.round(c.dolar).toLocaleString('es-AR'));
-  sub('Regla 50/30/20');
-  const ing = c.ingresos || 0;
-  [['Gastos fijos', 0.5, ing ? c.fijos / ing : null], ['Gastos variables', 0.3, ing ? c.variables / ing : null], ['Ahorro', 0.2, c.tasa]].forEach(([n, rec, act]) => {
-    const ok = act === null ? '' : (n === 'Ahorro' ? act >= rec : act <= rec) ? '  (dentro de lo recomendado)' : '  (fuera de lo recomendado)';
-    fila(n + ' · recomendado ' + D.pct(rec), (act === null ? '–' : D.pct(act)) + ok);
-  });
-
-  // ---------- Índice ----------
-  titulo('Índice CALA: cómo se calculó');
+  // pilares a la derecha
+  const px = M + 230, pw = AN - 230;
+  let py = yIdx;
+  txt('LOS CUATRO PILARES', px, py - 8, F.sansB, 7.5, C.muted); py -= 22;
   ix.pilares.forEach((pl) => {
-    espacio(60);
-    page.drawText(limpio(pl.nombre), { x: M, y: y - 11, size: 11, font: F.bold, color: C.tinta });
-    const pts = pl.puntos === null ? '–' : String(pl.puntos);
-    page.drawText(pts, { x: M + ancho - F.serif.widthOfTextAtSize(pts, 15), y: y - 12, size: 15, font: F.serif, color: C.tinta });
-    y -= 18; barra((pl.puntos || 0) / 100);
-    texto(pl.dato, { size: 10 }); texto(pl.regla, { size: 8.5, color: C.muted }); y -= 6;
+    txt(pl.nombre, px, py - 9, F.sansM, 9.5, C.tinta);
+    txtDer(pl.puntos === null ? 'sin datos' : String(pl.puntos), px + pw, py - 10, pl.puntos === null ? F.sans : F.serifB, pl.puntos === null ? 8.5 : 13, pl.puntos === null ? C.muted : C.tinta);
+    rrect(px, py - 16, pw, 6, 3, C.bruma);
+    if (pl.puntos) rrect(px, py - 16, Math.max(6, pw * pl.puntos / 100), 6, 3, C.fijos);
+    py -= 27;
   });
-  texto('El Índice es el promedio de ' + (ix.contados === 4 ? 'los cuatro pilares.' : 'los pilares que se pudieron medir con los datos cargados.'), { size: 9, color: C.muted });
+  y = Math.min(yIdx - 122, py) - 6;
 
-  // ---------- Mejoras, revisar, banderas ----------
-  titulo('Puntos de mejora');
-  if (a.mejoras.length) a.mejoras.forEach((m, i) => vineta(m, (i + 1) + '.')); else texto('No aparecen puntos de mejora claros.');
-  titulo('Datos a revisar');
-  texto('Pueden estar mal cargados o incompletos. Conviene preguntarlos en la charla.', { size: 9, color: C.muted });
-  if (a.revisar.length) a.revisar.forEach((r) => vineta(r, '?')); else texto('No encontramos inconsistencias.');
-  titulo('Banderas para la sesión');
-  a.banderas.forEach((b) => fila(b.t, b.on ? 'SÍ' : 'no'));
-
-  // ---------- Patrimonio, objetivos, deudas ----------
-  titulo('Ahorros y fondo de emergencia');
-  fila('Ahorros en pesos', D.pesos(Number(d.ahorro_ars) || 0));
-  fila('Ahorros en dólares', 'US$ ' + Math.round(Number(d.ahorro_usd) || 0).toLocaleString('es-AR'));
-  fila('Total en pesos', D.pesos(c.ahorros));
-  fila('Cubren', c.mesesCubiertos === null ? '–' : (Math.floor(c.mesesCubiertos * 10) / 10).toLocaleString('es-AR') + ' meses de gastos');
-  fila('Meta de fondo (' + a.mesesMeta + ' meses' + (c.fondoMeses ? '' : ', por defecto') + ')', D.pesos(a.objetivoFondo));
-  fila('¿Sus ahorros rinden?', { si: 'Sí', no: 'No, están quietos', no_se: 'No sabe' }[d.ahorro_rinde] || '–');
-
-  titulo('Objetivos');
-  if (!a.objetivos.length) texto('No cargó objetivos.');
-  a.objetivos.forEach((o) => {
-    sub(o.que);
-    const det = [o.monto ? (o.moneda === 'USD' ? 'US$ ' : '$ ') + Number(o.monto).toLocaleString('es-AR') : 'sin monto', o.fechaTexto ? 'para ' + o.fechaTexto : 'sin fecha'].join(' · ');
-    texto(det, { size: 10, color: C.muted });
-    if (o.porMes) texto('Necesita ahorrar ' + D.pesos(o.porMes) + ' por mes durante ' + o.meses + ' meses. ' + (o.alcanza ? 'Hoy le alcanza con su capacidad de ahorro.' : 'Hoy no le alcanza con su capacidad de ahorro.'), { size: 10 });
+  // Tarjetas de números clave
+  const tarjetas = [
+    ['INGRESOS', D.pesos(c.ingresos), 'por mes'],
+    ['GASTOS', D.pesos(c.gastos), c.ingresos ? pctDe(c.gastos, c.ingresos) + ' de sus ingresos' : ''],
+    [c.ahorro >= 0 ? 'LE QUEDA POR MES' : 'DÉFICIT POR MES', D.pesos(Math.abs(c.ahorro)), c.tasa === null ? '' : c.ahorro >= 0 ? D.pct(c.tasa) + ' de sus ingresos' : 'gasta más de lo que gana'],
+    ['FONDO DE EMERGENCIA', meses(c.mesesCubiertos), 'cubiertos · meta ' + a.mesesMeta + ' meses'],
+  ];
+  const tw = (AN - 3 * 10) / 4, th = 56;
+  tarjetas.forEach(([k, v, s], i) => {
+    const tx = M + i * (tw + 10);
+    rrect(tx, y, tw, th, 8, C.blanco, C.linea);
+    txt(k, tx + 11, y - 15, F.sansB, 6.8, C.muted);
+    let size = 15; while (ancho(v, F.serifB, size) > tw - 22 && size > 10) size -= 0.5;
+    txt(v, tx + 11, y - 33, F.serifB, size, C.tinta);
+    txt(s, tx + 11, y - 46, F.sans, 7.6, C.suave);
   });
+  y -= th + 18;
 
-  const de = d.deudas || {};
-  titulo('Deudas');
-  fila('Tarjeta de crédito', { pago_total: 'Paga el total', pago_parcial: 'A veces paga el mínimo o una parte', no_uso: 'No usa' }[de.tarjeta] || '–');
-  fila('Saldo de tarjeta arrastrado', plata(de.tarjeta_saldo));
-  fila('Cuotas de tarjeta por mes', plata(de.cuotas_tarjeta));
-  fila('Saldo de préstamos', plata(de.prestamo_saldo));
+  // Reparto del ingreso vs 50/30/20
+  if (c.ingresos > 0) {
+    txt('CÓMO SE REPARTE SU INGRESO', M, y - 8, F.sansB, 7.5, C.muted);
+    txtDer('Referencia: regla 50/30/20', M + AN, y - 8, F.sans, 7.5, C.muted);
+    y -= 20;
+    const base = Math.max(c.ingresos, c.gastos), bx = M + 78, bw = AN - 78, bh = 12;
+    const barra = (etq, partes, yy) => {
+      txt(etq, M, yy - 10.5, F.sansM, 9, C.tinta);
+      let x = bx; const vivas = partes.filter(([v]) => v > 0);
+      vivas.forEach(([v, col], i) => { const w = bw * v / base; rrect(x, yy, Math.max(0, w - (i < vivas.length - 1 ? 2 : 0)), bh, 3, col); x += w; });
+    };
+    barra('Hoy', [[c.fijos, C.fijos], [c.variables, C.variables], [Math.max(0, c.ahorro), C.ahorro]], y);
+    if (c.ahorro < 0) { // marca donde termina el ingreso
+      const ix2 = bx + bw * c.ingresos / base;
+      page.drawLine({ start: { x: ix2, y: y + 4 }, end: { x: ix2, y: y - bh - 4 }, thickness: 1.2, color: C.tinta });
+      txt('ingreso', ix2 + 3, y + 3, F.sans, 7, C.tinta);
+    }
+    y -= bh + 6;
+    const ref = c.ingresos / base;
+    barra('Recomendado', [[c.ingresos * 0.5, C.fijos], [c.ingresos * 0.3, C.variables], [c.ingresos * 0.2, C.ahorro]], y);
+    y -= bh + 12;
+    // leyenda con valores (texto en tinta; el color lo lleva la muestra)
+    const ley = [['Gastos fijos', c.fijos / c.ingresos, '50%', C.fijos], ['Gastos variables', c.variables / c.ingresos, '30%', C.variables], ['Ahorro', c.tasa, '20%', C.ahorro]];
+    const lw = bw / 3;
+    ley.forEach(([n, v, rec, col], i) => {
+      const lx = bx + i * lw;
+      rrect(lx, y - 1, 9, 9, 2, col);
+      txt(n, lx + 14, y - 8.5, F.sansM, 8.5, C.tinta);
+      txt('hoy ' + D.pct(v) + '  ·  recomendado ' + rec, lx + 14, y - 20, F.sans, 7.8, C.suave);
+    });
+    y -= 30;
+    void ref;
+  }
 
-  titulo('Perfil');
-  fila('Edad', d.edad_rango || '–'); fila('Ocupación', d.ocupacion || '–'); fila('Convive', d.convivencia || '–');
-  fila('Personas a cargo', d.personas_a_cargo == null ? '–' : String(d.personas_a_cargo));
-  fila('Vivienda', { propia: 'Propia', alquilada: 'Alquilada', familiar: 'De un familiar o prestada', otra: 'Otra' }[d.vivienda_tipo] || '–');
-  fila('Vehículo', { auto: 'Auto', moto: 'Moto', ambos: 'Auto y moto', no: 'No tiene' }[d.vehiculo] || '–');
-  fila('Ingresos', { fijo: 'Fijos', variable: 'Variables', mixto: 'Fijos y variables' }[d.ingreso_tipo] || '–');
-  fila('Cómo se siente con su plata', { 1: 'Me angustia', 2: 'Me preocupa', 3: 'Más o menos', 4: 'Bastante bien', 5: 'Tranquilo/a' }[d.sentimiento] || '–');
-  fila('Cómo nos conoció', d.como_nos_conociste || '–');
-  if (d.preocupacion) { sub('Lo que más le preocupa'); texto(d.preocupacion); }
+  // Para la charla
+  const cajaTop = y;
+  const ix0 = M + 16, iw = AN - 32;
+  y -= 14;
+  txt('Para la charla', ix0, y - 14, F.serif, 17, C.tinta); y -= 26;
+  const mini = (t) => { necesita(22); txt(t, ix0, y - 8, F.sansB, 7.5, C.arcilla); y -= 14; };
+  if (a.mejoras.length) {
+    mini('TEMAS A TRATAR');
+    a.mejoras.slice(0, 3).forEach((m, i) => item(m, (i + 1) + '.', { x: ix0, w: iw, size: 9.3, lh: 12.8, gap: 3 }));
+    if (a.mejoras.length > 3) { txt('+ ' + (a.mejoras.length - 3) + ' puntos más en la página 2', ix0 + 20, y - 7, F.sans, 8, C.muted); y -= 13; }
+    y -= 3;
+  }
+  if (a.revisar.length) {
+    mini('PREGUNTAS PARA HACERLE (DATOS A REVISAR)');
+    a.revisar.slice(0, 3).forEach((r) => item(r, '?', { x: ix0, w: iw, size: 9.3, lh: 12.8, gap: 3 }));
+    if (a.revisar.length > 3) { txt('+ ' + (a.revisar.length - 3) + ' más en la página 2', ix0 + 20, y - 7, F.sans, 8, C.muted); y -= 13; }
+    y -= 3;
+  }
+  if (alertas.length) {
+    mini('ALERTAS');
+    let cx = ix0, cy = y;
+    alertas.forEach((b) => {
+      const w = ancho(b.t, F.sansM, 8.2) + 26;
+      if (cx + w > ix0 + iw) { cx = ix0; cy -= 22; }
+      rrect(cx, cy, w, 17, 8.5, C.papel, C.linea);
+      page.drawCircle({ x: cx + 10, y: cy - 8.5, size: 3, color: b.grave ? C.critical : C.serious });
+      txt(b.t, cx + 18, cy - 11.5, F.sansM, 8.2, C.tinta);
+      cx += w + 6;
+    });
+    y = cy - 25;
+  }
+  if (d.preocupacion) {
+    mini('LO QUE MÁS LE PREOCUPA, EN SUS PALABRAS');
+    let ls = lineas('“' + String(d.preocupacion).trim() + '”', F.serif, 11, iw - 14);
+    if (ls.length > 3) { ls = ls.slice(0, 3); ls[2] = ls[2].replace(/[\s,.;:]*\S*$/, '') + '…”'; }
+    page.drawLine({ start: { x: ix0 + 1, y: y + 1 }, end: { x: ix0 + 1, y: y - ls.length * 15 + 2 }, thickness: 2, color: C.arcilla });
+    ls.forEach((l) => { txt(l, ix0 + 12, y - 11, F.serif, 11, C.tinta); y -= 15; });
+    y -= 6;
+  }
+  // marco de la caja, si quedó en la misma página
+  if (doc.getPageCount() === 1) {
+    const h = cajaTop - y + 4;
+    page.drawRectangle({ x: M, y: cajaTop - h, width: AN, height: h, borderColor: C.linea, borderWidth: 0.7 });
+  }
 
-  // ---------- Detalle ----------
-  titulo('Detalle de lo cargado (moneda original)');
-  const bloque = (nombreBloque, catalogo, obj) => {
-    const grupos = catalogo.map((g) => ({ g: g.g, items: g.items.filter((it) => obj && obj[it.k] && Number(obj[it.k].m) > 0) })).filter((g) => g.items.length);
-    sub(nombreBloque);
-    if (!grupos.length) { texto('Sin datos.', { size: 10, color: C.muted }); return; }
-    grupos.forEach((g) => { texto(g.g, { font: F.bold, size: 9.5, color: C.arcilla, gap: 3 }); g.items.forEach((it) => fila('   ' + it.t, plata(obj[it.k]))); });
+  // =====================================================================
+  // 2) DIAGNÓSTICO
+  // =====================================================================
+  nuevaPagina('Diagnóstico', 'ÍNDICE CALA, PUNTOS DE MEJORA Y DATOS A REVISAR');
+  subtitulo('Lectura general');
+  parrafo(a.conclusion);
+
+  subtitulo('Índice CALA, pilar por pilar', 60);
+  {
+    const gw = (AN - 24) / 2;
+    const alto = (pl) => 38 + altoParrafo(pl.dato3 || pl.dato, F.sans, 9.3, gw, 12.5) + altoParrafo(pl.regla3 || pl.regla, F.sans, 8, gw, 10.5);
+    for (let i = 0; i < ix.pilares.length; i += 2) {
+      const fila = ix.pilares.slice(i, i + 2), h = Math.max(...fila.map(alto));
+      necesita(h);
+      const y0 = y;
+      fila.forEach((pl, j) => {
+        const x = M + j * (gw + 24); y = y0;
+        txt(pl.nombre, x, y - 10, F.sansB, 10, C.tinta);
+        txtDer(pl.puntos === null ? 'sin datos' : pl.puntos + ' / 100', x + gw, y - 10, F.sansM, 9.5, pl.puntos === null ? C.muted : C.tinta);
+        y -= 17;
+        rrect(x, y, gw, 6, 3, C.bruma);
+        if (pl.puntos) rrect(x, y, Math.max(6, gw * pl.puntos / 100), 6, 3, C.fijos);
+        y -= 14;
+        parrafo(pl.dato3 || pl.dato, { x, w: gw, size: 9.3, lh: 12.5 });
+        parrafo(pl.regla3 || pl.regla, { x, w: gw, size: 8, color: C.muted, lh: 10.5 });
+      });
+      y = y0 - h - 6;
+    }
+  }
+  parrafo(ix.contados === 4 ? 'El Índice es el promedio de los cuatro pilares.' : 'El Índice es el promedio de los pilares que se pudieron medir (' + ix.contados + ' de 4).', { size: 8.5, color: C.muted });
+
+  subtitulo('Puntos de mejora', 30);
+  if (a.mejoras.length) a.mejoras.forEach((m, i) => item(m, (i + 1) + '.', { size: 9.6, lh: 13.6, gap: 4 })); else parrafo('No aparecen puntos de mejora claros.');
+
+  subtitulo('Datos a revisar', 30);
+  if (a.revisar.length) {
+    parrafo('Pueden estar mal cargados o incompletos. Conviene preguntarlos al empezar la charla.', { size: 8.5, color: C.muted }); y -= 4;
+    a.revisar.forEach((r) => item(r, '?', { size: 9.6, lh: 13.6, gap: 4 }));
+  } else parrafo('No encontramos inconsistencias en lo cargado.');
+
+  // =====================================================================
+  // 3) PATRIMONIO, OBJETIVOS Y PERFIL
+  // =====================================================================
+  nuevaPagina('Patrimonio, objetivos y perfil', 'AHORROS, FONDO DE EMERGENCIA, OBJETIVOS, DEUDAS Y PERFIL');
+
+  subtitulo('Fondo de emergencia');
+  {
+    const meta = a.objetivoFondo, tiene = c.ahorros, falta = Math.max(0, meta - tiene);
+    const frac = meta > 0 ? Math.min(1, tiene / meta) : 0;
+    txt(D.pesos(tiene), M, y - 18, F.serifB, 20, C.tinta);
+    txt('ahorrados · cubren ' + meses(c.mesesCubiertos) + ' de gastos', M + ancho(D.pesos(tiene), F.serifB, 20) + 8, y - 17, F.sans, 9.5, C.suave);
+    y -= 32;
+    rrect(M, y, AN, 10, 5, C.bruma);
+    if (frac > 0) rrect(M, y, Math.max(10, AN * frac), 10, 5, C.ahorro);
+    y -= 16;
+    txt('0', M, y - 8, F.sans, 7.5, C.muted);
+    txtDer('Meta: ' + a.mesesMeta + ' meses de gastos = ' + D.pesos(meta) + (c.fondoMeses ? '' : ' (meta por defecto)'), M + AN, y - 8, F.sans, 7.5, C.muted);
+    y -= 20;
+    parrafo(meta <= 0 ? 'Sin gastos cargados: no se puede calcular la meta.' : falta > 0
+      ? 'Le faltan ' + D.pesos(falta) + (c.ahorro > 0 ? ': con lo que le queda hoy por mes, lo completa en unos ' + Math.ceil(falta / c.ahorro) + ' meses.' : '. Hoy no le queda margen mensual para completarlo.')
+      : 'Ya tiene cubierta la meta del fondo de emergencia.', { size: 9.5 });
+    y -= 6;
+    necesita(60);
+    const h = kv([['En pesos', D.pesos(Number(d.ahorro_ars) || 0)], ['En dólares', 'US$ ' + Math.round(Number(d.ahorro_usd) || 0).toLocaleString('es-AR')]], M, AN / 2 - 14);
+    kv([['Total en pesos', D.pesos(c.ahorros)], ['¿Sus ahorros rinden?', { si: 'Sí', no: 'No, están quietos', no_se: 'No sabe' }[d.ahorro_rinde] || '–']], M + AN / 2 + 14, AN / 2 - 14);
+    y -= h + 6;
+  }
+
+  subtitulo('Objetivos', 60);
+  {
+    const objs = a.objetivos;
+    if (!objs.length) parrafo('No cargó objetivos.');
+    else {
+      const col = [M, M + 190, M + 290, M + 380, M + AN];
+      const cab = () => {
+        necesita(22);
+        [['Objetivo', 0, 'l'], ['Monto', 1, 'r'], ['Para', 2, 'r'], ['Necesita por mes', 3, 'r']].forEach(([t, i, al]) => {
+          if (al === 'l') txt(t, col[i], y - 9, F.sansB, 7.8, C.muted); else txtDer(t, col[i + 1] - 6, y - 9, F.sansB, 7.8, C.muted);
+        });
+        y -= 15; page.drawLine({ start: { x: M, y }, end: { x: M + AN, y }, thickness: 0.7, color: C.linea }); y -= 2;
+      };
+      cab();
+      objs.forEach((o) => {
+        necesita(22);
+        txt(lineas(o.que, F.sansM, 9.5, 180)[0] || '', col[0], y - 13, F.sansM, 9.5, C.tinta);
+        txtDer(o.monto ? (o.moneda === 'USD' ? 'US$ ' : '$ ') + Number(o.monto).toLocaleString('es-AR') : 'sin monto', col[2] - 6, y - 13, F.sans, 9.5, o.monto ? C.tinta : C.muted);
+        txtDer(o.fechaTexto || 'sin fecha', col[3] - 6, y - 13, F.sans, 9.5, o.fechaTexto ? C.tinta : C.muted);
+        txtDer(o.porMes ? D.pesos(o.porMes) : '–', col[4] - 6, y - 13, F.sansM, 9.5, C.tinta);
+        y -= 20; page.drawLine({ start: { x: M, y }, end: { x: M + AN, y }, thickness: 0.4, color: C.bruma });
+      });
+      const conPlan = objs.filter((o) => o.porMes), total = conPlan.reduce((s, o) => s + o.porMes, 0);
+      if (conPlan.length) {
+        necesita(80);
+        y -= 4;
+        txt(conPlan.length > 1 ? 'Todos juntos' : 'Total', col[0], y - 13, F.sansB, 9.5, C.tinta);
+        txtDer(D.pesos(total), col[4] - 6, y - 13, F.sansB, 9.5, C.tinta);
+        y -= 26;
+        // Necesita vs le queda: dos barras en la misma escala
+        const base = Math.max(total, c.ahorro, 1), bx = M + 120, bw = AN - 120 - 90;
+        [['Necesita por mes', total, C.variables], ['Le queda por mes', Math.max(0, c.ahorro), C.ahorro]].forEach(([n, v, colr]) => {
+          txt(n, M, y - 9.5, F.sans, 9, C.suave);
+          rrect(bx, y, bw, 11, 3, C.bruma);
+          if (v > 0) rrect(bx, y, Math.max(6, bw * v / base), 11, 3, colr);
+          txtDer(D.pesos(v), M + AN, y - 9.5, F.sansM, 9, C.tinta);
+          y -= 18;
+        });
+        y -= 2;
+        const cubre = c.ahorro > 0 ? Math.min(1, c.ahorro / total) : 0;
+        parrafo(cubre >= 1 ? 'Con lo que le queda hoy le alcanza para todos sus objetivos en las fechas que eligió.'
+          : 'Con lo que le queda hoy cubre el ' + Math.round(cubre * 100) + '% de lo que necesitan ' + (conPlan.length > 1 ? 'sus objetivos juntos' : 'su objetivo') + ': hay que priorizar o estirar los plazos.' , { size: 9.5 });
+      }
+    }
+  }
+
+  // Deudas y perfil, en dos columnas
+  {
+    const de = d.deudas || {};
+    const deudas = [
+      ['Tarjeta de crédito', { pago_total: 'Paga el total', pago_parcial: 'Paga una parte', no_uso: 'No usa' }[de.tarjeta] || '–'],
+      ['Saldo de tarjeta', plata(de.tarjeta_saldo)],
+      ['Cuotas de tarjeta / mes', plata(de.cuotas_tarjeta)],
+      ['Saldo de préstamos', plata(de.prestamo_saldo)],
+    ];
+    const perfil = [
+      ['Edad', d.edad_rango || '–'], ['Ocupación', d.ocupacion || '–'], ['Convive', d.convivencia || '–'],
+      ['Personas a cargo', d.personas_a_cargo == null ? '–' : String(d.personas_a_cargo)],
+      ['Vivienda', { propia: 'Propia', alquilada: 'Alquilada', familiar: 'De un familiar', otra: 'Otra' }[d.vivienda_tipo] || '–'],
+      ['Vehículo', { auto: 'Auto', moto: 'Moto', ambos: 'Auto y moto', no: 'No tiene' }[d.vehiculo] || '–'],
+      ['Ingresos', { fijo: 'Fijos', variable: 'Variables', mixto: 'Fijos y variables' }[d.ingreso_tipo] || '–'],
+      ['Cómo se siente', { 1: 'Le angustia', 2: 'Le preocupa', 3: 'Más o menos', 4: 'Bastante bien', 5: 'Tranquilo/a' }[d.sentimiento] || '–'],
+      ['Cómo nos conoció', d.como_nos_conociste || '–'],
+    ];
+    const cw = AN / 2 - 14;
+    necesita(24 + 19 * perfil.length + 20);
+    y -= 10;
+    txt('Deudas', M, y - 13, F.serifB, 14, C.tinta);
+    txt('Perfil', M + AN / 2 + 14, y - 13, F.serifB, 14, C.tinta);
+    y -= 24;
+    const h1 = kv(deudas, M, cw), h2 = kv(perfil, M + AN / 2 + 14, cw);
+    y -= Math.max(h1, h2) + 6;
+  }
+
+  // =====================================================================
+  // 4) ANEXO: DETALLE DE LO CARGADO
+  // =====================================================================
+  nuevaPagina('Anexo: detalle de lo cargado', 'INGRESOS Y GASTOS, ORDENADOS DE MAYOR A MENOR');
+  parrafo('Montos mensuales en su moneda original y convertidos a pesos con un dólar de $ ' + Math.round(dl).toLocaleString('es-AR') + '. El porcentaje es sobre el ingreso total.', { size: 8.5, color: C.muted });
+  y -= 6;
+  const cols = { orig: M + 330, pesos: M + 425, pct: M + AN };
+  const cabTabla = () => {
+    txt('Concepto', M, y - 9, F.sansB, 7.8, C.muted);
+    txtDer('Moneda original', cols.orig, y - 9, F.sansB, 7.8, C.muted);
+    txtDer('En pesos', cols.pesos, y - 9, F.sansB, 7.8, C.muted);
+    txtDer('% ingreso', cols.pct, y - 9, F.sansB, 7.8, C.muted);
+    y -= 14; page.drawLine({ start: { x: M, y }, end: { x: M + AN, y }, thickness: 0.7, color: C.linea }); y -= 2;
   };
-  bloque('Ingresos', [{ g: 'Ingresos', items: D.INGRESOS }], d.ingresos);
-  bloque('Gastos fijos', D.FIJOS, d.gastos_fijos);
-  bloque('Gastos variables', D.VARIABLES, d.gastos_variables);
+  const bloque = (titulo, grupos, totalEtq) => {
+    // grupos: [{ g, items: [{ t, x }] }]
+    const conV = grupos.map((g) => {
+      const items = g.items.map((it) => ({ t: it.t, x: it.x, v: aPesos(it.x) })).filter((it) => it.v > 0).sort((p1, p2) => p2.v - p1.v);
+      return { g: g.g, items, v: items.reduce((s, it) => s + it.v, 0) };
+    }).filter((g) => g.items.length).sort((g1, g2) => g2.v - g1.v);
+    subtitulo(titulo, 60);
+    if (!conV.length) { parrafo('Sin datos.', { size: 9, color: C.muted }); return; }
+    alContinuar = cabTabla; cabTabla();
+    let total = 0;
+    conV.forEach((g) => {
+      necesita(18 + 16 * Math.min(2, g.items.length));
+      if (conV.length > 1) {
+        page.drawRectangle({ x: M, y: y - 16, width: AN, height: 16, color: C.papel });
+        txt(g.g, M + 6, y - 11.5, F.sansB, 8.6, C.tinta);
+        txtDer(D.pesos(g.v), cols.pesos, y - 11.5, F.sansB, 8.6, C.tinta);
+        txtDer(pctDe(g.v, c.ingresos), cols.pct, y - 11.5, F.sansB, 8.6, C.tinta);
+        y -= 17;
+      }
+      g.items.forEach((it) => {
+        necesita(14);
+        const sx = conV.length > 1 ? 14 : 6;
+        txt(it.t, M + sx, y - 10.5, F.sans, 9, C.tinta);
+        txtDer(plata(it.x), cols.orig, y - 10.5, F.sans, 9, C.suave);
+        txtDer(D.pesos(it.v), cols.pesos, y - 10.5, F.sans, 9, C.tinta);
+        txtDer(pctDe(it.v, c.ingresos), cols.pct, y - 10.5, F.sans, 9, C.suave);
+        y -= 14.5;
+      });
+      total += g.v;
+    });
+    necesita(20);
+    page.drawLine({ start: { x: M, y: y - 1 }, end: { x: M + AN, y: y - 1 }, thickness: 0.7, color: C.tinta });
+    txt(totalEtq, M, y - 14, F.sansB, 9.5, C.tinta);
+    txtDer(D.pesos(total), cols.pesos, y - 14, F.sansB, 9.5, C.tinta);
+    txtDer(pctDe(total, c.ingresos), cols.pct, y - 14, F.sansB, 9.5, C.tinta);
+    y -= 26;
+    alContinuar = null;
+  };
+  const conCat = (catalogo, obj) => catalogo.map((g) => ({ g: g.g, items: g.items.map((it) => ({ t: it.t, x: (obj || {})[it.k] })) }));
+  bloque('Ingresos', [{ g: 'Ingresos', items: D.INGRESOS.map((it) => ({ t: it.t, x: (d.ingresos || {})[it.k] })) }], 'Total ingresos');
+  const fijos = conCat(D.FIJOS, d.gastos_fijos);
+  if (aPesos((d.deudas || {}).cuotas_tarjeta) > 0) fijos.push({ g: 'Deudas', items: [{ t: 'Cuotas de tarjeta', x: d.deudas.cuotas_tarjeta }] });
+  bloque('Gastos fijos', fijos, 'Total gastos fijos');
+  bloque('Gastos variables', conCat(D.VARIABLES, d.gastos_variables), 'Total gastos variables');
+
+  // ---------- Pie en todas las páginas ----------
+  const paginas = doc.getPages(), N = paginas.length;
+  paginas.forEach((pg, i) => {
+    page = pg;
+    page.drawLine({ start: { x: M, y: 34 }, end: { x: M + AN, y: 34 }, thickness: 0.5, color: C.linea });
+    txt('cala.  ·  Diagnóstico inicial de ' + nombre, M, 22, F.sans, 7.5, C.muted);
+    txtDer('Confidencial  ·  página ' + (i + 1) + ' de ' + N, M + AN, 22, F.sans, 7.5, C.muted);
+  });
 
   return await doc.save();
 }
