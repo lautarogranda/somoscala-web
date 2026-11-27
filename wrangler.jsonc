@@ -1,0 +1,9 @@
+{
+  // Configuración de Cloudflare para somoscala.lat
+  // La web es un sitio estático: todo lo que está en /public se publica tal cual.
+  "name": "misty-brook-7109",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
