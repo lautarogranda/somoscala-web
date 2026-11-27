@@ -328,10 +328,61 @@
     return ps;
   }
 
+
+  // ---------- Qué cambió entre dos versiones (diagnóstico o cierre) ----------
+  var ETIQUETAS = (function () {
+    var m = { ingresos: 'Ingresos totales' };
+    D.INGRESOS.forEach(function (i) { m[i.k] = i.t; });
+    D.FIJOS.concat(D.VARIABLES).forEach(function (g) { g.items.forEach(function (i) { m[i.k] = i.t; }); });
+    GRUPOS_FIJOS.concat(GRUPOS_VARIABLES).forEach(function (g) { if (!m[g.k]) m[g.k] = g.t; });
+    return m;
+  })();
+  var TARJETA_TXT = { pago_total: 'paga el total', pago_parcial: 'paga una parte', no_uso: 'no usa' };
+  var RINDE_TXT = { si: 'sí', no: 'no', no_se: 'no sabe' };
+  function montoTxt(x) { return x && Number(x.m) ? (x.c === 'USD' ? 'US$ ' : '$ ') + Math.round(Number(x.m)).toLocaleString('es-AR') : 'sin cargar'; }
+  function igualMonto(a, b) { return (a && Number(a.m) || 0) === (b && Number(b.m) || 0) && ((a && Number(a.m) ? a.c : '') === (b && Number(b.m) ? b.c : '')); }
+  function diferencias(antes, ahora) {
+    antes = antes || {}; ahora = ahora || {};
+    var out = [];
+    [['ingresos', 'Ingresos'], ['gastos_fijos', 'Gastos fijos'], ['gastos_variables', 'Gastos variables']].forEach(function (par) {
+      var a = antes[par[0]] || {}, b = ahora[par[0]] || {};
+      Object.keys(Object.assign({}, a, b)).forEach(function (k) {
+        if (igualMonto(a[k], b[k])) return;
+        var base = k.replace(/__usd$/, ''), et = (ETIQUETAS[base] || base) + (/__usd$/.test(k) ? ' (en dólares)' : '');
+        out.push(par[1] + ' · ' + et + ': ' + montoTxt(a[k]) + ' → ' + montoTxt(b[k]));
+      });
+    });
+    var da = antes.deudas || {}, db = ahora.deudas || {};
+    if ((da.tarjeta || null) !== (db.tarjeta || null)) out.push('Tarjeta: ' + (TARJETA_TXT[da.tarjeta] || 'sin responder') + ' → ' + (TARJETA_TXT[db.tarjeta] || 'sin responder'));
+    [['tarjeta_saldo', 'Saldo de tarjeta'], ['cuotas_tarjeta', 'Cuotas de tarjeta'], ['prestamo_saldo', 'Saldo de préstamos']].forEach(function (par) {
+      if (!igualMonto(da[par[0]], db[par[0]])) out.push(par[1] + ': ' + montoTxt(da[par[0]]) + ' → ' + montoTxt(db[par[0]]));
+    });
+    var n = function (v) { return v == null || v === '' ? null : Number(v); };
+    if (n(antes.ahorro_ars) !== n(ahora.ahorro_ars)) out.push('Ahorros en pesos: ' + montoTxt({ m: antes.ahorro_ars, c: 'ARS' }) + ' → ' + montoTxt({ m: ahora.ahorro_ars, c: 'ARS' }));
+    if (n(antes.ahorro_usd) !== n(ahora.ahorro_usd)) out.push('Ahorros en dólares: ' + montoTxt({ m: antes.ahorro_usd, c: 'USD' }) + ' → ' + montoTxt({ m: ahora.ahorro_usd, c: 'USD' }));
+    if ((antes.ahorro_rinde || null) !== (ahora.ahorro_rinde || null) && ('ahorro_rinde' in ahora || 'ahorro_rinde' in antes)) out.push('¿Sus ahorros rinden?: ' + (RINDE_TXT[antes.ahorro_rinde] || '–') + ' → ' + (RINDE_TXT[ahora.ahorro_rinde] || '–'));
+    if (n(antes.fondo_meses_objetivo) !== n(ahora.fondo_meses_objetivo) && ('fondo_meses_objetivo' in ahora)) out.push('Meta de fondo de emergencia: ' + (antes.fondo_meses_objetivo || '–') + ' → ' + (ahora.fondo_meses_objetivo || '–') + ' meses');
+    if (n(antes.dolar_referencia) !== n(ahora.dolar_referencia)) out.push('Dólar de referencia: $ ' + (n(antes.dolar_referencia) || 0).toLocaleString('es-AR') + ' → $ ' + (n(ahora.dolar_referencia) || 0).toLocaleString('es-AR'));
+    if ('objetivos' in ahora && JSON.stringify(antes.objetivos || []) !== JSON.stringify(ahora.objetivos || [])) {
+      out.push('Objetivos: ' + ((ahora.objetivos || []).filter(function (o) { return o && o.que; }).map(function (o) {
+        return o.que + (o.monto ? ' (' + (o.moneda === 'USD' ? 'US$ ' : '$ ') + Number(o.monto).toLocaleString('es-AR') + (o.fecha ? ', ' + (D.fechaTexto(o.fecha) || o.fecha) : '') + ')' : '');
+      }).join('; ') || 'los borró'));
+    }
+    if ('aportes' in ahora && JSON.stringify(antes.aportes || {}) !== JSON.stringify(ahora.aportes || {})) out.push('Aportes a objetivos: cambiaron');
+    [['edad_rango', 'Edad'], ['ocupacion', 'Ocupación'], ['convivencia', 'Convive'], ['personas_a_cargo', 'Personas a cargo'], ['vivienda_tipo', 'Vivienda'], ['vehiculo', 'Vehículo'], ['ingreso_tipo', 'Tipo de ingresos'], ['sentimiento', 'Cómo se siente (1 a 5)'], ['como_nos_conociste', 'Cómo nos conoció']].forEach(function (par) {
+      if (!(par[0] in ahora)) return;
+      var a = antes[par[0]], b = ahora[par[0]];
+      if ((a == null ? '' : String(a)) !== (b == null ? '' : String(b))) out.push(par[1] + ': ' + (a == null || a === '' ? '–' : a) + ' → ' + (b == null || b === '' ? '–' : b));
+    });
+    if ((antes.preocupacion || '') !== (ahora.preocupacion || '') && 'preocupacion' in ahora) out.push('Cambió lo que escribió sobre lo que más le preocupa');
+    if ((antes.nota || '') !== (ahora.nota || '') && 'nota' in ahora) out.push('Cambió la nota del mes');
+    return out;
+  }
+
   window.calaEvo = {
     VERSION_INDICE: VERSION_INDICE, GRUPOS_FIJOS: GRUPOS_FIJOS, GRUPOS_VARIABLES: GRUPOS_VARIABLES,
     periodoDe: periodoDe, sumarMeses: sumarMeses, mesAnterior: mesAnterior, periodoTexto: periodoTexto, periodoCorto: periodoCorto,
     precarga: precarga, aCierre: aCierre, combinar: combinar, fotoIndice: fotoIndice, serie: serie, logros: logros,
-    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
+    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
   };
 })();
