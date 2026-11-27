@@ -57,7 +57,7 @@ function mailAsesor(p: any, d: any, a: any, extra = "") {
   const fila = (k: string, v: string) => `<tr><td style="padding:5px 0;color:#6b665a">${k}</td><td style="padding:5px 0;text-align:right;font-weight:600">${v}</td></tr>`;
   const revisar = a.revisar.slice(0, 3);
   return marco(`
-  <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#B58B73;margin:0">Nuevo diagnóstico</p>
+  <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#B58B73;margin:0">${extra ? "Diagnóstico actualizado" : "Nuevo diagnóstico"}</p>
   <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:28px;margin:6px 0 4px">${esc(nombre)}</h1>
   <p style="margin:0 0 16px;color:#6b665a">${esc(p?.email || "")}${p?.telefono ? " · " + esc(p.telefono) : ""}</p>
   ${extra}
