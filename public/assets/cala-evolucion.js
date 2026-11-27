@@ -250,6 +250,9 @@
       '.evo-obj{padding:12px 0;border-top:1px solid var(--linea)}.evo-obj:first-child{border-top:0}.evo-bar{height:8px;background:var(--bruma);border-radius:6px;margin:8px 0 4px;overflow:hidden}.evo-bar i{display:block;height:100%;background:#119B7F;border-radius:6px}' +
       '.evo-hist{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.evo-hist th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--linea)}' +
       '.evo-hist td{padding:9px 6px;white-space:nowrap;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}.evo-hist .r{text-align:right}.evo-hist td.evo-nota{font-size:13px;color:var(--muted);font-style:italic;white-space:normal}' +
+      '.pr-controles{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 16px}.pr-controles label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.pr-controles select{width:auto;min-width:220px;text-transform:none;letter-spacing:0;font-size:15px;font-weight:500;color:var(--tinta)}' +
+      '.pr-titular{font-size:15.5px;line-height:1.5;margin-bottom:10px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.pr-n{font-family:Fraunces,serif;font-variation-settings:"opsz" 144,"wght" 400;font-size:44px;line-height:1;white-space:nowrap}.pr-titular>span:last-child{flex:1;min-width:240px}.pr-ok{color:#2f6b3b;font-weight:600}.pr-mal{color:#A4513B;font-weight:600}' +
+      '.pr-esc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.pr-chip{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;color:var(--tinta)}.pr-chip span{font-size:12px;color:var(--muted);font-weight:600}.pr-chip b{font-size:15px}.pr-chip small{font-size:12px;color:var(--muted)}.pr-chip.on{border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}' +
       '@media(max-width:720px){.evo-kpis{grid-template-columns:1fr 1fr}.evo-hero .n{font-size:52px}.evo-hist .evo-opt{display:none}}';
     document.head.appendChild(st);
   }
@@ -379,10 +382,128 @@
     return out;
   }
 
+
+  // ---------- Proyección: ¿cuándo llega a cada objetivo? ----------
+  // Supuesto simple y explicable: destina a ese objetivo todo lo que ahorra hoy y todo lo que le queda por mes.
+  // Sin rendimientos ni inflación. Escenarios: realista (lo cargado), optimista (+10%), pesimista (-10%).
+  var ESCENARIOS = [
+    { k: 'realista', t: 'Escenario realista', f: 1, d: 'con lo que ahorrás hoy' },
+    { k: 'optimista', t: 'Escenario optimista', f: 1.1, d: 'ahorrando un 10% más por mes' },
+    { k: 'pesimista', t: 'Escenario pesimista', f: 0.9, d: 'ahorrando un 10% menos por mes' }
+  ];
+  var MAX_MESES = 120;
+  function baseProyeccion(diag, cierres) {
+    var ultimo = (cierres || []).slice().sort(function (a, b) { return a.periodo < b.periodo ? -1 : 1; }).pop() || null;
+    var d = combinar(diag, ultimo), c = D.calcular(d);
+    return { ahorroMensual: c.ahorro, ahorros: c.ahorros, dolar: c.dolar, fuente: ultimo ? 'cierre' : 'diagnostico', periodo: ultimo ? ultimo.periodo : null };
+  }
+  function proyectar(obj, base, factor) {
+    var usd = obj.moneda === 'USD', dl = base.dolar || D.DOLAR_POR_DEFECTO;
+    var conv = function (pesos) { return usd ? pesos / dl : pesos; };
+    var inicio = conv(base.ahorros), mensual = conv(base.ahorroMensual) * factor, meta = Number(obj.monto);
+    var r = { inicio: inicio, mensual: mensual, meta: meta, meses: null, alcanza: false, yaCubierto: inicio >= meta };
+    if (r.yaCubierto) { r.meses = 0; r.alcanza = true; return r; }
+    if (mensual <= 0) return r;
+    var n = Math.ceil((meta - inicio) / mensual);
+    r.meses = n; r.alcanza = n <= MAX_MESES;
+    var plazo = D.mesesHasta(obj.fecha);
+    if (plazo != null && plazo > 0) { r.plazo = plazo; r.necesitaPorMes = Math.max(0, (meta - inicio) / plazo); }
+    return r;
+  }
+  function mesDesdeHoy(n) { var f = new Date(); f.setDate(1); f.setMonth(f.getMonth() + n); return f; }
+  function mesTxt(f, corto) { var t = MESES[f.getMonth()]; return (corto ? t.slice(0, 3) : t) + ' ' + (corto ? String(f.getFullYear()).slice(2) : f.getFullYear()); }
+  function graficoProyeccion(obj, r, o) {
+    var W = o.W || 640, H = 230, L = 52, R = 18, T = 18, B = 30, w = W - L - R, h = H - T - B;
+    var plazo = D.mesesHasta(obj.fecha);
+    var horizonte = Math.max(r.meses != null && r.alcanza ? r.meses + 2 : 0, plazo != null && plazo > 0 ? plazo + 1 : 0, 6);
+    horizonte = Math.min(horizonte, MAX_MESES);
+    var max = Math.max(r.meta, r.inicio) * 1.15;
+    var x = function (m) { return L + m / horizonte * w; }, y = function (v) { return T + h - Math.max(0, Math.min(v, max)) / max * h; };
+    var mon = obj.moneda === 'USD' ? 'US$ ' : '$ ', fmt = function (v) { return mon + compacto(v); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="' + ESC('Proyección de ahorro hacia ' + obj.que) + '" style="display:block;overflow:visible">';
+    [0, 0.5, 1].forEach(function (k) { var v = max * k; s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + COLOR.grid + '"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="' + COLOR.texto + '">' + ESC(compacto(v)) + '</text>'; });
+    // meta
+    s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(r.meta) + '" y2="' + y(r.meta) + '" stroke="' + COLOR.tinta + '" stroke-width="1.2" stroke-dasharray="5 4"/>' +
+      '<text x="' + (L + 4) + '" y="' + (y(r.meta) - 6) + '" font-size="11.5" font-weight="600" fill="' + COLOR.tinta + '">Meta: ' + ESC(mon + Math.round(r.meta).toLocaleString('es-AR')) + '</text>';
+    // fecha elegida
+    if (plazo != null && plazo > 0 && plazo <= horizonte) {
+      s += '<line x1="' + x(plazo) + '" x2="' + x(plazo) + '" y1="' + T + '" y2="' + (T + h) + '" stroke="#B58B73" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+        '<text x="' + (x(plazo) - 4) + '" y="' + (T + h - 6) + '" text-anchor="end" font-size="11" fill="#9a6f57">tu fecha</text>';
+    }
+    // eje x: etiquetas cada k meses
+    var paso = horizonte <= 12 ? 2 : horizonte <= 24 ? 4 : horizonte <= 48 ? 6 : 12;
+    for (var m = 0; m <= horizonte; m += paso) s += '<text x="' + x(m) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="' + COLOR.texto + '">' + (m === 0 ? 'hoy' : ESC(mesTxt(mesDesdeHoy(m), true))) + '</text>';
+    s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + (T + h) + '" y2="' + (T + h) + '" stroke="' + COLOR.base + '"/>';
+    // línea del escenario
+    var fin = r.alcanza ? Math.min(r.meses, horizonte) : horizonte;
+    var area = 'M' + x(0) + ' ' + (T + h), linea = '';
+    for (var i = 0; i <= fin; i++) { var v = r.inicio + Math.max(0, r.mensual) * i; if (r.alcanza && i === fin) v = Math.max(v, r.meta); linea += (i ? 'L' : 'M') + x(i) + ' ' + y(v); area += 'L' + x(i) + ' ' + y(v); }
+    area += 'L' + x(fin) + ' ' + (T + h) + 'Z';
+    s += '<path d="' + area + '" fill="' + (o.color || COLOR.linea) + '" opacity=".08"/><path d="' + linea + '" fill="none" stroke="' + (o.color || COLOR.linea) + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+    s += '<circle cx="' + x(0) + '" cy="' + y(r.inicio) + '" r="4" fill="' + (o.color || COLOR.linea) + '" stroke="#FBFAF6" stroke-width="2"><title>Hoy: ' + ESC(fmt(r.inicio)) + '</title></circle>';
+    if (r.alcanza && r.meses > 0) {
+      var lx = x(r.meses), ly = y(r.meta), der = lx > L + w * 0.7;
+      s += '<circle cx="' + lx + '" cy="' + ly + '" r="7" fill="#119B7F" stroke="#FBFAF6" stroke-width="2.5"><title>' + ESC('Llegás en ' + mesTxt(mesDesdeHoy(r.meses))) + '</title></circle>' +
+        '<text x="' + (der ? lx - 12 : lx + 12) + '" y="' + (ly + 22) + '" text-anchor="' + (der ? 'end' : 'start') + '" font-size="12.5" font-weight="700" fill="' + COLOR.tinta + '">' + ESC(mesTxt(mesDesdeHoy(r.meses))) + '</text>';
+    }
+    return s + '</svg>';
+  }
+  function renderProyeccion(cont, diag, cierres, opciones) {
+    opciones = opciones || {};
+    asegurarEstilos();
+    var as = !!opciones.asesor;
+    var objs = (Array.isArray(diag && diag.objetivos) ? diag.objetivos : []).filter(function (o) { return o && o.que && Number(o.monto) > 0; });
+    var base = baseProyeccion(diag, cierres);
+    if (!objs.length) {
+      cont.innerHTML = '<p class="muted" style="max-width:60ch">' + (as ? 'No cargó objetivos con monto.' : 'Cargá un objetivo con su monto (por ejemplo, un auto o un viaje) y te mostramos cuándo llegás con lo que ahorrás hoy.') + '</p>' +
+        (as ? '' : '<a href="/mi-cala/diagnostico/" class="textlink" style="font-size:14px">Agregar un objetivo</a>');
+      return;
+    }
+    var idSel = 'pr-obj-' + Math.random().toString(36).slice(2, 7), idEsc = idSel.replace('obj', 'esc');
+    var h = '<div class="pr-controles">' +
+      (objs.length > 1 ? '<label>Objetivo<select id="' + idSel + '">' + objs.map(function (o, i) { return '<option value="' + i + '">' + ESC(o.que) + '</option>'; }).join('') + '</select></label>' : '') +
+      '<label>Escenario<select id="' + idEsc + '">' + ESCENARIOS.map(function (e) { return '<option value="' + e.k + '">' + e.t + '</option>'; }).join('') + '</select></label></div>' +
+      '<div class="pr-titular"></div><div class="pr-graf"></div><div class="pr-esc"></div>' +
+      '<p class="muted" style="font-size:12.5px;margin-top:12px">Suponemos que ' + (as ? 'destina' : 'destinás') + ' a este objetivo todo lo que ' + (as ? 'tiene' : 'tenés') + ' ahorrado y todo lo que ' + (as ? 'le' : 'te') + ' queda por mes' +
+      (base.fuente === 'cierre' ? ' (según el cierre de ' + periodoTexto(base.periodo, false) + ')' : ' (según el diagnóstico)') + '. No incluye rendimientos ni inflación: es una referencia para planificar.</p>';
+    cont.innerHTML = h;
+    var AW = Math.max(320, Math.min(640, cont.clientWidth || (window.innerWidth ? window.innerWidth - 90 : 640)));
+    var selO = cont.querySelector('#' + idSel), selE = cont.querySelector('#' + idEsc);
+    function dibujar() {
+      var obj = objs[selO ? Number(selO.value) : 0], esc = ESCENARIOS.filter(function (e) { return e.k === selE.value; })[0];
+      var mon = obj.moneda === 'USD' ? 'US$ ' : '$ ', plata = function (v) { return mon + Math.round(v).toLocaleString('es-AR'); };
+      var r = proyectar(obj, base, esc.f);
+      var tit;
+      if (r.yaCubierto) tit = '<b>' + (as ? 'Ya tiene' : 'Ya tenés') + ' lo necesario para “' + ESC(obj.que) + '”.</b> ' + (as ? 'Sus' : 'Tus') + ' ahorros de hoy (' + plata(r.inicio) + ') cubren la meta.';
+      else if (r.mensual <= 0) tit = '<b>Con los números de hoy no ' + (as ? 'llega' : 'llegás') + '.</b> ' + (as ? 'No le' : 'No te') + ' queda margen de ahorro por mes: el primer paso es ordenar los gastos para que sobre algo.';
+      else if (!r.alcanza) tit = '<b>' + (as ? 'Tardaría' : 'Tardarías') + ' más de 10 años</b> ahorrando ' + plata(r.mensual) + ' por mes. Vale la pena revisar el monto o cómo aumentar el ahorro.';
+      else {
+        var llega = mesDesdeHoy(r.meses);
+        tit = '<span class="pr-n">' + r.meses + (r.meses === 1 ? ' mes' : ' meses') + '</span><span>Ahorrando ' + plata(r.mensual) + ' por mes, ' + (as ? 'llega' : 'llegás') + ' a “' + ESC(obj.que) + '” en <b>' + mesTxt(llega) + '</b>.';
+        if (r.plazo != null) {
+          var dif = r.plazo - r.meses;
+          tit += dif >= 0 ? ' <span class="pr-ok">' + (dif === 0 ? 'Justo para tu fecha' : dif + (dif === 1 ? ' mes antes' : ' meses antes') + ' de ' + (as ? 'su' : 'tu') + ' fecha') + ' (' + D.fechaTexto(obj.fecha) + ').</span>'
+            : ' <span class="pr-mal">' + (-dif) + (dif === -1 ? ' mes' : ' meses') + ' después de ' + (as ? 'su' : 'tu') + ' fecha (' + D.fechaTexto(obj.fecha) + '): para llegar a tiempo ' + (as ? 'necesita' : 'necesitás') + ' ahorrar ' + plata(r.necesitaPorMes) + ' por mes.</span>';
+        }
+        tit += '</span>';
+      }
+      cont.querySelector('.pr-titular').innerHTML = tit;
+      cont.querySelector('.pr-graf').innerHTML = (r.mensual > 0 || r.yaCubierto) ? graficoProyeccion(obj, r, { W: AW, color: esc.k === 'optimista' ? '#119B7F' : esc.k === 'pesimista' ? '#C46E36' : '#2C66B5' }) : '';
+      cont.querySelector('.pr-esc').innerHTML = (r.mensual > 0 && !r.yaCubierto) ? ESCENARIOS.map(function (e) {
+        var q = proyectar(obj, base, e.f);
+        return '<button type="button" class="pr-chip' + (e.k === esc.k ? ' on' : '') + '" data-k="' + e.k + '"><span>' + e.t.replace('Escenario ', '') + '</span><b>' + (q.alcanza ? mesTxt(mesDesdeHoy(q.meses)) : '+10 años') + '</b><small>' + plata(q.mensual) + '/mes</small></button>';
+      }).join('') : '';
+      cont.querySelectorAll('.pr-chip').forEach(function (b) { b.addEventListener('click', function () { selE.value = b.dataset.k; dibujar(); }); });
+    }
+    if (selO) selO.addEventListener('change', dibujar);
+    selE.addEventListener('change', dibujar);
+    dibujar();
+  }
+
   window.calaEvo = {
     VERSION_INDICE: VERSION_INDICE, GRUPOS_FIJOS: GRUPOS_FIJOS, GRUPOS_VARIABLES: GRUPOS_VARIABLES,
     periodoDe: periodoDe, sumarMeses: sumarMeses, mesAnterior: mesAnterior, periodoTexto: periodoTexto, periodoCorto: periodoCorto,
     precarga: precarga, aCierre: aCierre, combinar: combinar, fotoIndice: fotoIndice, serie: serie, logros: logros,
-    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
+    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, proyectar: proyectar, baseProyeccion: baseProyeccion, renderProyeccion: renderProyeccion, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
   };
 })();
