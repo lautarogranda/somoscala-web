@@ -2,11 +2,12 @@
 // Lo dispara un trigger de la base (diagnosticos.estado -> 'completo').
 // 1) Mail a Cala con la conclusión, puntos de mejora y datos a revisar.
 // 2) Mail al usuario con su Índice CALA y cómo se calculó (activable con ENVIAR_AL_USUARIO).
-// El cálculo usa el MISMO archivo que la web (cala-diagnostico.js), copiado al desplegar.
+// El cálculo usa el MISMO archivo que la web (cala-diagnostico.js), importado por commit.
 // Secrets: RESEND_API_KEY, AVISO_EMAIL (uno o varios, separados por coma), AVISO_FROM (opcional).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import "./shim.ts";
-import "./cala-diagnostico.js";
+// Mismo archivo que usa la web, fijado a un commit para que no cambie solo:
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@f79dc1be391fc311ab651d906e0422edfc3919ae/public/assets/cala-diagnostico.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const ENVIAR_AL_USUARIO = false; // se activa cuando Cala apruebe la fórmula del Índice
