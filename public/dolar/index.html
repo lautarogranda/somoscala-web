@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dólar hoy: oficial, blue, MEP, CCL, tarjeta y cripto · Cala</title>
+<meta name="description" content="Cotización del dólar hoy en Argentina, actualizada: oficial, blue, MEP, contado con liqui, tarjeta, cripto y mayorista, con la variación del día y qué es cada uno.">
+<link rel="stylesheet" href="/assets/cala.css">
+<style>
+.app{max-width:1060px}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.vivo{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.vivo i{width:8px;height:8px;border-radius:50%;background:#2f9e4f;box-shadow:0 0 0 4px rgba(47,158,79,.15)}
+.que{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px 28px;margin-top:10px}
+.que div{padding:14px 0;border-top:1px solid var(--linea)}
+.que b{display:block;margin-bottom:4px}
+.que p{font-size:14.5px;color:var(--tinta);opacity:.86;margin:0}
+.cta-box{background:var(--tinta2);color:var(--papel);border-radius:22px;padding:30px 32px;margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta-box h2{font-size:24px;color:var(--papel)}
+.cta-box p{opacity:.85;margin-top:6px;max-width:52ch}
+.cta-box .btn{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+.fuente{font-size:12.5px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+<nav class="app-nav"><div class="in">
+  <a href="/" class="brand">cala<span class="dot">.</span></a>
+  <div class="links">
+    <a href="/dolar/" aria-current="page" style="opacity:1;font-weight:700">Dólar hoy</a>
+    <a href="/economia/">Economía del día</a>
+    <a href="/herramientas/" class="opt-hide">Herramientas</a>
+    <a href="/ingresar/">Ingresar</a>
+  </div>
+</div></nav>
+
+<main class="app">
+  <div class="cab">
+    <div>
+      <div class="eyebrow">Cotizaciones</div>
+      <h1>Dólar hoy</h1>
+    </div>
+    <span class="vivo"><i></i><span id="act">Cargando…</span></span>
+  </div>
+  <p class="muted" style="margin-top:10px;max-width:62ch">Todos los tipos de dólar en un solo lugar. La variación compara contra el cierre del día hábil anterior. Se actualiza sola cada minuto.</p>
+
+  <div id="cotiz" style="margin-top:24px"><p class="muted">Cargando cotizaciones…</p></div>
+  <p class="fuente">Fuentes: DolarApi y ArgentinaDatos. Valores de venta al público salvo el mayorista. Información de referencia, no es una recomendación para comprar ni vender.</p>
+
+  <div class="panel">
+    <h2>¿Qué es cada dólar?</h2>
+    <div class="que" id="que"></div>
+  </div>
+
+  <div class="cta-box">
+    <div>
+      <h2>¿Cómo te pega el dólar a vos?</h2>
+      <p>Si tenés gastos, deudas o ahorros en dólares, el tipo de cambio te cambia el mes. Hacé tu diagnóstico gratis y mirá tu foto completa.</p>
+    </div>
+    <a href="/registro/" class="btn">Hacer mi diagnóstico</a>
+  </div>
+</main>
+
+<script src="/assets/cala-mercado.js"></script>
+<script>
+(function () {
+  var M = window.calaMercado;
+  document.getElementById('que').innerHTML = M.CASAS.map(function (c) { return '<div><b>' + c.t + '</b><p>' + c.d + '</p></div>'; }).join('');
+  function cargar() {
+    M.dolares().then(function (lista) {
+      if (!lista.length) throw new Error('vacío');
+      var ult = M.renderDolares(document.getElementById('cotiz'), lista);
+      document.getElementById('act').textContent = 'Actualizado ' + (ult ? M.cuando(ult) : 'recién');
+    }).catch(function () {
+      document.getElementById('act').textContent = 'Sin conexión con la fuente';
+      if (!document.querySelector('.mk-card')) document.getElementById('cotiz').innerHTML = '<p class="muted">No pudimos traer las cotizaciones. Probá de nuevo en unos minutos.</p>';
+    });
+  }
+  cargar();
+  setInterval(function () { if (!document.hidden) cargar(); }, 60000);
+})();
+</script>
+</body>
+</html>

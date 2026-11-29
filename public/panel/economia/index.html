@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Economía del día · Panel · Cala</title>
+<link rel="stylesheet" href="/assets/cala.css">
+<style>
+.app{max-width:1180px}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.ed textarea{min-height:520px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.5}
+.barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.barra input[type=date]{width:auto;padding:10px 12px}
+.estado{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:100px;padding:5px 12px;background:var(--bruma)}
+.estado.pub{background:#E5EEE6;color:#2f6b3b}
+.lista{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.lista td{padding:9px 6px;border-top:1px solid var(--linea)}
+.lista button{font:inherit;font-size:13px;background:none;border:0;color:var(--tinta);text-decoration:underline;cursor:pointer}
+.prev{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:22px 24px;min-height:520px}
+@media(max-width:900px){.ed{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="app-nav"><div class="in">
+  <a href="/panel/" class="brand">cala<span class="dot">.</span></a>
+  <div class="links">
+    <a href="/panel/">Clientes</a>
+    <a href="/panel/economia/" style="opacity:1;font-weight:700">Economía del día</a>
+    <a href="/economia/" class="opt-hide" target="_blank" rel="noopener">Ver en la web</a>
+    <button type="button" id="salir">Salir</button>
+  </div>
+</div></nav>
+
+<main class="app hidden" id="app">
+  <div id="sin-acceso" class="panel hidden"><h2>Esta sección es solo para asesores.</h2></div>
+  <div id="contenido" class="hidden">
+    <div class="eyebrow">Panel del asesor</div>
+    <h1>La economía del día</h1>
+    <p class="muted" style="margin-top:8px;max-width:70ch">Pegá acá el resumen que te llega cada mañana (el mismo texto que publicás en WhatsApp). A la derecha ves cómo queda en la web. Cuando lo publicás, aparece en somoscala.lat/economia y en la home.</p>
+    <div id="msg" class="msg hidden" role="status" style="margin-top:16px"></div>
+    <div class="barra">
+      <label for="fecha" class="label" style="margin:0">Día</label><input type="date" id="fecha">
+      <span class="estado" id="estado">Nuevo</span>
+      <span style="flex:1"></span>
+      <button type="button" class="btn ghost" id="borrador">Guardar borrador</button>
+      <button type="button" class="btn" id="publicar">Publicar</button>
+      <button type="button" class="btn ghost hidden" id="despublicar">Despublicar</button>
+    </div>
+    <div class="ed">
+      <textarea id="texto" placeholder="*La economía del día* · lunes 30 de noviembre&#10;&#10;*🏛️ Argentina: economía y política*&#10;• ..."></textarea>
+      <div class="prev"><div class="mk-resumen" id="prev"><p class="muted">La vista previa aparece acá.</p></div></div>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:20px">Últimos días</h2>
+      <table class="lista"><tbody id="lista"></tbody></table>
+    </div>
+  </div>
+</main>
+
+<script src="/assets/vendor/supabase-2.119.2.js"></script>
+<script src="/assets/cala-app.js"></script>
+<script src="/assets/cala-mercado.js"></script>
+<script>
+(async function () {
+  var s = await cala.exigirSesion(); if (!s) return;
+  document.getElementById('salir').addEventListener('click', cala.salir);
+  var $ = function (id) { return document.getElementById(id); }, M = window.calaMercado;
+  M.asegurarEstilos();
+  var r = await cala.sb.rpc('soy_asesor');
+  $('app').classList.remove('hidden');
+  if (r.error || !r.data) { $('sin-acceso').classList.remove('hidden'); return; }
+  $('contenido').classList.remove('hidden');
+
+  var hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
+  var actual = null;
+  function preview() { $('prev').innerHTML = $('texto').value.trim() ? M.waHtml($('texto').value) : '<p class="muted">La vista previa aparece acá.</p>'; }
+  function pintarEstado() {
+    var pub = actual && actual.publicado;
+    $('estado').textContent = !actual ? 'Nuevo' : pub ? 'Publicado' : 'Borrador';
+    $('estado').classList.toggle('pub', !!pub);
+    $('despublicar').classList.toggle('hidden', !pub);
+    $('publicar').textContent = pub ? 'Actualizar publicado' : 'Publicar';
+  }
+  async function cargarDia(f) {
+    $('fecha').value = f;
+    var q = await cala.sb.from('economia_dia').select('*').eq('fecha', f).maybeSingle();
+    actual = q.data || null;
+    $('texto').value = actual ? actual.texto : '';
+    preview(); pintarEstado();
+  }
+  async function cargarLista() {
+    var q = await cala.sb.from('economia_dia').select('fecha, publicado, actualizado_at').order('fecha', { ascending: false }).limit(20);
+    $('lista').innerHTML = (q.data || []).map(function (d) {
+      return '<tr><td>' + M.fechaLarga(d.fecha) + '</td><td>' + (d.publicado ? '<span class="estado pub">Publicado</span>' : '<span class="estado">Borrador</span>') + '</td><td style="text-align:right"><button type="button" data-f="' + d.fecha + '">Abrir</button></td></tr>';
+    }).join('') || '<tr><td class="muted">Todavía no cargaste ningún día.</td></tr>';
+    $('lista').querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { cargarDia(b.dataset.f); window.scrollTo({ top: 0, behavior: 'smooth' }); }); });
+  }
+  async function guardar(publicado, btn) {
+    cala.ocultar($('msg'));
+    var texto = $('texto').value.trim();
+    if (!texto) { cala.mostrar($('msg'), 'error', 'Pegá el resumen antes de guardar.'); return; }
+    if (/(conviene (comprar|vender|invertir)|es buen momento para (comprar|invertir)|recomendamos (comprar|invertir))/i.test(texto)) {
+      cala.mostrar($('msg'), 'error', 'El texto parece recomendar una inversión. Revisalo antes de publicar: Cala no da recomendaciones de inversión.'); return;
+    }
+    cala.ocupado(btn, true, 'Guardando…');
+    var fila = { fecha: $('fecha').value, texto: texto, publicado: publicado, publicado_at: publicado ? (actual && actual.publicado_at) || new Date().toISOString() : null };
+    var q = await cala.sb.from('economia_dia').upsert(fila, { onConflict: 'fecha' }).select().maybeSingle();
+    cala.ocupado(btn, false);
+    if (q.error) { cala.mostrar($('msg'), 'error', cala.traducirError(q.error)); return; }
+    actual = q.data; pintarEstado(); cargarLista();
+    cala.mostrar($('msg'), 'ok', publicado ? 'Publicado. Ya se ve en somoscala.lat/economia.' : 'Borrador guardado. Todavía no se ve en la web.');
+  }
+  $('texto').addEventListener('input', preview);
+  $('fecha').addEventListener('change', function () { cargarDia($('fecha').value); });
+  $('borrador').addEventListener('click', function () { guardar(false, $('borrador')); });
+  $('publicar').addEventListener('click', function () { guardar(true, $('publicar')); });
+  $('despublicar').addEventListener('click', function () { guardar(false, $('despublicar')); });
+  await cargarDia(hoy);
+  cargarLista();
+})();
+</script>
+</body>
+</html>
