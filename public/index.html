@@ -176,17 +176,29 @@ footer{background:var(--papel);padding:64px 0 40px;border-top:1px solid var(--li
 }
 @media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
-<style>@media(max-width:860px){.navlinks a.login{display:inline}}</style>
+<style>@media(max-width:860px){.navlinks a.login{display:inline}}
+.navlinks{gap:28px}
+.hoy{padding:56px 0 64px}
+.hoy-cab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.hoy-cab h2{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 380;font-size:clamp(26px,3vw,34px);font-weight:400}
+.hoy-cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+.hoy-box{background:var(--papel);border:1px solid var(--linea);border-radius:20px;padding:24px 26px}
+.hoy-box h3{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--arcilla);margin-bottom:10px}
+.hoy-res .mk-resumen{font-size:15.5px}.hoy-res .mk-resumen h3{font-size:18px;margin:14px 0 6px;letter-spacing:0;text-transform:none;color:var(--tinta)}
+.hoy-mas{display:inline-block;margin-top:12px;font-weight:600;font-size:14.5px;border-bottom:1.5px solid var(--arcilla)}
+@media(max-width:860px){.hoy-cols{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
 <nav id="nav"><div class="wrap nav">
   <a href="#top" class="brand">cala<span class="dot">.</span></a>
   <div class="navlinks">
-    <a href="#metodo">Método</a>
     <a href="#servicios">Servicios</a>
     <a href="#planes">Planes</a>
-    <a href="#nosotros">Nosotros</a>
+    <a href="/dolar/">Dólar hoy</a>
+    <a href="/economia/">Economía del día</a>
+    <a href="/herramientas/">Herramientas</a>
     <a href="/ingresar/" class="login">Ingresar</a>
     <a href="https://wa.me/5491171722509?text=Hola%20Cala%20%F0%9F%A4%8D%20Quiero%20reservar%20mi%20charla%20gratuita." target="_blank" rel="noopener" class="btn">Charlemos</a>
   </div>
@@ -203,6 +215,18 @@ footer{background:var(--papel);padding:64px 0 40px;border-top:1px solid var(--li
   </div>
   <div class="tag">Tu plata,<br>con calma.</div>
 </div></header>
+
+<section class="hoy alt" id="hoy"><div class="wrap">
+  <div class="hoy-cab">
+    <div><div class="sec-eye" style="margin-bottom:8px">Hoy en la economía</div><h2>El dólar, las noticias y tu bolsillo</h2></div>
+    <a href="/dolar/" class="textlink">Todos los dólares</a>
+  </div>
+  <div id="hoy-dolar"><p style="opacity:.6">Cargando cotizaciones…</p></div>
+  <div class="hoy-cols">
+    <div class="hoy-box hoy-res"><h3>La economía del día</h3><div id="hoy-resumen"><p style="opacity:.6">Cargando…</p></div><a class="hoy-mas" href="/economia/">Leer el resumen completo</a></div>
+    <div class="hoy-box"><h3>Titulares</h3><div id="hoy-tit"><p style="opacity:.6">Cargando…</p></div><a class="hoy-mas" href="/economia/">Más titulares</a></div>
+  </div>
+</div></section>
 
 <section class="sec alt">
   <div class="wrap">
@@ -346,5 +370,25 @@ const nav=document.getElementById('nav');
 addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>12));
 const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i%4,3)*60)+'ms';io.observe(el)});
+</script>
+<script src="/assets/cala-mercado.js"></script>
+<script>
+(function () {
+  var M = window.calaMercado; if (!M) return;
+  M.dolares().then(function (l) { M.renderDolares(document.getElementById('hoy-dolar'), l, { compacto: true, casas: ['oficial', 'blue', 'bolsa', 'contadoconliqui'] }); })
+    .catch(function () { document.getElementById('hoy-dolar').innerHTML = ''; });
+  M.titulares(6).then(function (l) { M.renderTitulares(document.getElementById('hoy-tit'), l); }).catch(function () {});
+  M.resumenes(1).then(function (l) {
+    var c = document.getElementById('hoy-resumen');
+    if (!l || !l.length) { c.innerHTML = '<p>El resumen se publica cada día hábil a la mañana.</p>'; return; }
+    var div = document.createElement('div'); div.innerHTML = M.waHtml(l[0].texto);
+    // Solo la primera sección, para que sea un adelanto
+    // Adelanto: las dos primeras noticias de la primera sección
+    var ul = div.querySelector('ul'); var h3 = div.querySelector('h3');
+    var adelanto = (h3 ? h3.outerHTML : '') + (ul ? '<ul>' + Array.prototype.slice.call(ul.children, 0, 2).map(function (li) { return li.outerHTML; }).join('') + '</ul>' : '');
+    div.innerHTML = adelanto || div.innerHTML;
+    c.innerHTML = '<p style="font-size:13px;opacity:.7;margin-bottom:4px">' + M.fechaLarga(l[0].fecha) + '</p><div class="mk-resumen">' + div.innerHTML + '</div>';
+  }).catch(function () {});
+})();
 </script>
 </body></html>

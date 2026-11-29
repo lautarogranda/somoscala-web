@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La economía del día · Cala</title>
+<meta name="description" content="Lo que pasó hoy en la economía argentina y el mundo, explicado simple y con cómo te afecta el bolsillo. Más los titulares del día de los principales medios.">
+<link rel="stylesheet" href="/assets/cala.css">
+<style>
+.app{max-width:1100px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+.cols .panel{margin-top:16px}
+.dia-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.dia-nav select{width:auto;min-width:260px;padding:10px 38px 10px 14px;font-size:14.5px}
+.dia-nav button{font:inherit;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--linea);border-radius:100px;padding:9px 14px;cursor:pointer;color:var(--tinta)}
+.dia-nav button:disabled{opacity:.4;cursor:default}
+.fecha-tit{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 380;font-size:clamp(28px,3.4vw,38px);line-height:1.15;margin:8px 0 4px}
+.lateral{position:sticky;top:92px}
+.franja{margin-top:22px}
+.nota-tit{font-size:12.5px;color:var(--muted);margin-top:12px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.lateral{position:static}}
+</style>
+</head>
+<body>
+<nav class="app-nav"><div class="in">
+  <a href="/" class="brand">cala<span class="dot">.</span></a>
+  <div class="links">
+    <a href="/dolar/">Dólar hoy</a>
+    <a href="/economia/" aria-current="page" style="opacity:1;font-weight:700">Economía del día</a>
+    <a href="/herramientas/" class="opt-hide">Herramientas</a>
+    <a href="/ingresar/">Ingresar</a>
+  </div>
+</div></nav>
+
+<main class="app">
+  <div class="eyebrow">La economía del día</div>
+  <h1>Qué pasó y cómo te toca el bolsillo</h1>
+  <p class="muted" style="margin-top:10px;max-width:64ch">Todos los días hábiles, lo más importante de la economía argentina y del mundo, explicado simple. La política aparece solo cuando cambia algo en tu bolsillo.</p>
+
+  <div class="franja" id="franja"></div>
+  <p style="margin-top:8px;font-size:13.5px"><a class="textlink" href="/dolar/">Ver todos los dólares</a></p>
+
+  <div class="cols">
+    <div>
+      <div class="panel" id="resumen-panel">
+        <div class="dia-nav">
+          <button type="button" id="ant" aria-label="Día anterior">← Anterior</button>
+          <select id="dias" aria-label="Elegir día"></select>
+          <button type="button" id="sig" aria-label="Día siguiente">Siguiente →</button>
+        </div>
+        <div class="fecha-tit" id="fecha"></div>
+        <div class="mk-resumen" id="resumen"><p class="muted">Cargando…</p></div>
+      </div>
+    </div>
+    <aside class="lateral">
+      <div class="panel">
+        <h2 style="font-size:22px">Titulares de hoy</h2>
+        <p class="muted" style="font-size:13.5px;margin:4px 0 6px">De las secciones de economía de los principales medios. Se actualiza solo.</p>
+        <div id="titulares"><p class="muted">Cargando…</p></div>
+        <p class="nota-tit">Los titulares son de cada medio: tocá uno para leer la nota completa en su sitio.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script src="/assets/cala-mercado.js"></script>
+<script>
+(function () {
+  var M = window.calaMercado, $ = function (id) { return document.getElementById(id); };
+  M.asegurarEstilos();
+  var dias = [], i = 0;
+  function mostrar() {
+    var r = dias[i];
+    $('fecha').textContent = M.fechaLarga(r.fecha);
+    $('resumen').innerHTML = M.waHtml(r.texto);
+    $('dias').value = r.fecha;
+    $('ant').disabled = i >= dias.length - 1; $('sig').disabled = i <= 0;
+    var url = new URL(location.href); if (i === 0) url.searchParams.delete('fecha'); else url.searchParams.set('fecha', r.fecha);
+    history.replaceState({}, '', url);
+  }
+  M.resumenes(60).then(function (lista) {
+    dias = lista || [];
+    if (!dias.length) {
+      $('fecha').textContent = '';
+      $('resumen').innerHTML = '<p>El primer resumen se publica el próximo día hábil a la mañana.</p>';
+      $('ant').parentNode.classList.add('hidden');
+      return;
+    }
+    $('dias').innerHTML = dias.map(function (d) { return '<option value="' + d.fecha + '">' + M.fechaLarga(d.fecha) + '</option>'; }).join('');
+    var pedida = new URLSearchParams(location.search).get('fecha');
+    var k = dias.findIndex(function (d) { return d.fecha === pedida; }); i = k >= 0 ? k : 0;
+    mostrar();
+  }).catch(function () { $('resumen').innerHTML = '<p class="muted">No pudimos cargar el resumen. Probá de nuevo en un rato.</p>'; });
+  $('dias').addEventListener('change', function () { i = dias.findIndex(function (d) { return d.fecha === $('dias').value; }); mostrar(); });
+  $('ant').addEventListener('click', function () { if (i < dias.length - 1) { i++; mostrar(); } });
+  $('sig').addEventListener('click', function () { if (i > 0) { i--; mostrar(); } });
+
+  function cargarTit() { M.titulares(25).then(function (l) { M.renderTitulares($('titulares'), l); }).catch(function () {}); }
+  function cargarDol() { M.dolares().then(function (l) { M.renderDolares($('franja'), l, { compacto: true, casas: ['oficial', 'blue', 'bolsa', 'contadoconliqui'] }); }).catch(function () {}); }
+  cargarTit(); cargarDol();
+  setInterval(function () { if (!document.hidden) { cargarTit(); cargarDol(); } }, 5 * 60000);
+})();
+</script>
+</body>
+</html>
