@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto tardo en juntar para mi objetivo? · Cala</title>
+<meta name="description" content="Calculá en cuántos meses llegás a tu objetivo (un auto, un viaje, una entrega) según lo que ahorrás, con un escenario optimista y uno pesimista.">
+<link rel="stylesheet" href="/assets/cala.css">
+<link rel="stylesheet" href="/assets/cala-herramientas.css">
+</head>
+<body>
+<nav class="app-nav"><div class="in">
+  <a href="/" class="brand">cala<span class="dot">.</span></a>
+  <div class="links">
+    <a href="/dolar/" class="opt-hide">Dólar hoy</a>
+    <a href="/economia/" class="opt-hide">Economía del día</a>
+    <a href="/herramientas/" style="opacity:1;font-weight:700">Herramientas</a>
+    <a href="/ingresar/">Ingresar</a>
+  </div>
+</div></nav>
+<main class="app">
+  <div class="migas"><a href="/herramientas/">Herramientas</a> · Cuánto tardo</div>
+  <div class="eyebrow">Calculadora</div>
+  <h1>¿Cuánto tardo en juntar?</h1>
+  <p class="muted" style="margin-top:10px;max-width:64ch">Un auto, un viaje, la entrega de un departamento. Cargá cuánto necesitás, cuánto tenés y cuánto ahorrás por mes, y mirá en qué mes llegás.</p>
+  <div class="tool">
+    <div class="panel">
+      <div class="field"><span class="label">Moneda del objetivo</span><div class="seg"><label><input type="radio" name="mon" value="USD" checked> Dólares</label><label><input type="radio" name="mon" value="ARS"> Pesos</label></div></div>
+      <div class="field"><label for="meta">¿Cuánto necesitás?</label><div class="money usd"><span class="sim">US$</span><input type="text" id="meta" data-monto placeholder="10.000"></div></div>
+      <div class="field"><label for="tengo">¿Cuánto tenés ahorrado para esto?</label><div class="money usd"><span class="sim">US$</span><input type="text" id="tengo" data-monto placeholder="3.000"></div></div>
+      <div class="field"><label for="mes">¿Cuánto podés ahorrar por mes?</label><div class="money usd"><span class="sim">US$</span><input type="text" id="mes" data-monto placeholder="800"></div></div>
+    </div>
+    <div class="panel res" id="res"><p class="muted">Cargá los tres datos para ver cuándo llegás.</p></div>
+  </div>
+  <div class="panel guia">
+    <h2>Buenas prácticas para llegar a un objetivo</h2>
+    <ul>
+      <li><b>Ponele monto y fecha.</b> “Ahorrar para un auto” es un deseo; “US$ 10.000 para diciembre del año que viene” es un plan.</li>
+      <li><b>Automatizá el ahorro.</b> Separá la plata del objetivo apenas cobrás, en una cuenta aparte.</li>
+      <li><b>Primero el fondo de emergencia.</b> Si no lo tenés, cualquier imprevisto te hace usar la plata del objetivo.</li>
+      <li><b>Si son varios objetivos, priorizá.</b> Repartir el ahorro entre todos hace que tardes más en cada uno.</li>
+      <li><b>Revisá el plan cada mes.</b> Si un mes ahorrás menos, no lo abandones: ajustá la fecha o el monto.</li>
+    </ul>
+  </div>
+  <div class="cta-box">
+    <div>
+      <h2>¿Querés ver tu foto completa?</h2>
+      <p>Esta cuenta es una parte. En el diagnóstico gratuito cargás tus ingresos, gastos y ahorros y te damos tu Índice CALA, tus puntos de mejora y cuándo llegás a tus objetivos.</p>
+    </div>
+    <a href="/registro/" class="btn">Hacer mi diagnóstico gratis</a>
+  </div>
+</main>
+<script src="/assets/cala-herramientas.js"></script>
+<script>
+(function () {
+  var T = window.calaTools, $ = function (id) { return document.getElementById(id); };
+  T.activarMontos();
+  function radio(n) { var r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : null; }
+  function calc() {
+    var mon = radio('mon');
+    document.querySelectorAll('.sim').forEach(function (s) { s.textContent = mon === 'USD' ? 'US$' : '$'; s.parentNode.classList.toggle('usd', mon === 'USD'); });
+    var meta = T.val('meta'), tengo = T.val('tengo'), mes = T.val('mes'), res = $('res');
+    if (!meta || !mes) { res.innerHTML = '<p class="muted">Cargá cuánto necesitás y cuánto ahorrás por mes para ver cuándo llegás.</p>'; return; }
+    if (tengo >= meta) { res.innerHTML = '<span class="veredicto bien">Ya llegaste</span><p class="frase" style="margin-top:8px">Lo que tenés ya cubre tu objetivo.</p>'; return; }
+    var n = function (f) { return Math.ceil((meta - tengo) / (mes * f)); };
+    var r = n(1), o = n(1.1), p = n(0.9);
+    res.innerHTML = '<div class="eyebrow" style="margin:0">Llegás en</div><div class="big">' + r + (r === 1 ? ' mes' : ' meses') + '</div>' +
+      '<p class="frase">Ahorrando <b>' + T.plata(mes, mon) + '</b> por mes, juntás ' + T.plata(meta, mon) + ' en <b>' + T.mesDesdeHoy(r) + '</b>.</p>' +
+      T.barras([
+        { t: 'Optimista (+10% de ahorro)', v: o, c: '#119B7F', s: T.plata(mes * 1.1, mon) + ' por mes · ' + T.mesDesdeHoy(o) },
+        { t: 'Realista', v: r, c: '#2C66B5', s: T.plata(mes, mon) + ' por mes · ' + T.mesDesdeHoy(r) },
+        { t: 'Pesimista (−10% de ahorro)', v: p, c: '#C46E36', s: T.plata(mes * 0.9, mon) + ' por mes · ' + T.mesDesdeHoy(p) }
+      ], { fmt: function (x) { return x + (x === 1 ? ' mes' : ' meses'); } }) +
+      '<p class="aviso-legal">Sin rendimientos ni inflación: una referencia para planificar.</p>';
+  }
+  document.querySelectorAll('input').forEach(function (el) { el.addEventListener('input', calc); el.addEventListener('change', calc); });
+  calc();
+})();
+</script>
+</body>
+</html>

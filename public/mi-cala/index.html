@@ -39,6 +39,7 @@
       <p style="opacity:.86;max-width:56ch;margin-bottom:20px">Cargá cómo te fue en el mes para ver tu evolución. Te dejamos los números del mes anterior: solo cambiás lo que se movió.</p>
       <a href="/mi-cala/cierre/" class="btn" id="cp-btn">Hacer mi cierre</a>
     </div>
+    <div class="panel" id="consejo"></div>
     <div class="panel" id="evolucion">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2>Tu evolución</h2><a href="/mi-cala/cierre/" class="textlink hidden" id="evo-cargar" style="font-size:14px">Cargar o editar un cierre</a></div>
       <div id="evo-vacio" class="hidden">
@@ -171,6 +172,7 @@
       document.getElementById('evo-vacio').classList.remove('hidden');
     }
     E.renderProyeccion(document.getElementById('proy-cont'), diag, cierres, {});
+    E.renderConsejo(document.getElementById('consejo'), diag, cierres);
     var ok = new URLSearchParams(location.search).get('cierre');
     if (ok && /^\d{4}-\d{2}$/.test(ok)) {
       cala.mostrar(document.getElementById('msg-cierre'), 'ok', 'Guardamos tu cierre de ' + E.periodoTexto(ok + '-01', false) + '. Abajo ves cómo vas.');
