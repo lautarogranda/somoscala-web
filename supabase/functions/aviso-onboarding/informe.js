@@ -309,7 +309,7 @@ export async function generarInforme({ PDFLib, fontkit, fuentes, D, p, d, a, fec
     txtDer('Meta: ' + a.mesesMeta + ' meses de gastos = ' + D.pesos(meta) + (c.fondoMeses ? '' : ' (meta por defecto)'), M + AN, y - 8, F.sans, 7.5, C.muted);
     y -= 20;
     parrafo(meta <= 0 ? 'Sin gastos cargados: no se puede calcular la meta.' : falta > 0
-      ? 'Le faltan ' + D.pesos(falta) + (c.ahorro > 0 ? ': con lo que le queda hoy por mes, lo completa en unos ' + Math.ceil(falta / c.ahorro) + ' meses.' : '. Hoy no le queda margen mensual para completarlo.')
+      ? 'Le faltan ' + D.pesos(falta) + (c.ahorro > 0 ? ': con lo que le queda hoy por mes, lo completa en ' + (Math.ceil(falta / c.ahorro) === 1 ? 'un mes.' : 'unos ' + Math.ceil(falta / c.ahorro) + ' meses.') : '. Hoy no le queda margen mensual para completarlo.')
       : 'Ya tiene cubierta la meta del fondo de emergencia.', { size: 9.5 });
     y -= 6;
     necesita(60);
@@ -323,44 +323,42 @@ export async function generarInforme({ PDFLib, fontkit, fuentes, D, p, d, a, fec
     const objs = a.objetivos;
     if (!objs.length) parrafo('No cargó objetivos.');
     else {
-      const col = [M, M + 190, M + 290, M + 380, M + AN];
+      // Plan en secuencia: mismo cálculo que el gráfico de Mi Cala (orden por fecha, cada objetivo descuenta su plata del siguiente)
+      const ordenados = D.objetivosOrdenados ? D.objetivosOrdenados(d) : [];
+      const plan = ordenados.length && D.planObjetivos ? D.planObjetivos(ordenados, { ahorroMensual: c.ahorro, ahorros: c.ahorros, dolar: dl }, 1) : null;
+      const MES = D.MESES || ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+      const mesTxt = (n) => { const f = new Date(); f.setDate(1); f.setMonth(f.getMonth() + n); return MES[f.getMonth()] + ' ' + f.getFullYear(); };
+      const filas = [];
+      if (plan) plan.metas.forEach((g, k) => {
+        const hi = plan.hitos[k], o = g.o;
+        let cumple = 'más de 10 años', estado = null;
+        if (hi) {
+          cumple = mesTxt(hi.mes);
+          if (g.plazo != null && g.plazo > 0) estado = hi.mes <= g.plazo ? 'a tiempo' : '+' + (hi.mes - g.plazo) + (hi.mes - g.plazo === 1 ? ' mes' : ' meses');
+        }
+        filas.push({ que: o.que, monto: (o.moneda === 'USD' ? 'US$ ' : '$ ') + Number(o.monto).toLocaleString('es-AR'), para: D.fechaTexto(o.fecha) || 'sin fecha', cumple, estado, tarde: !!(estado && estado !== 'a tiempo') || !hi });
+      });
+      objs.filter((o) => !o.monto).forEach((o) => filas.push({ que: o.que, monto: 'sin monto', para: o.fechaTexto || 'sin fecha', cumple: '–', estado: null }));
+      const col = [M, M + 200, M + 290, M + 390, M + AN];
       const cab = () => {
         necesita(22);
-        [['Objetivo', 0, 'l'], ['Monto', 1, 'r'], ['Para', 2, 'r'], ['Necesita por mes', 3, 'r']].forEach(([t, i, al]) => {
+        [['Objetivo', 0, 'l'], ['Monto', 1, 'r'], ['Su fecha', 2, 'r'], ['Lo cumple', 3, 'r']].forEach(([t, i, al]) => {
           if (al === 'l') txt(t, col[i], y - 9, F.sansB, 7.8, C.muted); else txtDer(t, col[i + 1] - 6, y - 9, F.sansB, 7.8, C.muted);
         });
         y -= 15; page.drawLine({ start: { x: M, y }, end: { x: M + AN, y }, thickness: 0.7, color: C.linea }); y -= 2;
       };
       cab();
-      objs.forEach((o) => {
+      filas.forEach((f, k) => {
         necesita(22);
-        txt(lineas(o.que, F.sansM, 9.5, 180)[0] || '', col[0], y - 13, F.sansM, 9.5, C.tinta);
-        txtDer(o.monto ? (o.moneda === 'USD' ? 'US$ ' : '$ ') + Number(o.monto).toLocaleString('es-AR') : 'sin monto', col[2] - 6, y - 13, F.sans, 9.5, o.monto ? C.tinta : C.muted);
-        txtDer(o.fechaTexto || 'sin fecha', col[3] - 6, y - 13, F.sans, 9.5, o.fechaTexto ? C.tinta : C.muted);
-        txtDer(o.porMes ? D.pesos(o.porMes) : '–', col[4] - 6, y - 13, F.sansM, 9.5, C.tinta);
+        txt((plan && k < plan.metas.length && plan.metas.length > 1 ? (k + 1) + '. ' : '') + (lineas(f.que, F.sansM, 9.5, 185)[0] || ''), col[0], y - 13, F.sansM, 9.5, C.tinta);
+        txtDer(f.monto, col[2] - 6, y - 13, F.sans, 9.5, f.monto === 'sin monto' ? C.muted : C.tinta);
+        txtDer(f.para, col[3] - 6, y - 13, F.sans, 9.5, f.para === 'sin fecha' ? C.muted : C.tinta);
+        const est = f.estado ? '  ' + f.estado : '';
+        txtDer(f.cumple + est, col[4] - 6, y - 13, F.sansM, 9.5, f.tarde ? C.critical : f.estado ? C.ahorro : C.tinta);
         y -= 20; page.drawLine({ start: { x: M, y }, end: { x: M + AN, y }, thickness: 0.4, color: C.bruma });
       });
-      const conPlan = objs.filter((o) => o.porMes), total = conPlan.reduce((s, o) => s + o.porMes, 0);
-      if (conPlan.length) {
-        necesita(80);
-        y -= 4;
-        txt(conPlan.length > 1 ? 'Todos juntos' : 'Total', col[0], y - 13, F.sansB, 9.5, C.tinta);
-        txtDer(D.pesos(total), col[4] - 6, y - 13, F.sansB, 9.5, C.tinta);
-        y -= 26;
-        // Necesita vs le queda: dos barras en la misma escala
-        const base = Math.max(total, c.ahorro, 1), bx = M + 120, bw = AN - 120 - 90;
-        [['Necesita por mes', total, C.variables], ['Le queda por mes', Math.max(0, c.ahorro), C.ahorro]].forEach(([n, v, colr]) => {
-          txt(n, M, y - 9.5, F.sans, 9, C.suave);
-          rrect(bx, y, bw, 11, 3, C.bruma);
-          if (v > 0) rrect(bx, y, Math.max(6, bw * v / base), 11, 3, colr);
-          txtDer(D.pesos(v), M + AN, y - 9.5, F.sansM, 9, C.tinta);
-          y -= 18;
-        });
-        y -= 2;
-        const cubre = c.ahorro > 0 ? Math.min(1, c.ahorro / total) : 0;
-        parrafo(cubre >= 1 ? 'Con lo que le queda hoy le alcanza para todos sus objetivos en las fechas que eligió.'
-          : 'Con lo que le queda hoy cubre el ' + Math.round(cubre * 100) + '% de lo que necesitan ' + (conPlan.length > 1 ? 'sus objetivos juntos' : 'su objetivo') + ': hay que priorizar o estirar los plazos.' , { size: 9.5 });
-      }
+      y -= 6;
+      if (plan) parrafo('Plan en secuencia: los objetivos se cumplen en orden de fecha y cada uno usa su plata antes del siguiente. Supone que ahorra lo que le queda por mes (' + D.pesos(Math.max(0, c.ahorro)) + ', unos US$ ' + Math.round(Math.max(0, plan.mensual)).toLocaleString('es-AR') + ') y que lo ahorrado rinde 4% anual en dólares mientras espera. Es el mismo cálculo que ve en Mi Cala.', { size: 8.5, color: C.muted });
     }
   }
 

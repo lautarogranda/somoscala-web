@@ -9,8 +9,8 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import "./shim.ts";
 // Mismo archivo que usa la web, fijado a un commit para que no cambie solo:
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@4691e1ea68db6b1a43668ac41994f86857acc6e7/public/assets/cala-diagnostico.js";
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@4691e1ea68db6b1a43668ac41994f86857acc6e7/public/assets/cala-evolucion.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@64afed559daaa9e067c09a859fce678ef8e313c0/public/assets/cala-diagnostico.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@64afed559daaa9e067c09a859fce678ef8e313c0/public/assets/cala-evolucion.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import * as PDFLib from "npm:pdf-lib@1.17.1";
 import fontkit from "npm:@pdf-lib/fontkit@1.1.1";
@@ -72,7 +72,7 @@ function mailAsesor(p: any, d: any, a: any, extra = "") {
   </div>
   ${h2("Conclusión")}<p style="margin:0">${esc(a.conclusion)}</p>
   ${h2("Principales puntos de mejora")}${lista(a.mejoras.slice(0, 3), "No aparecen puntos de mejora claros.")}
-  ${a.revisar.length ? h2("Datos a revisar (" + a.revisar.length + ")") + lista(revisar, "") + (a.revisar.length > 3 ? `<p style="margin:6px 0 0;font-size:13px;color:#8A8576">Y ${a.revisar.length - 3} más en el informe.</p>` : "") : ""}
+  ${a.revisar.length ? h2("Datos a revisar y preguntas (" + a.revisar.length + ")") + lista(revisar, "") + (a.revisar.length > 3 ? `<p style="margin:6px 0 0;font-size:13px;color:#8A8576">Y ${a.revisar.length - 3} más en el informe.</p>` : "") : ""}
   <p style="margin:22px 0 0;font-size:14px">📎 El informe completo (Índice CALA paso a paso, números, todos los puntos de mejora, objetivos, deudas, perfil y detalle de gastos) va adjunto en PDF.</p>
   <p style="margin:20px 0 0">${boton(WEB + "/panel/?id=" + p?.id, "Ver ficha completa")}
     ${wa ? `<a href="${wa}" style="display:inline-block;margin-left:10px;color:#383F45;font-weight:bold">Escribirle por WhatsApp</a>` : ""}</p>`);
