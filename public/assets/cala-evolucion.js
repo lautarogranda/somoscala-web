@@ -252,7 +252,9 @@
       '.evo-hist td{padding:9px 6px;white-space:nowrap;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}.evo-hist .r{text-align:right}.evo-hist td.evo-nota{font-size:13px;color:var(--muted);font-style:italic;white-space:normal}' +
       '.pr-controles{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 16px}.pr-controles label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.pr-controles select{width:auto;min-width:220px;text-transform:none;letter-spacing:0;font-size:15px;font-weight:500;color:var(--tinta)}' +
       '.pr-titular{font-size:15.5px;line-height:1.5;margin-bottom:10px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.pr-n{font-family:Fraunces,serif;font-variation-settings:"opsz" 144,"wght" 400;font-size:44px;line-height:1;white-space:nowrap}.pr-titular>span:last-child{flex:1;min-width:240px}.pr-ok{color:#2f6b3b;font-weight:600}.pr-mal{color:#A4513B;font-weight:600}' +
-      '.pr-esc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.pr-chip{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;color:var(--tinta)}.pr-chip span{font-size:12px;color:var(--muted);font-weight:600}.pr-chip b{font-size:15px}.pr-chip small{font-size:12px;color:var(--muted)}.pr-chip.on{border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}' +
+      '.pr-objs{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}.pr-objs li{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 14px}.pr-o-cab{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px}.pr-o-cab .muted{font-size:13px}.pr-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;flex:none;align-self:center}.pr-o-txt{font-size:14.5px;line-height:1.5;margin-top:6px}.pr-chip b i{font-style:normal;color:var(--muted);font-weight:600}' +
+      '.pr-esc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.pr-chip{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;color:var(--tinta)}.pr-chip span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}.pr-chip b{font-size:15px}.pr-chip small{font-size:12px;color:var(--muted)}.pr-chip.on{border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}' +
+      '@media(max-width:720px){.pr-esc{gap:6px}.pr-chip{padding:9px 8px}.pr-chip b{font-size:13.5px;white-space:nowrap}.pr-chip small{white-space:nowrap;font-size:11px}.pr-chip span{font-size:10.5px;letter-spacing:.03em}}' +
       '@media(max-width:720px){.evo-kpis{grid-template-columns:1fr 1fr}.evo-hero .n{font-size:52px}.evo-hist .evo-opt{display:none}}';
     document.head.appendChild(st);
   }
@@ -384,132 +386,206 @@
 
 
   // ---------- Proyección: ¿cuándo llega a cada objetivo? ----------
-  // Supuesto simple y explicable: destina a ese objetivo todo lo que ahorra hoy y todo lo que le queda por mes.
-  // Sin rendimientos ni inflación. Escenarios: realista (lo cargado), optimista (+10%), pesimista (-10%).
+  // Plan en secuencia: los objetivos se ordenan por fecha y se cumplen uno detrás del otro. Cada uno se "paga"
+  // en su fecha (o apenas junta la plata, si llega tarde) y ese gasto baja el ahorro con el que arranca el siguiente.
+  // Mientras la plata espera, suponemos que rinde 4% anual en dólares. Todo se calcula en dólares al tipo de cambio
+  // de hoy (los objetivos en pesos se convierten). Escenarios: realista (lo cargado), optimista (+10%), pesimista (-10%).
   var ESCENARIOS = [
-    { k: 'realista', t: 'Escenario realista', f: 1, d: 'con lo que ahorrás hoy' },
-    { k: 'optimista', t: 'Escenario optimista', f: 1.1, d: 'ahorrando un 10% más por mes' },
-    { k: 'pesimista', t: 'Escenario pesimista', f: 0.9, d: 'ahorrando un 10% menos por mes' }
+    { k: 'realista', t: 'Escenario realista', f: 1, c: '#2C66B5' },
+    { k: 'optimista', t: 'Escenario optimista', f: 1.1, c: '#119B7F' },
+    { k: 'pesimista', t: 'Escenario pesimista', f: 0.9, c: '#C46E36' }
   ];
-  var MAX_MESES = 120;
+  var MAX_MESES = 120, TASA_ANUAL = 0.04, TASA_MES = Math.pow(1 + TASA_ANUAL, 1 / 12) - 1;
   function baseProyeccion(diag, cierres) {
     var ultimo = (cierres || []).slice().sort(function (a, b) { return a.periodo < b.periodo ? -1 : 1; }).pop() || null;
     var d = combinar(diag, ultimo), c = D.calcular(d);
-    return { ahorroMensual: c.ahorro, ahorros: c.ahorros, dolar: c.dolar, fuente: ultimo ? 'cierre' : 'diagnostico', periodo: ultimo ? ultimo.periodo : null };
+    return { ahorroMensual: c.ahorro, ahorros: c.ahorros, dolar: c.dolar || D.DOLAR_POR_DEFECTO, fuente: ultimo ? 'cierre' : 'diagnostico', periodo: ultimo ? ultimo.periodo : null };
   }
-  function proyectar(obj, base, factor) {
-    var usd = obj.moneda === 'USD', dl = base.dolar || D.DOLAR_POR_DEFECTO;
-    var conv = function (pesos) { return usd ? pesos / dl : pesos; };
-    var inicio = conv(base.ahorros), mensual = conv(base.ahorroMensual) * factor, meta = Number(obj.monto);
-    var r = { inicio: inicio, mensual: mensual, meta: meta, meses: null, alcanza: false, yaCubierto: inicio >= meta };
-    if (r.yaCubierto) { r.meses = 0; r.alcanza = true; return r; }
-    if (mensual <= 0) return r;
-    var n = Math.ceil((meta - inicio) / mensual);
-    r.meses = n; r.alcanza = n <= MAX_MESES;
-    var plazo = D.mesesHasta(obj.fecha);
-    if (plazo != null && plazo > 0) { r.plazo = plazo; r.necesitaPorMes = Math.max(0, (meta - inicio) / plazo); }
-    return r;
+  // Objetivos válidos, ordenados por fecha (los que no tienen fecha van al final, en el orden en que los cargó)
+  function objetivosOrdenados(diag) {
+    var objs = (Array.isArray(diag && diag.objetivos) ? diag.objetivos : []).map(function (o, i) { return { o: o, i: i }; })
+      .filter(function (x) { return x.o && x.o.que && Number(x.o.monto) > 0; });
+    objs.sort(function (a, b) {
+      var pa = D.mesesHasta(a.o.fecha), pb = D.mesesHasta(b.o.fecha);
+      pa = pa == null ? Infinity : pa; pb = pb == null ? Infinity : pb;
+      return pa - pb || a.i - b.i;
+    });
+    return objs.map(function (x) { return x.o; });
+  }
+  // Simula mes a mes. Devuelve la serie del ahorro (con la baja en cada objetivo cumplido) y un hito por objetivo.
+  function planObjetivos(objs, base, factor, op) {
+    op = op || {};
+    var dl = base.dolar || D.DOLAR_POR_DEFECTO;
+    var mensual = (base.ahorroMensual / dl) * factor, saldo = base.ahorros / dl;
+    var metas = objs.map(function (o) {
+      var usd = o.moneda === 'USD';
+      return { o: o, meta: usd ? Number(o.monto) : Number(o.monto) / dl, plazo: op.sinFechas ? null : D.mesesHasta(o.fecha) };
+    });
+    var serie = [], hitos = [], k = 0, junto = null, ultimoHito = null;
+    for (var m = 0; m <= MAX_MESES; m++) {
+      if (m > 0) saldo = saldo * (1 + TASA_MES) + mensual;
+      var antes = saldo;
+      while (k < metas.length) {
+        var g = metas[k];
+        if (saldo + 0.005 >= g.meta && junto == null) junto = m;
+        var enFecha = g.plazo == null || g.plazo <= m;
+        if (saldo + 0.005 >= g.meta && enFecha) {
+          hitos.push({ o: g.o, meta: g.meta, mes: m, plazo: g.plazo, junto: junto, desde: ultimoHito == null ? 0 : ultimoHito });
+          saldo -= g.meta; ultimoHito = m; k++; junto = null;
+        } else break;
+      }
+      serie.push({ m: m, antes: antes, despues: saldo });
+      if (k >= metas.length && m >= (ultimoHito || 0) + 3) break;
+    }
+    return { mensual: mensual, inicio: base.ahorros / dl, dolar: dl, serie: serie, hitos: hitos, metas: metas, completo: hitos.length === metas.length };
   }
   function mesDesdeHoy(n) { var f = new Date(); f.setDate(1); f.setMonth(f.getMonth() + n); return f; }
   function mesTxt(f, corto) { var t = MESES[f.getMonth()]; return (corto ? t.slice(0, 3) : t) + ' ' + (corto ? String(f.getFullYear()).slice(2) : f.getFullYear()); }
-  function graficoProyeccion(obj, r, o) {
-    var W = o.W || 640, H = 262, L = 52, R = 18, T = 48, B = 30, w = W - L - R, h = H - T - B;
-    var col = o.color || COLOR.linea;
-    var plazo = D.mesesHasta(obj.fecha);
-    var llega = r.alcanza && r.meses > 0 ? r.meses : null;
-    var horizonte = Math.max(llega != null ? llega + 2 : 0, plazo != null && plazo > 0 ? plazo + 1 : 0, 6);
-    horizonte = Math.min(horizonte, MAX_MESES);
-    var max = Math.max(r.meta, r.inicio) * 1.15;
+  function corto(t, n) { t = String(t || ''); return t.length > n ? t.slice(0, n - 1).trim() + '…' : t; }
+  function graficoPlan(plan, o) {
+    var W = o.W || 640, multi = plan.metas.length > 1, angosto = W < 480;
+    var filas = multi ? 2 : 1, H = 250 + (filas - 1) * 28, L = 52, R = 18, T = 20 + filas * 28, B = 30, w = W - L - R, h = H - T - B;
+    var col = o.color || COLOR.linea, hitos = plan.hitos;
+    var ultimo = hitos.length ? hitos[hitos.length - 1].mes : null;
+    var maxPlazo = plan.metas.reduce(function (t, g) { return g.plazo != null && g.plazo > 0 ? Math.max(t, g.plazo) : t; }, 0);
+    var horizonte = Math.min(MAX_MESES, Math.max(6, plan.completo ? ultimo + 3 : plan.serie.length - 1, maxPlazo + 1));
+    var max = 0;
+    plan.serie.forEach(function (p) { if (p.m <= horizonte) max = Math.max(max, p.antes); });
+    plan.metas.forEach(function (g) { max = Math.max(max, g.meta); });
+    max *= 1.12;
     var x = function (m) { return L + m / horizonte * w; }, y = function (v) { return T + h - Math.max(0, Math.min(v, max)) / max * h; };
-    var mon = obj.moneda === 'USD' ? 'US$ ' : '$ ', fmt = function (v) { return mon + compacto(v); };
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="' + ESC('Proyección de ahorro hacia ' + obj.que + (llega != null ? ': llega en ' + mesTxt(mesDesdeHoy(llega)) : '')) + '" style="display:block;overflow:visible;font-variant-numeric:tabular-nums">';
+    var usd = function (v) { return 'US$ ' + Math.round(v).toLocaleString('es-AR'); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="' + ESC('Plan de ahorro para ' + plan.metas.map(function (g) { return g.o.que; }).join(' y ')) + '" style="display:block;overflow:visible;font-variant-numeric:tabular-nums">';
     [0, 0.5, 1].forEach(function (k) { var v = max * k; s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + COLOR.grid + '"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="' + COLOR.texto + '">' + ESC(compacto(v)) + '</text>'; });
-    // Línea de la meta
-    s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(r.meta) + '" y2="' + y(r.meta) + '" stroke="' + COLOR.tinta + '" stroke-width="1.2" stroke-dasharray="5 4" opacity=".75"/>' +
-      '<text x="' + (L + 4) + '" y="' + (y(r.meta) - 7) + '" font-size="11.5" font-weight="600" fill="' + COLOR.tinta + '">Meta: ' + ESC(mon + Math.round(r.meta).toLocaleString('es-AR')) + '</text>';
-    // Fecha que eligió (si entra en el gráfico): línea punteada arcilla, etiqueta abajo
-    if (plazo != null && plazo > 0 && plazo <= horizonte) {
-      var px = x(plazo), izq = llega != null && Math.abs(px - x(llega)) < 70 && px < x(llega);
-      s += '<line x1="' + px + '" x2="' + px + '" y1="' + (T - 4) + '" y2="' + (T + h) + '" stroke="#B58B73" stroke-width="1.2" stroke-dasharray="3 3"/>' +
-        '<text x="' + (izq ? px - 5 : px + 5) + '" y="' + (T + h - 7) + '" text-anchor="' + (izq ? 'end' : 'start') + '" font-size="11" fill="#9a6f57">' + (px + 70 > L + w && !izq ? '' : '') + 'tu fecha</text>';
-    }
-    // Eje x: meses (se ocultan los que chocan con el mes de llegada)
+    s += '<text x="' + (L - 8) + '" y="' + (T - 8) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="' + COLOR.texto + '">US$</text>';
+    // Meta de cada objetivo: tramo punteado mientras se junta la plata para ese objetivo
+    plan.metas.forEach(function (g, k) {
+      var hi = hitos[k], desde = k === 0 ? 0 : (hitos[k - 1] ? hitos[k - 1].mes : null);
+      if (desde == null) return;
+      var hasta = hi ? hi.mes : horizonte;
+      if (hasta <= desde) hasta = Math.min(horizonte, desde + 1);
+      s += '<line x1="' + x(desde) + '" x2="' + x(hasta) + '" y1="' + y(g.meta) + '" y2="' + y(g.meta) + '" stroke="' + COLOR.tinta + '" stroke-width="1.2" stroke-dasharray="5 4" opacity=".7"/>' +
+        '<text x="' + (x(desde) + 4) + '" y="' + (y(g.meta) - 6) + '" font-size="11" font-weight="600" fill="' + COLOR.tinta + '">' + (multi ? (k + 1) + '. ' : 'Meta: ') + ESC(usd(g.meta)) + '</text>';
+    });
+    // Fecha elegida de cada objetivo: marca arcilla sobre el eje
+    plan.metas.forEach(function (g, k) {
+      if (g.plazo == null || g.plazo <= 0 || g.plazo > horizonte) return;
+      var px = x(g.plazo);
+      s += '<line x1="' + px + '" x2="' + px + '" y1="' + T + '" y2="' + (T + h) + '" stroke="#B58B73" stroke-width="1" stroke-dasharray="2 4" opacity=".8"/>' +
+        '<path d="M' + (px - 5) + ' ' + (T + h + 1) + 'L' + (px + 5) + ' ' + (T + h + 1) + 'L' + px + ' ' + (T + h - 7) + 'Z" fill="#B58B73"><title>' + ESC('Tu fecha para ' + g.o.que + ': ' + D.fechaTexto(g.o.fecha)) + '</title></path>';
+    });
+    // Eje x
     var paso = horizonte <= 12 ? 2 : horizonte <= 24 ? 4 : horizonte <= 48 ? 6 : 12;
+    if (angosto) paso *= 2;
     for (var m = 0; m <= horizonte; m += paso) {
-      if (llega != null && m !== 0 && Math.abs(x(m) - x(llega)) < 34) continue;
+      if (hitos.some(function (hi) { return m !== 0 && Math.abs(x(m) - x(hi.mes)) < 36; })) continue;
       s += '<text x="' + x(m) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="' + COLOR.texto + '">' + (m === 0 ? 'hoy' : ESC(mesTxt(mesDesdeHoy(m), true))) + '</text>';
     }
     s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + (T + h) + '" y2="' + (T + h) + '" stroke="' + COLOR.base + '"/>';
-    // Línea del escenario + área suave
-    var fin = r.alcanza ? Math.min(r.meses, horizonte) : horizonte;
-    var area = 'M' + x(0) + ' ' + (T + h), linea = '';
-    for (var i = 0; i <= fin; i++) { var v = r.inicio + Math.max(0, r.mensual) * i; if (r.alcanza && i === fin) v = Math.max(v, r.meta); linea += (i ? 'L' : 'M') + x(i) + ' ' + y(v); area += 'L' + x(i) + ' ' + y(v); }
-    area += 'L' + x(fin) + ' ' + (T + h) + 'Z';
+    // Ahorro mes a mes: sube con el ahorro y el rendimiento, baja en vertical cuando se usa para un objetivo
+    var linea = '', area = 'M' + x(0) + ' ' + (T + h);
+    plan.serie.forEach(function (p, i) {
+      if (p.m > horizonte) return;
+      linea += (i ? 'L' : 'M') + x(p.m) + ' ' + y(p.antes); area += 'L' + x(p.m) + ' ' + y(p.antes);
+      if (p.despues < p.antes - 0.005) { linea += 'L' + x(p.m) + ' ' + y(p.despues); area += 'L' + x(p.m) + ' ' + y(p.despues); }
+    });
+    var finM = Math.min(horizonte, plan.serie[plan.serie.length - 1].m);
+    area += 'L' + x(finM) + ' ' + (T + h) + 'Z';
     s += '<path d="' + area + '" fill="' + col + '" opacity=".08"/><path d="' + linea + '" fill="none" stroke="' + col + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
-    s += '<circle cx="' + x(0) + '" cy="' + y(r.inicio) + '" r="4" fill="' + col + '" stroke="#FBFAF6" stroke-width="2"><title>Hoy: ' + ESC(fmt(r.inicio)) + '</title></circle>';
-    // Momento de llegada: línea vertical del color del escenario, etiqueta arriba y mes resaltado en el eje
-    if (llega != null) {
-      var lx = x(llega), ly = y(r.meta), fecha = mesTxt(mesDesdeHoy(llega));
-      var etq = 'Llegás en ' + fecha + ' · ' + llega + (llega === 1 ? ' mes' : ' meses');
-      if (o.asesor) etq = etq.replace('Llegás', 'Llega');
-      var pw = Math.round(etq.length * 6.7 + 24), ph = 24, pxp = Math.max(L, Math.min(lx - pw / 2, L + w - pw)), py = 6;
-      s += '<line x1="' + lx + '" x2="' + lx + '" y1="' + (py + ph) + '" y2="' + (T + h) + '" stroke="' + col + '" stroke-width="1.6"/>' +
-        '<rect x="' + pxp + '" y="' + py + '" width="' + pw + '" height="' + ph + '" rx="12" fill="' + col + '"/>' +
-        '<text x="' + (pxp + pw / 2) + '" y="' + (py + 16) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">' + ESC(etq) + '</text>' +
-        '<circle cx="' + lx + '" cy="' + ly + '" r="6.5" fill="' + col + '" stroke="#FBFAF6" stroke-width="2.5"><title>' + ESC(fecha + ': ' + mon + Math.round(r.meta).toLocaleString('es-AR')) + '</title></circle>' +
+    s += '<circle cx="' + x(0) + '" cy="' + y(plan.serie[0].antes) + '" r="4" fill="' + col + '" stroke="#FBFAF6" stroke-width="2"><title>Hoy: ' + ESC(usd(plan.serie[0].antes)) + '</title></circle>';
+    // Cada objetivo cumplido: línea vertical, etiqueta arriba (en dos filas si se pisan) y mes resaltado en el eje
+    var ocupado = [[], []];
+    hitos.forEach(function (hi, k) {
+      var lx = x(hi.mes), fecha = mesTxt(mesDesdeHoy(hi.mes), true);
+      var etq = (multi ? (k + 1) + '. ' + corto(hi.o.que, angosto ? 12 : 22) + ' · ' : (o.asesor ? 'Llega en ' : 'Llegás en ')) + (multi ? fecha : mesTxt(mesDesdeHoy(hi.mes)) + ' · ' + hi.mes + (hi.mes === 1 ? ' mes' : ' meses'));
+      var pw = Math.round(etq.length * 6.6 + 22), ph = 22, pxp = Math.max(L, Math.min(lx - pw / 2, L + w - pw));
+      var fila = 0;
+      if (ocupado[0].some(function (r) { return pxp < r[1] + 6 && pxp + pw > r[0] - 6; })) fila = 1;
+      ocupado[fila].push([pxp, pxp + pw]);
+      var py = 6 + fila * 28, top = hitos.length ? y(hi.meta + (plan.serie[hi.mes] ? plan.serie[hi.mes].despues : 0)) : T;
+      s += '<line x1="' + lx + '" x2="' + lx + '" y1="' + (py + ph) + '" y2="' + (T + h) + '" stroke="' + col + '" stroke-width="1.5" opacity=".9"/>' +
+        '<rect x="' + pxp + '" y="' + py + '" width="' + pw + '" height="' + ph + '" rx="11" fill="' + col + '"/>' +
+        '<text x="' + (pxp + pw / 2) + '" y="' + (py + 15) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">' + ESC(etq) + '</text>' +
+        '<circle cx="' + lx + '" cy="' + top + '" r="6" fill="' + col + '" stroke="#FBFAF6" stroke-width="2.5"><title>' + ESC(hi.o.que + ': ' + mesTxt(mesDesdeHoy(hi.mes)) + ' · usa ' + usd(hi.meta)) + '</title></circle>' +
         '<rect x="' + (lx - 26) + '" y="' + (H - 21) + '" width="52" height="18" rx="9" fill="' + col + '" opacity=".14"/>' +
-        '<text x="' + lx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + COLOR.tinta + '">' + ESC(mesTxt(mesDesdeHoy(llega), true)) + '</text>';
-    }
+        '<text x="' + lx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + COLOR.tinta + '">' + ESC(fecha) + '</text>';
+    });
     return s + '</svg>';
   }
   function renderProyeccion(cont, diag, cierres, opciones) {
     opciones = opciones || {};
     asegurarEstilos();
-    var as = !!opciones.asesor;
-    var objs = (Array.isArray(diag && diag.objetivos) ? diag.objetivos : []).filter(function (o) { return o && o.que && Number(o.monto) > 0; });
+    var as = !!opciones.asesor, V = function (vos, el) { return as ? el : vos; };
+    var objs = objetivosOrdenados(diag);
     var base = baseProyeccion(diag, cierres);
     if (!objs.length) {
       cont.innerHTML = '<p class="muted" style="max-width:60ch">' + (as ? 'No cargó objetivos con monto.' : 'Cargá un objetivo con su monto (por ejemplo, un auto o un viaje) y te mostramos cuándo llegás con lo que ahorrás hoy.') + '</p>' +
         (as ? '' : '<a href="/mi-cala/diagnostico/" class="textlink" style="font-size:14px">Agregar un objetivo</a>');
       return;
     }
-    var idSel = 'pr-obj-' + Math.random().toString(36).slice(2, 7), idEsc = idSel.replace('obj', 'esc');
-    var h = '<div class="pr-controles">' +
-      (objs.length > 1 ? '<label>Objetivo<select id="' + idSel + '">' + objs.map(function (o, i) { return '<option value="' + i + '">' + ESC(o.que) + '</option>'; }).join('') + '</select></label>' : '') +
-      '<label>Escenario<select id="' + idEsc + '">' + ESCENARIOS.map(function (e) { return '<option value="' + e.k + '">' + e.t + '</option>'; }).join('') + '</select></label></div>' +
-      '<div class="pr-titular"></div><div class="pr-graf"></div><div class="pr-esc"></div>' +
-      '<p class="muted" style="font-size:12.5px;margin-top:12px">Suponemos que ' + (as ? 'destina' : 'destinás') + ' a este objetivo todo lo que ' + (as ? 'tiene' : 'tenés') + ' ahorrado y todo lo que ' + (as ? 'le' : 'te') + ' queda por mes' +
-      (base.fuente === 'cierre' ? ' (según el cierre de ' + periodoTexto(base.periodo, false) + ')' : ' (según el diagnóstico)') + '. No incluye rendimientos ni inflación: es una referencia para planificar.</p>';
-    cont.innerHTML = h;
+    var idEsc = 'pr-esc-' + Math.random().toString(36).slice(2, 7), multi = objs.length > 1;
+    cont.innerHTML = '<div class="pr-controles"><label>Escenario<select id="' + idEsc + '">' + ESCENARIOS.map(function (e) { return '<option value="' + e.k + '">' + e.t + '</option>'; }).join('') + '</select></label></div>' +
+      '<div class="pr-titular"></div><div class="pr-graf"></div><div class="pr-lista"></div><div class="pr-esc"></div>' +
+      '<p class="muted" style="font-size:12.5px;margin-top:12px">' +
+      (multi ? 'Los objetivos se cumplen en orden de fecha: cada uno usa su plata en ' + V('tu', 'su') + ' fecha (o cuando la junta, si no llega) y lo que queda sigue para el siguiente. ' : '') +
+      'Suponemos que ' + V('destinás', 'destina') + ' a ' + (multi ? 'tus objetivos' : 'este objetivo').replace('tus', V('tus', 'sus')) + ' todo lo que ' + V('tenés', 'tiene') + ' ahorrado y lo que ' + V('te', 'le') + ' queda por mes' +
+      (base.fuente === 'cierre' ? ' (según el cierre de ' + periodoTexto(base.periodo, false) + ')' : ' (según el diagnóstico)') +
+      ', y que esa plata, mientras espera, rinde un 4% anual en dólares. Calculado en dólares a US$ 1 = $ ' + Math.round(base.dolar).toLocaleString('es-AR') + '. Es una referencia para planificar, no una recomendación de inversión.</p>';
     var AW = Math.max(320, Math.min(640, cont.clientWidth || (window.innerWidth ? window.innerWidth - 90 : 640)));
-    var selO = cont.querySelector('#' + idSel), selE = cont.querySelector('#' + idEsc);
+    var selE = cont.querySelector('#' + idEsc);
+    var plata = function (o, v) { return (o.moneda === 'USD' ? 'US$ ' : '$ ') + Math.round(v).toLocaleString('es-AR'); };
+    var usd = function (v) { return 'US$ ' + Math.round(v).toLocaleString('es-AR'); };
     function dibujar() {
-      var obj = objs[selO ? Number(selO.value) : 0], esc = ESCENARIOS.filter(function (e) { return e.k === selE.value; })[0];
-      var mon = obj.moneda === 'USD' ? 'US$ ' : '$ ', plata = function (v) { return mon + Math.round(v).toLocaleString('es-AR'); };
-      var r = proyectar(obj, base, esc.f);
+      var esc = ESCENARIOS.filter(function (e) { return e.k === selE.value; })[0];
+      var plan = planObjetivos(objs, base, esc.f);
       var tit;
-      if (r.yaCubierto) tit = '<b>' + (as ? 'Ya tiene' : 'Ya tenés') + ' lo necesario para “' + ESC(obj.que) + '”.</b> ' + (as ? 'Sus' : 'Tus') + ' ahorros de hoy (' + plata(r.inicio) + ') cubren la meta.';
-      else if (r.mensual <= 0) tit = '<b>Con los números de hoy no ' + (as ? 'llega' : 'llegás') + '.</b> ' + (as ? 'No le' : 'No te') + ' queda margen de ahorro por mes: el primer paso es ordenar los gastos para que sobre algo.';
-      else if (!r.alcanza) tit = '<b>' + (as ? 'Tardaría' : 'Tardarías') + ' más de 10 años</b> ahorrando ' + plata(r.mensual) + ' por mes. Vale la pena revisar el monto o cómo aumentar el ahorro.';
-      else {
-        var llega = mesDesdeHoy(r.meses);
-        tit = '<span class="pr-n">' + r.meses + (r.meses === 1 ? ' mes' : ' meses') + '</span><span>Ahorrando ' + plata(r.mensual) + ' por mes, ' + (as ? 'llega' : 'llegás') + ' a “' + ESC(obj.que) + '” en <b>' + mesTxt(llega) + '</b>.';
-        if (r.plazo != null) {
-          var dif = r.plazo - r.meses;
-          tit += dif >= 0 ? ' <span class="pr-ok">' + (dif === 0 ? 'Justo para tu fecha' : dif + (dif === 1 ? ' mes antes' : ' meses antes') + ' de ' + (as ? 'su' : 'tu') + ' fecha') + ' (' + D.fechaTexto(obj.fecha) + ').</span>'
-            : ' <span class="pr-mal">' + (-dif) + (dif === -1 ? ' mes' : ' meses') + ' después de ' + (as ? 'su' : 'tu') + ' fecha (' + D.fechaTexto(obj.fecha) + '): para llegar a tiempo ' + (as ? 'necesita' : 'necesitás') + ' ahorrar ' + plata(r.necesitaPorMes) + ' por mes.</span>';
-        }
-        tit += '</span>';
+      if (plan.mensual <= 0 && !plan.hitos.length) {
+        tit = '<b>Con los números de hoy no ' + V('llegás', 'llega') + '.</b> ' + V('No te', 'No le') + ' queda margen de ahorro por mes: el primer paso es ordenar los gastos para que sobre algo.';
+      } else if (!plan.completo && !plan.hitos.length) {
+        tit = '<b>' + V('Tardarías', 'Tardaría') + ' más de 10 años</b> ahorrando ' + usd(plan.mensual) + ' por mes. Vale la pena revisar el monto o cómo aumentar el ahorro.';
+      } else {
+        var ult = plan.hitos[plan.hitos.length - 1];
+        if (!multi) tit = '<span class="pr-n">' + (ult.mes === 0 ? 'Hoy' : ult.mes + (ult.mes === 1 ? ' mes' : ' meses')) + '</span><span>Ahorrando ' + usd(plan.mensual) + ' por mes, ' + V('llegás', 'llega') + ' a “' + ESC(ult.o.que) + '” en <b>' + mesTxt(mesDesdeHoy(ult.mes)) + '</b>.</span>';
+        else if (plan.completo) tit = '<span class="pr-n">' + mesTxt(mesDesdeHoy(ult.mes), true) + '</span><span>Ahorrando ' + usd(plan.mensual) + ' por mes, ' + V('cumplís', 'cumple') + ' ' + (objs.length === 2 ? 'los dos objetivos' : 'los ' + objs.length + ' objetivos') + ' para <b>' + mesTxt(mesDesdeHoy(ult.mes)) + '</b>, uno detrás del otro.</span>';
+        else tit = '<span>Ahorrando ' + usd(plan.mensual) + ' por mes ' + V('llegás', 'llega') + ' a ' + plan.hitos.length + ' de ' + objs.length + ' objetivos en los próximos 10 años.</span>';
       }
       cont.querySelector('.pr-titular').innerHTML = tit;
-      cont.querySelector('.pr-graf').innerHTML = (r.mensual > 0 || r.yaCubierto) ? graficoProyeccion(obj, r, { W: AW, asesor: as, color: esc.k === 'optimista' ? '#119B7F' : esc.k === 'pesimista' ? '#C46E36' : '#2C66B5' }) : '';
-      cont.querySelector('.pr-esc').innerHTML = (r.mensual > 0 && !r.yaCubierto) ? ESCENARIOS.map(function (e) {
-        var q = proyectar(obj, base, e.f);
-        return '<button type="button" class="pr-chip' + (e.k === esc.k ? ' on' : '') + '" data-k="' + e.k + '"><span>' + e.t.replace('Escenario ', '') + '</span><b>' + (q.alcanza ? mesTxt(mesDesdeHoy(q.meses)) : '+10 años') + '</b><small>' + plata(q.mensual) + '/mes</small></button>';
+      cont.querySelector('.pr-graf').innerHTML = (plan.mensual > 0 || plan.hitos.length) ? graficoPlan(plan, { W: AW, asesor: as, color: esc.c }) : '';
+      // Detalle por objetivo
+      cont.querySelector('.pr-lista').innerHTML = (plan.mensual > 0 || plan.hitos.length) ? '<ol class="pr-objs">' + plan.metas.map(function (g, k) {
+        var hi = plan.hitos[k], o = g.o, li = '<li><div class="pr-o-cab"><span class="pr-num" style="background:' + esc.c + '">' + (k + 1) + '</span><b>' + ESC(o.que) + '</b><span class="muted">' + plata(o, Number(o.monto)) + (o.moneda !== 'USD' ? ' ≈ ' + usd(g.meta) : '') + (o.fecha ? ' · ' + V('tu', 'su') + ' fecha: ' + D.fechaTexto(o.fecha) : '') + '</span></div>';
+        if (!hi) return li + '<div class="pr-o-txt"><span class="pr-mal">No ' + V('llegás', 'llega') + ' en los próximos 10 años con este ritmo.</span></div></li>';
+        var txt = V('Lo cumplís', 'Lo cumple') + ' en <b>' + mesTxt(mesDesdeHoy(hi.mes)) + '</b>';
+        if (g.plazo != null && g.plazo > 0) {
+          var dif = hi.mes - g.plazo;
+          txt += dif <= 0 ? ', <span class="pr-ok">a tiempo</span>' : ', <span class="pr-mal">' + dif + (dif === 1 ? ' mes' : ' meses') + ' después de ' + V('tu', 'su') + ' fecha</span>';
+        }
+        txt += '.';
+        if (hi.junto != null && hi.junto < hi.mes) txt += ' ' + V('Juntás', 'Junta') + ' la plata en ' + mesTxt(mesDesdeHoy(hi.junto)) + ' y queda rindiendo hasta ' + V('tu', 'su') + ' fecha.';
+        if (k > 0) {
+          var solo = planObjetivos([o], base, esc.f, { sinFechas: true }).hitos[0];
+          var sinFecha = planObjetivos(objs.slice(0, k).concat([o]), base, esc.f, { sinFechas: true }).hitos[k];
+          if (solo && sinFecha && sinFecha.mes > solo.mes) {
+            var corre = sinFecha.mes - solo.mes, previos = objs.slice(0, k).map(function (p) { return '“' + p.que + '”'; }).join(' y ');
+            txt += ' Sin ' + previos + ' ' + V('juntarías', 'juntaría') + ' esta plata en ' + mesTxt(mesDesdeHoy(solo.mes)) + ': ' + (k === 1 ? 'el objetivo anterior lo corre' : 'los objetivos anteriores lo corren') + ' ' + corre + (corre === 1 ? ' mes' : ' meses') + '.';
+          }
+        }
+        if (g.plazo != null && g.plazo > 0 && hi.mes > g.plazo) {
+          // Cuánto haría falta por mes para llegar a tiempo (búsqueda simple sobre el ahorro mensual)
+          var bajo = plan.mensual, alto = plan.mensual * 4 + g.meta, n = 0;
+          while (n++ < 30) { var mid = (bajo + alto) / 2, pr = planObjetivos(objs, { ahorroMensual: mid * base.dolar, ahorros: base.ahorros, dolar: base.dolar }, 1).hitos[k]; if (pr && pr.mes <= g.plazo) alto = mid; else bajo = mid; }
+          txt += ' Para llegar a tiempo ' + V('necesitás', 'necesita') + ' ahorrar unos ' + usd(alto) + ' por mes.';
+        }
+        return li + '<div class="pr-o-txt">' + txt + '</div></li>';
+      }).join('') + '</ol>' : '';
+      // Escenarios: cuándo se cumple cada objetivo en cada uno
+      cont.querySelector('.pr-esc').innerHTML = plan.mensual > 0 ? ESCENARIOS.map(function (e) {
+        var q = planObjetivos(objs, base, e.f);
+        return '<button type="button" class="pr-chip' + (e.k === esc.k ? ' on' : '') + '" data-k="' + e.k + '"><span>' + e.t.replace('Escenario ', '') + '</span><small>' + usd(q.mensual) + '/mes</small>' +
+          q.metas.map(function (g, k) { var hi = q.hitos[k]; return '<b>' + (multi ? '<i>' + (k + 1) + '.</i> ' : '') + (hi ? mesTxt(mesDesdeHoy(hi.mes), true) : '+10 años') + '</b>'; }).join('') + '</button>';
       }).join('') : '';
       cont.querySelectorAll('.pr-chip').forEach(function (b) { b.addEventListener('click', function () { selE.value = b.dataset.k; dibujar(); }); });
     }
-    if (selO) selO.addEventListener('change', dibujar);
     selE.addEventListener('change', dibujar);
     dibujar();
   }
@@ -566,6 +642,6 @@
     VERSION_INDICE: VERSION_INDICE, GRUPOS_FIJOS: GRUPOS_FIJOS, GRUPOS_VARIABLES: GRUPOS_VARIABLES,
     periodoDe: periodoDe, sumarMeses: sumarMeses, mesAnterior: mesAnterior, periodoTexto: periodoTexto, periodoCorto: periodoCorto,
     precarga: precarga, aCierre: aCierre, combinar: combinar, fotoIndice: fotoIndice, serie: serie, logros: logros,
-    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, proyectar: proyectar, baseProyeccion: baseProyeccion, renderProyeccion: renderProyeccion, consejoDelMes: consejoDelMes, renderConsejo: renderConsejo, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
+    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, baseProyeccion: baseProyeccion, renderProyeccion: renderProyeccion, consejoDelMes: consejoDelMes, renderConsejo: renderConsejo, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
   };
 })();
