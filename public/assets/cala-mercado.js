@@ -15,8 +15,11 @@
     { casa: 'mayorista', t: 'Mayorista', d: 'El que usan bancos y empresas entre sí y el Banco Central. Es la referencia del mercado, no se compra en ventanilla.' }
   ];
 
+  // Las noticias son solo para usuarios registrados: la página pasa el token de la sesión con calaMercado.usarToken().
+  var TOKEN = null;
+  function usarToken(t) { TOKEN = t || null; }
   function rest(path) {
-    return fetch(SB + path, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    return fetch(SB + path, { headers: { apikey: KEY, Authorization: 'Bearer ' + (TOKEN || KEY) } }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var num = function (v, dec) { return v == null ? '–' : Number(v).toLocaleString('es-AR', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 }); };
@@ -153,6 +156,7 @@
 
   window.calaMercado = {
     CASAS: CASAS, dolares: dolares, renderDolares: renderDolares, titulares: titulares, renderTitulares: renderTitulares,
-    resumenes: resumenes, waHtml: waHtml, fechaLarga: fechaLarga, cuando: cuando, hora: hora, esc: esc, asegurarEstilos: asegurarEstilos
+    resumenes: resumenes, waHtml: waHtml, fechaLarga: fechaLarga, cuando: cuando, hora: hora, esc: esc, asegurarEstilos: asegurarEstilos,
+    usarToken: usarToken
   };
 })();
