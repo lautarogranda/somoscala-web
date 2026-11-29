@@ -233,7 +233,7 @@ details.todo summary{cursor:pointer;font-weight:600}
       '<p class="lectura">' + esc(a.conclusion) + '</p><p class="lectura muted" style="margin-top:10px;font-size:14.5px">' + esc(a.lectura) + '</p></div>';
     h += '<div class="cols"><div class="panel"><h2>Puntos de mejora</h2>' +
       (a.mejoras.length ? '<ol style="margin:12px 0 0;padding-left:20px">' + a.mejoras.map(function (m) { return '<li style="margin-bottom:10px;font-size:14.5px">' + esc(m) + '</li>'; }).join('') + '</ol>' : '<p class="muted">No aparecen puntos de mejora claros.</p>') + '</div>' +
-      '<div class="panel"><h2>Datos a revisar</h2><p class="muted" style="font-size:13px">Cosas que pueden estar mal cargadas o incompletas. Conviene preguntarlas en la charla.</p>' +
+      '<div class="panel"><h2>Datos a revisar y preguntas</h2><p class="muted" style="font-size:13px">Lo que puede estar mal cargado o incompleto, y preguntas para la charla.</p>' +
       (a.revisar.length ? '<ul class="clean flags" style="margin-top:8px">' + a.revisar.map(function (r) { return '<li class="on"><span class="ic">?</span>' + esc(r) + '</li>'; }).join('') + '</ul>' : '<p style="margin-top:10px">No encontramos inconsistencias.</p>') + '</div></div>';
 
     h += '<div class="cols"><div class="panel"><h2>Indicadores del mes</h2><div class="kv" style="margin-top:14px">' +

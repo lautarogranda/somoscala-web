@@ -284,9 +284,9 @@ export async function generarInforme({ PDFLib, fontkit, fuentes, D, p, d, a, fec
   subtitulo('Puntos de mejora', 30);
   if (a.mejoras.length) a.mejoras.forEach((m, i) => item(m, (i + 1) + '.', { size: 9.6, lh: 13.6, gap: 4 })); else parrafo('No aparecen puntos de mejora claros.');
 
-  subtitulo('Datos a revisar', 30);
+  subtitulo('Datos a revisar y preguntas', 30);
   if (a.revisar.length) {
-    parrafo('Pueden estar mal cargados o incompletos. Conviene preguntarlos al empezar la charla.', { size: 8.5, color: C.muted }); y -= 4;
+    parrafo('Datos que pueden estar mal cargados o incompletos, y preguntas para la charla.', { size: 8.5, color: C.muted }); y -= 4;
     a.revisar.forEach((r) => item(r, '?', { size: 9.6, lh: 13.6, gap: 4 }));
   } else parrafo('No encontramos inconsistencias en lo cargado.');
 

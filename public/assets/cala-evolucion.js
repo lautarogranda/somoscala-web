@@ -395,50 +395,14 @@
     { k: 'optimista', t: 'Escenario optimista', f: 1.1, c: '#119B7F' },
     { k: 'pesimista', t: 'Escenario pesimista', f: 0.9, c: '#C46E36' }
   ];
-  var MAX_MESES = 120, TASA_ANUAL = 0.04, TASA_MES = Math.pow(1 + TASA_ANUAL, 1 / 12) - 1;
+  var MAX_MESES = D.PLAN.MAX_MESES;
   function baseProyeccion(diag, cierres) {
     var ultimo = (cierres || []).slice().sort(function (a, b) { return a.periodo < b.periodo ? -1 : 1; }).pop() || null;
     var d = combinar(diag, ultimo), c = D.calcular(d);
     return { ahorroMensual: c.ahorro, ahorros: c.ahorros, dolar: c.dolar || D.DOLAR_POR_DEFECTO, fuente: ultimo ? 'cierre' : 'diagnostico', periodo: ultimo ? ultimo.periodo : null };
   }
-  // Objetivos válidos, ordenados por fecha (los que no tienen fecha van al final, en el orden en que los cargó)
-  function objetivosOrdenados(diag) {
-    var objs = (Array.isArray(diag && diag.objetivos) ? diag.objetivos : []).map(function (o, i) { return { o: o, i: i }; })
-      .filter(function (x) { return x.o && x.o.que && Number(x.o.monto) > 0; });
-    objs.sort(function (a, b) {
-      var pa = D.mesesHasta(a.o.fecha), pb = D.mesesHasta(b.o.fecha);
-      pa = pa == null ? Infinity : pa; pb = pb == null ? Infinity : pb;
-      return pa - pb || a.i - b.i;
-    });
-    return objs.map(function (x) { return x.o; });
-  }
-  // Simula mes a mes. Devuelve la serie del ahorro (con la baja en cada objetivo cumplido) y un hito por objetivo.
-  function planObjetivos(objs, base, factor, op) {
-    op = op || {};
-    var dl = base.dolar || D.DOLAR_POR_DEFECTO;
-    var mensual = (base.ahorroMensual / dl) * factor, saldo = base.ahorros / dl;
-    var metas = objs.map(function (o) {
-      var usd = o.moneda === 'USD';
-      return { o: o, meta: usd ? Number(o.monto) : Number(o.monto) / dl, plazo: op.sinFechas ? null : D.mesesHasta(o.fecha) };
-    });
-    var serie = [], hitos = [], k = 0, junto = null, ultimoHito = null;
-    for (var m = 0; m <= MAX_MESES; m++) {
-      if (m > 0) saldo = saldo * (1 + TASA_MES) + mensual;
-      var antes = saldo;
-      while (k < metas.length) {
-        var g = metas[k];
-        if (saldo + 0.005 >= g.meta && junto == null) junto = m;
-        var enFecha = g.plazo == null || g.plazo <= m;
-        if (saldo + 0.005 >= g.meta && enFecha) {
-          hitos.push({ o: g.o, meta: g.meta, mes: m, plazo: g.plazo, junto: junto, desde: ultimoHito == null ? 0 : ultimoHito });
-          saldo -= g.meta; ultimoHito = m; k++; junto = null;
-        } else break;
-      }
-      serie.push({ m: m, antes: antes, despues: saldo });
-      if (k >= metas.length && m >= (ultimoHito || 0) + 3) break;
-    }
-    return { mensual: mensual, inicio: base.ahorros / dl, dolar: dl, serie: serie, hitos: hitos, metas: metas, completo: hitos.length === metas.length };
-  }
+  // La simulación vive en cala-diagnostico.js (la usan también el informe PDF y el panel)
+  var objetivosOrdenados = D.objetivosOrdenados, planObjetivos = D.planObjetivos;
   function mesDesdeHoy(n) { var f = new Date(); f.setDate(1); f.setMonth(f.getMonth() + n); return f; }
   function mesTxt(f, corto) { var t = MESES[f.getMonth()]; return (corto ? t.slice(0, 3) : t) + ' ' + (corto ? String(f.getFullYear()).slice(2) : f.getFullYear()); }
   function corto(t, n) { t = String(t || ''); return t.length > n ? t.slice(0, n - 1).trim() + '…' : t; }

@@ -224,6 +224,50 @@
     return (Number(p[0]) - hoy.getFullYear()) * 12 + (Number(p[1]) - 1 - hoy.getMonth());
   }
 
+  // ---------- Plan de objetivos en secuencia ----------
+  // Los objetivos se ordenan por fecha y se cumplen uno detrás del otro: cada uno se paga en su fecha (o apenas junta
+  // la plata, si llega tarde) y ese gasto baja el ahorro con el que arranca el siguiente. Mientras la plata espera,
+  // rinde 4% anual en dólares. Todo en dólares al tipo de cambio cargado.
+  var MAX_MESES = 120, TASA_ANUAL = 0.04, TASA_MES = Math.pow(1 + TASA_ANUAL, 1 / 12) - 1;
+  // Objetivos válidos, ordenados por fecha (los que no tienen fecha van al final, en el orden en que los cargó)
+  function objetivosOrdenados(diag) {
+    var objs = (Array.isArray(diag && diag.objetivos) ? diag.objetivos : []).map(function (o, i) { return { o: o, i: i }; })
+      .filter(function (x) { return x.o && x.o.que && Number(x.o.monto) > 0; });
+    objs.sort(function (a, b) {
+      var pa = mesesHasta(a.o.fecha), pb = mesesHasta(b.o.fecha);
+      pa = pa == null ? Infinity : pa; pb = pb == null ? Infinity : pb;
+      return pa - pb || a.i - b.i;
+    });
+    return objs.map(function (x) { return x.o; });
+  }
+  // Simula mes a mes. Devuelve la serie del ahorro (con la baja en cada objetivo cumplido) y un hito por objetivo.
+  function planObjetivos(objs, base, factor, op) {
+    op = op || {};
+    var dl = base.dolar || DOLAR_POR_DEFECTO;
+    var mensual = (base.ahorroMensual / dl) * factor, saldo = base.ahorros / dl;
+    var metas = objs.map(function (o) {
+      var usd = o.moneda === 'USD';
+      return { o: o, meta: usd ? Number(o.monto) : Number(o.monto) / dl, plazo: op.sinFechas ? null : mesesHasta(o.fecha) };
+    });
+    var serie = [], hitos = [], k = 0, junto = null, ultimoHito = null;
+    for (var m = 0; m <= MAX_MESES; m++) {
+      if (m > 0) saldo = saldo * (1 + TASA_MES) + mensual;
+      var antes = saldo;
+      while (k < metas.length) {
+        var g = metas[k];
+        if (saldo + 0.005 >= g.meta && junto == null) junto = m;
+        var enFecha = g.plazo == null || g.plazo <= m;
+        if (saldo + 0.005 >= g.meta && enFecha) {
+          hitos.push({ o: g.o, meta: g.meta, mes: m, plazo: g.plazo, junto: junto, desde: ultimoHito == null ? 0 : ultimoHito });
+          saldo -= g.meta; ultimoHito = m; k++; junto = null;
+        } else break;
+      }
+      serie.push({ m: m, antes: antes, despues: saldo });
+      if (k >= metas.length && m >= (ultimoHito || 0) + 3) break;
+    }
+    return { mensual: mensual, inicio: base.ahorros / dl, dolar: dl, serie: serie, hitos: hitos, metas: metas, completo: hitos.length === metas.length };
+  }
+
   // ---------- Índice CALA (0 a 100): promedio de cuatro pilares ----------
   // P1 Capacidad de ahorro: 0% → 0, 20% (lo recomendado) → 80, 40% o más → 100.
   // P2 Control de gastos (regla 50/30/20): 100 menos 2 puntos por cada punto % que los fijos superen el 50%
@@ -300,6 +344,11 @@
   // ---------- Análisis para el asesor ----------
   // Canasta Básica Alimentaria del INDEC por adulto equivalente (GBA, octubre 2026). Actualizar cada tanto.
   var CBA_ADULTO = 246363, CBA_PERIODO = 'octubre 2026';
+  // Referencias para comparar servicios (revisar cada tanto, como la canasta):
+  // - Agua: factura promedio de AySA para hogares residenciales (valores de septiembre 2026, sin impuestos).
+  // - Celular: planes de 15 a 30 GB de las principales compañías, precios de lista (agosto 2026).
+  // - Dólar tarjeta: percepción del 30% a cuenta de Ganancias; pagando con dólares propios se ahorra 30/130 ≈ 23%.
+  var REF = { periodo: 'noviembre 2026', agua: 27000, celularMin: 25000, celularMax: 35000, ahorroDolaresPropios: 0.23 };
   function nombreDe(catalogo, k) {
     for (var i = 0; i < catalogo.length; i++) for (var j = 0; j < catalogo[i].items.length; j++) if (catalogo[i].items[j].k === k) return catalogo[i].items[j].t;
     return k;
@@ -351,12 +400,17 @@
     var personas = personasHogar(d);
     var comida = sumaK(V, ['supermercado', 'comidas_afuera', 'delivery']);
     var minimoComida = CBA_ADULTO * personas * 0.8;
+    var canastaHogar = CBA_ADULTO * personas;
     if (g(V, 'supermercado') === 0) revisar.push('No cargó gasto de supermercado.');
+    else if (g(V, 'supermercado') < canastaHogar && comida >= minimoComida) revisar.push('Supermercado: ' + pesos(g(V, 'supermercado')) + ' por mes para un hogar de ' + personas + (personas === 1 ? ' persona' : ' personas') +
+      ', por debajo de la canasta básica alimentaria (' + pesos(canastaHogar) + ', ' + CBA_PERIODO + '). ¿Incluye todo el rubro alimentos (carnicería, verdulería, pollería, pescadería, congelados, almacén) o solo el súper? ¿Tiene sentido para su nivel de ingresos?');
     else if (comida < minimoComida) revisar.push('Gasta ' + pesos(comida) + ' por mes en comida para un hogar de ' + personas + (personas === 1 ? ' persona' : ' personas') +
       ': está por debajo de la canasta básica alimentaria del INDEC (' + pesos(minimoComida) + ', ' + CBA_PERIODO + '). Puede faltar cargar algo o estar subestimado.');
     var servFaltan = ['luz', 'gas', 'agua', 'internet', 'celular'].filter(function (k) { return g(F, k) === 0; });
     if (servFaltan.length >= 3) revisar.push('Faltan varios servicios (' + servFaltan.map(function (k) { return nombreDe(FIJOS, k).toLowerCase(); }).join(', ') + '). ¿Están incluidos en el alquiler o las expensas, o no los cargó?');
     else if (servFaltan.indexOf('celular') >= 0) revisar.push('No cargó gasto de celular.');
+    if (g(F, 'agua') > 0 && g(F, 'agua') < REF.agua * 0.4) revisar.push('Agua: ' + pesos(g(F, 'agua')) + ' por mes parece poco (la factura promedio de AySA ronda ' + pesos(REF.agua) + ' por mes). ¿La factura es bimestral, la paga otra persona o está incluida en las expensas?');
+    if (g(F, 'celular') > REF.celularMax) revisar.push('Celular: ' + pesos(g(F, 'celular')) + ' por mes. Un plan de 15 a 30 GB en las principales compañías cuesta entre ' + pesos(REF.celularMin) + ' y ' + pesos(REF.celularMax) + ' por línea. ¿Cuántas líneas son y qué plan tiene? Si es una sola, se puede comparar y bajar.');
     var vivienda = sumaK(F, ['alquiler', 'expensas']);
     if (d.vivienda_tipo === 'alquilada' && g(F, 'alquiler') === 0) revisar.push('Dice que alquila, pero no cargó el alquiler.');
     else if (!d.vivienda_tipo && vivienda === 0) revisar.push('No cargó alquiler ni expensas: confirmar si vive en una vivienda propia o familiar.');
@@ -367,7 +421,7 @@
       if (!gastosAuto.seguro_auto) faltan.push('seguro');
       if (!gastosAuto.patente) faltan.push('patente');
       if (!gastosAuto.nafta) faltan.push('nafta');
-      if (faltan.length) revisar.push('Dice que tiene ' + (d.vehiculo === 'moto' ? 'moto' : 'auto') + ', pero no cargó ' + faltan.join(', ') + '.');
+      if (faltan.length) revisar.push('Tiene ' + (d.vehiculo === 'moto' ? 'moto' : 'auto') + ', pero cargó en cero: ' + faltan.join(', ') + '. ¿No lo paga (por ejemplo, la patente la paga otro o está exento) o se olvidó de cargarlo?');
     } else if (d.vehiculo === 'no' && algoAuto) revisar.push('Dice que no tiene vehículo, pero cargó gastos de auto.');
     else if (!d.vehiculo && algoAuto && (!gastosAuto.seguro_auto || !gastosAuto.patente)) revisar.push('Cargó gastos de auto, pero falta ' + (!gastosAuto.seguro_auto ? 'el seguro' : 'la patente') + '.');
     var hijos = (Number(d.personas_a_cargo) || 0) > 0 || d.convivencia === 'En pareja con hijos';
@@ -379,11 +433,15 @@
     if (deudas.tarjeta === 'pago_parcial' && !g(deudas, 'tarjeta_saldo')) revisar.push('Arrastra saldo de tarjeta, pero no cargó cuánto.');
     var cuotasPrest = g(F, 'cuota_prestamo') + g(F, 'cuota_auto');
     if (g(deudas, 'prestamo_saldo') > 0 && cuotasPrest === 0) revisar.push('Tiene saldo de préstamos, pero no cargó ninguna cuota.');
-    if (cuotasPrest > 0 && !g(deudas, 'prestamo_saldo')) revisar.push('Paga cuotas de préstamos, pero no cargó cuánto debe en total.');
     if (c.ahorros === 0 && d.ahorro_rinde === 'si') revisar.push('Dice que sus ahorros rinden, pero cargó ahorros en cero.');
     if (c.tasa !== null && c.tasa > 0.6) revisar.push('Le queda más del 60% de sus ingresos: es posible que falten gastos por cargar.');
     if (c.ingresos > 0 && c.variables < c.ingresos * 0.10) revisar.push('Los gastos variables son menos del 10% de sus ingresos (' + pesos(c.variables) + '): suelen subestimarse.');
     if (d.ingreso_tipo === 'variable') revisar.push('Sus ingresos son variables: confirmar que cargó un promedio y no un mes bueno.');
+    [['cuota_auto', 'Cuota del auto'], ['cuota_prestamo', 'Cuota del préstamo personal']].forEach(function (x) {
+      var v = g(F, x[0]);
+      if (v > 0) revisar.push(x[1] + ': ' + pesos(v) + ' por mes' + (c.ingresos > 0 ? ' (' + pct(v / c.ingresos) + ' de sus ingresos)' : '') + '. ¿Hasta cuándo la paga' + (!g(deudas, 'prestamo_saldo') ? ' y cuánto debe en total' : '') + '? Cuando termine, libera esa plata: conviene decidir desde ahora a qué objetivo la destina.');
+    });
+    if (g(F, 'psicologo') === 0) revisar.push('No cargó psicólogo ni terapia. ¿No hace, o lo paga y no lo cargó?');
     objetivos.forEach(function (o) {
       if (o.meses !== null && o.meses <= 0) revisar.push('El objetivo "' + o.que + '" tiene una fecha que ya pasó.');
       if (!o.monto) revisar.push('El objetivo "' + o.que + '" no tiene monto.');
@@ -398,28 +456,63 @@
     var OPCIONALES = ['comidas_afuera', 'delivery', 'uber', 'indumentaria', 'peluqueria', 'compras_impulsivas', 'salidas', 'deportes', 'viajes', 'regalos', 'hormiga'];
     var opc = ranking(OPCIONALES.reduce(function (o, k) { if (V[k]) o[k] = V[k]; return o; }, {}), VARIABLES, dl);
     var opcTotal = opc.reduce(function (t, x) { return t + x.v; }, 0);
-    if (c.ingresos > 0 && opcTotal > 0 && (c.variables / c.ingresos > 0.30 || opcTotal / c.ingresos > 0.15)) mejoras.push('Los gastos opcionales suman ' + pesos(opcTotal) + ' por mes (' + pct(opcTotal / c.ingresos) + ' de sus ingresos). Los más grandes: ' + opc.slice(0, 3).map(function (x) { return x.t.toLowerCase() + ' (' + pesos(x.v) + ')'; }).join(', ') + '. Conviene ponerles un presupuesto mensual.');
+    // La variable de ajuste más grande suele estar en ropa, compras impulsivas, delivery y comidas afuera: se arma un presupuesto para eso.
+    var NUCLEO = ['indumentaria', 'compras_impulsivas', 'delivery', 'comidas_afuera'];
+    var nucleo = ranking(NUCLEO.reduce(function (o, k) { if (V[k]) o[k] = V[k]; return o; }, {}), VARIABLES, dl);
+    var nucleoTotal = nucleo.reduce(function (t, x) { return t + x.v; }, 0);
+    var hayNucleo = c.ingresos > 0 && nucleoTotal / c.ingresos >= 0.05;
+    if (hayNucleo) mejoras.push('La variable de ajuste más grande: ' + nucleo.map(function (x) { return x.t.toLowerCase() + ' (' + pesos(x.v) + ')'; }).join(', ').replace(/, ([^,]*)$/, ' y $1') +
+      ' suman ' + pesos(nucleoTotal) + ' por mes (' + pct(nucleoTotal / c.ingresos) + ' de sus ingresos). Armar un presupuesto mensual para estos rubros.');
+    else if (c.ingresos > 0 && opcTotal > 0 && (c.variables / c.ingresos > 0.30 || opcTotal / c.ingresos > 0.15)) mejoras.push('Los gastos opcionales suman ' + pesos(opcTotal) + ' por mes (' + pct(opcTotal / c.ingresos) + ' de sus ingresos). Los más grandes: ' + opc.slice(0, 3).map(function (x) { return x.t.toLowerCase() + ' (' + pesos(x.v) + ')'; }).join(', ') + '. Conviene ponerles un presupuesto mensual.');
     if (objetivoFondo > 0 && c.ahorros < objetivoFondo) {
       var falta = objetivoFondo - c.ahorros;
-      mejoras.push('Para completar un fondo de emergencia de ' + mesesMeta + ' meses le faltan ' + pesos(falta) + (c.ahorro > 0 ? ': con lo que le queda hoy, lo logra en unos ' + Math.ceil(falta / c.ahorro) + ' meses.' : '.'));
+      mejoras.push('Para completar un fondo de emergencia de ' + mesesMeta + ' meses le faltan ' + pesos(falta) + (c.ahorro > 0 ? ': con lo que le queda hoy, lo logra en ' + (Math.ceil(falta / c.ahorro) === 1 ? 'un mes' : 'unos ' + Math.ceil(falta / c.ahorro) + ' meses') + '.' : '.'));
     }
     var afuera = sumaK(V, ['comidas_afuera', 'delivery']);
-    if (comida > 0 && afuera / comida > 0.4) mejoras.push('El ' + pct(afuera / comida) + ' de lo que gasta en comida es delivery o comidas afuera (' + pesos(afuera) + ' por mes).');
+    if (!hayNucleo && comida > 0 && afuera / comida > 0.4) mejoras.push('El ' + pct(afuera / comida) + ' de lo que gasta en comida es delivery o comidas afuera (' + pesos(afuera) + ' por mes).');
     var subsKeys = ['netflix', 'hbo', 'prime', 'disney', 'appletv', 'paramount', 'spotify', 'youtube', 'chatgpt', 'claude', 'nube', 'linkedin', 'diarios', 'delivery_plus', 'otras_suscripciones'];
     var subs = subsKeys.filter(function (k) { return g(F, k) > 0; });
     var subsTotal = sumaK(F, subsKeys);
     if (subs.length >= 4 || (c.ingresos > 0 && subsTotal / c.ingresos > 0.03)) mejoras.push('Paga ' + subs.length + ' suscripciones por ' + pesos(subsTotal) + ' al mes (' + pesos(subsTotal * 12) + ' al año): revisar cuáles usa de verdad.');
+    // Servicios que se cobran en dólares: pagados con tarjeta en pesos llevan la percepción del 30%; con dólares propios no.
+    var subsUSD = ['netflix', 'youtube', 'appletv', 'chatgpt', 'claude', 'nube', 'linkedin'].filter(function (k) { return g(F, k) > 0; });
+    var subsUSDTotal = sumaK(F, subsUSD);
+    if (subsUSDTotal > 0) {
+      var ahorroSubs = subsUSDTotal * REF.ahorroDolaresPropios;
+      mejoras.push('Suscripciones que se cobran en dólares (' + subsUSD.map(function (k) { return nombreDe(FIJOS, k); }).join(', ') + '): ' + pesos(subsUSDTotal) + ' por mes. Preguntar con qué tarjeta las paga: si es en pesos, llevan la percepción del 30% a cuenta de Ganancias. Pagándolas con dólares propios (cuenta o tarjeta en dólares) ahorraría cerca de ' + pesos(ahorroSubs) + ' por mes (' + pesos(ahorroSubs * 12) + ' al año).');
+    }
     var impulso = sumaK(V, ['compras_impulsivas', 'hormiga']);
-    if (c.variables > 0 && impulso / c.variables > 0.10) mejoras.push('Compras impulsivas y gastos hormiga: ' + pesos(impulso) + ' por mes (' + pct(impulso / c.variables) + ' de los variables).');
+    if (!hayNucleo && c.variables > 0 && impulso / c.variables > 0.10) mejoras.push('Compras impulsivas y gastos hormiga: ' + pesos(impulso) + ' por mes (' + pct(impulso / c.variables) + ' de los variables).');
     if (c.ahorros > 0 && (d.ahorro_rinde === 'no' || d.ahorro_rinde === 'no_se')) mejoras.push('Tiene ' + pesos(c.ahorros) + ' ahorrados que ' + (d.ahorro_rinde === 'no' ? 'no generan rendimiento' : 'no sabe si rinden') + ': buen tema para el módulo educativo de primeros pasos.');
     var usdGastos = 0, usdIngresos = 0;
     [F, V].forEach(function (o) { Object.keys(o).forEach(function (k) { if (o[k] && o[k].c === 'USD') usdGastos += aPesos(o[k], dl); }); });
     Object.keys(d.ingresos || {}).forEach(function (k) { var x = d.ingresos[k]; if (x && x.c === 'USD') usdIngresos += aPesos(x, dl); });
     if (usdGastos > 0 && usdIngresos < usdGastos) mejoras.push('Tiene ' + pesos(usdGastos) + ' de gastos en dólares y ' + (usdIngresos ? 'menos ingresos en dólares' : 'todos sus ingresos en pesos') + ': si sube el dólar, sus gastos suben. Conviene armar una reserva en dólares para cubrirlos.');
-    var conPlan = objetivos.filter(function (o) { return o.porMes; });
-    var necesitaTotal = conPlan.reduce(function (t, o) { return t + o.porMes; }, 0);
-    if (conPlan.length === 1 && !conPlan[0].alcanza) mejoras.push('Para "' + conPlan[0].que + '" necesita ' + pesos(conPlan[0].porMes) + ' por mes y hoy le quedan ' + pesos(Math.max(0, c.ahorro)) + ': revisar el plazo o el monto.');
-    else if (conPlan.length > 1 && necesitaTotal > c.ahorro) mejoras.push('Sus objetivos juntos necesitan ' + pesos(necesitaTotal) + ' por mes y hoy le quedan ' + pesos(Math.max(0, c.ahorro)) + ': hay que priorizar cuál va primero o estirar los plazos.');
+    // Objetivos: plan en secuencia (el mismo cálculo que el gráfico de Mi Cala)
+    var ordenados = objetivosOrdenados(d);
+    if (ordenados.length) {
+      var baseP = { ahorroMensual: c.ahorro, ahorros: c.ahorros, dolar: dl };
+      var plan = planObjetivos(ordenados, baseP, 1);
+      var mesTxtP = function (n) { var f = new Date(); f.setDate(1); f.setMonth(f.getMonth() + n); return MESES[f.getMonth()] + ' ' + f.getFullYear(); };
+      var usd = function (v) { return 'US$ ' + Math.round(v).toLocaleString('es-AR'); };
+      var partes = plan.metas.map(function (g, k) {
+        var hi = plan.hitos[k];
+        if (!hi) return '"' + g.o.que + '" no llega en 10 años';
+        var t = '"' + g.o.que + '" en ' + mesTxtP(hi.mes);
+        if (g.plazo != null && g.plazo > 0) t += hi.mes <= g.plazo ? ' (a tiempo)' : ' (' + (hi.mes - g.plazo) + (hi.mes - g.plazo === 1 ? ' mes' : ' meses') + ' después de su fecha)';
+        return t;
+      });
+      var tardes = plan.metas.map(function (g, k) { return { g: g, k: k, hi: plan.hitos[k] }; }).filter(function (x) { return x.g.plazo != null && x.g.plazo > 0 && (!x.hi || x.hi.mes > x.g.plazo); });
+      if (c.ahorro > 0 && (tardes.length || !plan.completo)) {
+        var txtP = (ordenados.length > 1 ? 'Objetivos en orden de fecha, uno detrás del otro: ' : 'Objetivo: ') + partes.join('; ') + '.';
+        if (tardes.length) {
+          var x = tardes[0], bajo = plan.mensual, alto = plan.mensual * 4 + x.g.meta, n = 0;
+          while (n++ < 30) { var mid = (bajo + alto) / 2, pr = planObjetivos(ordenados, { ahorroMensual: mid * dl, ahorros: c.ahorros, dolar: dl }, 1).hitos[x.k]; if (pr && pr.mes <= x.g.plazo) alto = mid; else bajo = mid; }
+          txtP += ' Para llegar a tiempo a "' + x.g.o.que + '" necesita ahorrar unos ' + usd(alto) + ' por mes (hoy ' + usd(plan.mensual) + ')' + (x.k > 0 ? ', porque lo anterior se usa antes' : '') + '.';
+        }
+        mejoras.push(txtP);
+      }
+    }
 
     // --- Conclusión ---
     var nombre = '';
@@ -463,6 +556,7 @@
     INGRESOS: INGRESOS, FIJOS: FIJOS, VARIABLES: VARIABLES, DOLAR_POR_DEFECTO: DOLAR_POR_DEFECTO,
     calcular: calcular, render: render, dolarHoy: dolarHoy, pesos: pesos, pct: pct,
     analizar: analizar, fechaTexto: fechaTexto, mesesHasta: mesesHasta, MESES: MESES,
-    indiceCala: indiceCala, renderIndice: renderIndice, CBA_ADULTO: CBA_ADULTO, CBA_PERIODO: CBA_PERIODO
+    indiceCala: indiceCala, renderIndice: renderIndice, CBA_ADULTO: CBA_ADULTO, CBA_PERIODO: CBA_PERIODO, REF: REF,
+    planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, PLAN: { MAX_MESES: MAX_MESES, TASA_ANUAL: TASA_ANUAL }
   };
 })();
