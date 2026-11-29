@@ -514,10 +514,58 @@
     dibujar();
   }
 
+
+  // ---------- Consejo del mes: según el pilar más flojo del Índice, rota cada mes ----------
+  var CONSEJOS = {
+    ahorro: [
+      { t: 'Ahorrá primero, gastá después', b: 'El día que cobrás, pasá a otra cuenta el monto que querés ahorrar. Si esperás a fin de mes para ver qué sobra, casi nunca sobra.', h: '/herramientas/regla-50-30-20/', hl: 'Calculá tu 50/30/20' },
+      { t: 'Empezá con un porcentaje chico', b: 'Si hoy no ahorrás nada, arrancá con el 5% de lo que cobrás. Cuando te acostumbres, subilo de a poco hasta llegar al 20%.', h: '/herramientas/regla-50-30-20/', hl: 'Calculá tu 50/30/20' },
+      { t: 'Cada aumento, una parte al ahorro', b: 'Cuando te aumenten el sueldo, destiná la mitad del aumento al ahorro antes de acostumbrarte a gastarlo.', h: '/herramientas/cuanto-tardo/', hl: 'Calculá cuánto tardás en juntar' }
+    ],
+    gastos: [
+      { t: 'Revisá tus suscripciones', b: 'Mirá el resumen de la tarjeta y anotá cada débito automático. Las plataformas y apps que no usás en el último mes son plata que se va sola.', h: '/herramientas/regla-50-30-20/', hl: 'Mirá cómo repartís tu ingreso' },
+      { t: 'Ponele un tope a los gastos opcionales', b: 'Delivery, salidas, ropa: no hace falta dejarlos, sino decidir cuánto querés gastar por mes en cada uno y respetarlo.', h: '/herramientas/regla-50-30-20/', hl: 'Mirá cómo repartís tu ingreso' },
+      { t: 'Antes de comprar en cuotas, hacé la cuenta', b: 'Sumá todas las cuotas que ya pagás: son un gasto fijo más. Y compará contra el precio de contado con descuento.', h: '/herramientas/cuotas-o-contado/', hl: 'Calculá cuotas o contado' }
+    ],
+    patrimonio: [
+      { t: 'Armá tu fondo de emergencia', b: 'Es el primer objetivo de todos: tener entre 3 y 6 meses de gastos a mano para un imprevisto, separado de la plata del día a día.', h: '/herramientas/fondo-de-emergencia/', hl: 'Calculá tu fondo de emergencia' },
+      { t: 'Separá el fondo del resto', b: 'Tené el fondo de emergencia en una cuenta distinta a la que usás para gastar. Lo que no ves, no lo gastás sin querer.', h: '/herramientas/fondo-de-emergencia/', hl: 'Calculá tu fondo de emergencia' },
+      { t: 'Si lo usás, volvé a llenarlo', b: 'Después de un imprevisto, la prioridad es reconstruir el fondo antes de avanzar con otros objetivos.', h: '/herramientas/fondo-de-emergencia/', hl: 'Calculá tu fondo de emergencia' }
+    ],
+    objetivo: [
+      { t: 'Ponele monto y fecha a tu objetivo', b: '“Ahorrar para un viaje” es un deseo; “US$ 2.000 para julio” es un plan. Con monto y fecha sabés cuánto apartar por mes.', h: '/herramientas/cuanto-tardo/', hl: 'Calculá cuánto tardás' },
+      { t: 'Priorizá tus objetivos', b: 'Si tenés varios, ordenalos. Repartir el ahorro entre todos hace que tardes más en cada uno.', h: '/herramientas/cuanto-tardo/', hl: 'Calculá cuánto tardás' },
+      { t: 'Si no llegás, ajustá: no abandones', b: 'Si un mes ahorrás menos, estirá un poco la fecha o bajá el monto, pero seguí. Lo que cuenta es la constancia.', h: '/herramientas/cuanto-tardo/', hl: 'Calculá cuánto tardás' }
+    ],
+    bien: [
+      { t: 'Revisá tu plan una vez por mes', b: 'Vas muy bien. Hacé tu cierre todos los meses: así detectás a tiempo si algo se desvía.', h: '/mi-cala/cierre/', hl: 'Hacer mi cierre' },
+      { t: 'Pensá en tu próximo objetivo', b: 'Con el orden y el fondo armados, es buen momento para planificar el siguiente objetivo con monto y fecha.', h: '/herramientas/cuanto-tardo/', hl: 'Calculá cuánto tardás' },
+      { t: 'Aprendé antes de dar el próximo paso', b: 'Cuando tengas todo en orden, el paso siguiente es entender cómo cuidar tu ahorro de la inflación. Charlalo con nosotros en tu próximo encuentro.', h: '/mi-cala/', hl: 'Ir a Mi Cala' }
+    ]
+  };
+  function consejoDelMes(diag, cierres, hoy) {
+    var ultimo = (cierres || []).slice().sort(function (a, b) { return a.periodo < b.periodo ? -1 : 1; }).pop() || null;
+    var ix = D.indiceCala(combinar(diag, ultimo));
+    var conPuntos = ix.pilares.filter(function (p) { return p.puntos !== null; });
+    var flojo = conPuntos.sort(function (a, b) { return a.puntos - b.puntos; })[0];
+    var clave = !flojo || flojo.puntos >= 80 ? 'bien' : flojo.k;
+    var f = hoy || new Date(), n = f.getFullYear() * 12 + f.getMonth();
+    var lista = CONSEJOS[clave] || CONSEJOS.bien;
+    return Object.assign({ pilar: clave === 'bien' ? null : flojo.nombre, mes: MESES[f.getMonth()] }, lista[n % lista.length]);
+  }
+  function renderConsejo(cont, diag, cierres) {
+    var c = consejoDelMes(diag, cierres);
+    cont.innerHTML = '<div class="eyebrow" style="margin-bottom:6px">Tu consejo de ' + c.mes + '</div>' +
+      '<h2 style="margin-bottom:8px">' + ESC(c.t) + '</h2>' +
+      (c.pilar ? '<p class="muted" style="font-size:13.5px;margin-bottom:10px">Lo elegimos porque “' + ESC(c.pilar) + '” es hoy el pilar más bajo de tu Índice CALA.</p>' : '') +
+      '<p style="max-width:62ch;margin-bottom:16px">' + ESC(c.b) + '</p>' +
+      '<a class="textlink" href="' + c.h + '">' + ESC(c.hl) + '</a>';
+  }
+
   window.calaEvo = {
     VERSION_INDICE: VERSION_INDICE, GRUPOS_FIJOS: GRUPOS_FIJOS, GRUPOS_VARIABLES: GRUPOS_VARIABLES,
     periodoDe: periodoDe, sumarMeses: sumarMeses, mesAnterior: mesAnterior, periodoTexto: periodoTexto, periodoCorto: periodoCorto,
     precarga: precarga, aCierre: aCierre, combinar: combinar, fotoIndice: fotoIndice, serie: serie, logros: logros,
-    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, proyectar: proyectar, baseProyeccion: baseProyeccion, renderProyeccion: renderProyeccion, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
+    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, proyectar: proyectar, baseProyeccion: baseProyeccion, renderProyeccion: renderProyeccion, consejoDelMes: consejoDelMes, renderConsejo: renderConsejo, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
   };
 })();

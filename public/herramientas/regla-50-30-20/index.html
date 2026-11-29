@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora regla 50/30/20 · Cala</title>
+<meta name="description" content="Cargá tu sueldo y mirá cuánto deberías destinar a gastos fijos, a gustos y a ahorro según la regla 50/30/20, y cómo estás hoy.">
+<link rel="stylesheet" href="/assets/cala.css">
+<link rel="stylesheet" href="/assets/cala-herramientas.css">
+</head>
+<body>
+<nav class="app-nav"><div class="in">
+  <a href="/" class="brand">cala<span class="dot">.</span></a>
+  <div class="links">
+    <a href="/dolar/" class="opt-hide">Dólar hoy</a>
+    <a href="/economia/" class="opt-hide">Economía del día</a>
+    <a href="/herramientas/" style="opacity:1;font-weight:700">Herramientas</a>
+    <a href="/ingresar/">Ingresar</a>
+  </div>
+</div></nav>
+<main class="app">
+  <div class="migas"><a href="/herramientas/">Herramientas</a> · Regla 50/30/20</div>
+  <div class="eyebrow">Calculadora</div>
+  <h1>Regla 50/30/20</h1>
+  <p class="muted" style="margin-top:10px;max-width:64ch">Una guía simple para repartir lo que ganás: <b>50%</b> para lo necesario, <b>30%</b> para gustos y <b>20%</b> para ahorrar. Cargá tu ingreso y, si querés, lo que gastás hoy.</p>
+  <div class="tool">
+    <div class="panel">
+      <div class="field"><label for="ing">Ingreso neto por mes (lo que cobrás en mano)</label><div class="money"><span>$</span><input type="text" id="ing" data-monto placeholder="1.500.000"></div></div>
+      <p class="label" style="margin:18px 0 6px">Opcional: cómo lo gastás hoy</p>
+      <div class="field"><label for="nec">Necesidades</label><div class="money"><span>$</span><input type="text" id="nec" data-monto placeholder="0"></div><div class="hint">Alquiler, servicios, súper, transporte, salud, cuotas, colegio.</div></div>
+      <div class="field"><label for="gus">Gustos</label><div class="money"><span>$</span><input type="text" id="gus" data-monto placeholder="0"></div><div class="hint">Salidas, delivery, ropa, suscripciones, viajes, hobbies.</div></div>
+    </div>
+    <div class="panel res" id="res"><p class="muted">Cargá tu ingreso para ver el reparto.</p></div>
+  </div>
+  <div class="panel guia">
+    <h2>Cómo usar la regla</h2>
+    <ul>
+      <li><b>Es una guía, no una ley.</b> Con alquiler alto o hijos chicos, las necesidades pueden pasar el 50%. Lo importante es que el ahorro no quede en cero.</li>
+      <li><b>Ahorrá primero.</b> Apartá el 20% apenas cobrás, no lo que sobra a fin de mes: casi nunca sobra.</li>
+      <li><b>Los gustos no son el enemigo.</b> Tener un presupuesto para disfrutar evita sentir que ahorrar es un castigo. Lo que conviene revisar son los gastos hormiga que no elegís.</li>
+      <li><b>Si las necesidades se pasan, mirá los fijos.</b> Suscripciones que no usás, planes de celular o seguros que se pueden renegociar suelen liberar plata sin tocar la comida.</li>
+    </ul>
+  </div>
+  <div class="cta-box">
+    <div>
+      <h2>¿Querés ver tu foto completa?</h2>
+      <p>Esta cuenta es una parte. En el diagnóstico gratuito cargás tus ingresos, gastos y ahorros y te damos tu Índice CALA, tus puntos de mejora y cuándo llegás a tus objetivos.</p>
+    </div>
+    <a href="/registro/" class="btn">Hacer mi diagnóstico gratis</a>
+  </div>
+</main>
+<script src="/assets/cala-herramientas.js"></script>
+<script>
+(function () {
+  var T = window.calaTools, $ = function (id) { return document.getElementById(id); };
+  T.activarMontos();
+  function calc() {
+    var ing = T.val('ing'), nec = T.val('nec'), gus = T.val('gus'), res = $('res');
+    if (!ing) { res.innerHTML = '<p class="muted">Cargá tu ingreso para ver el reparto.</p>'; return; }
+    var hay = nec > 0 || gus > 0, aho = ing - nec - gus;
+    var h = '<div class="eyebrow" style="margin:0">Así se repartiría</div>' +
+      T.barras([
+        { t: 'Necesidades (50%)', v: ing * 0.5, c: '#2C66B5', ref: hay ? nec : null, refT: 'hoy', s: hay ? 'La rayita marca hoy: ' + T.plata(nec) + ' (' + T.pct(nec / ing, 0) + ')' : '' },
+        { t: 'Gustos (30%)', v: ing * 0.3, c: '#C46E36', ref: hay ? gus : null, refT: 'hoy', s: hay ? 'La rayita marca hoy: ' + T.plata(gus) + ' (' + T.pct(gus / ing, 0) + ')' : '' },
+        { t: 'Ahorro (20%)', v: ing * 0.2, c: '#119B7F', ref: hay ? Math.max(0, aho) : null, refT: 'hoy', s: hay ? 'La rayita marca hoy: ' + T.plata(Math.max(0, aho)) + ' (' + T.pct(Math.max(0, aho) / ing, 0) + ')' : '' }
+      ], { fmt: function (x) { return T.plata(x); } });
+    if (hay) {
+      var msgs = [];
+      if (aho < 0) msgs.push('<span class="veredicto mal">Gastás más de lo que ganás</span><p class="frase" style="margin-top:8px">Te faltan ' + T.plata(-aho) + ' por mes. El primer paso es ordenar los gastos para que no haga falta endeudarse.</p>');
+      else if (aho / ing >= 0.2) msgs.push('<span class="veredicto bien">Estás ahorrando el ' + T.pct(aho / ing, 0) + '</span><p class="frase" style="margin-top:8px">Estás en lo recomendado o mejor. El paso siguiente es darle un destino a ese ahorro: fondo de emergencia y objetivos.</p>');
+      else msgs.push('<span class="veredicto neutro">Ahorrás el ' + T.pct(aho / ing, 0) + '</span><p class="frase" style="margin-top:8px">Para llegar al 20% te faltan ' + T.plata(ing * 0.2 - aho) + ' por mes. ' + (gus / ing > 0.3 ? 'Los gustos están por encima del 30%: ahí suele haber margen.' : nec / ing > 0.5 ? 'Las necesidades pasan el 50%: revisá los gastos fijos.' : '') + '</p>');
+      h = msgs.join('') + h;
+    }
+    res.innerHTML = h;
+  }
+  document.querySelectorAll('input').forEach(function (el) { el.addEventListener('input', calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
