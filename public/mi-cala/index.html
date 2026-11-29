@@ -13,6 +13,7 @@
   <div class="links">
     <a href="/panel/" id="link-panel" class="hidden">Panel del asesor</a>
     <a href="/mi-cala/">Mi Cala</a>
+    <a href="/economia/">Economía del día</a>
     <a href="#mis-datos" class="opt-hide">Mis datos</a>
     <button type="button" id="salir">Salir</button>
   </div>
@@ -109,6 +110,11 @@
 (async function () {
   var s = await cala.exigirSesion();
   if (!s) return;
+  // Si se registró desde otra página (p. ej. las noticias) y confirmó el mail, lo llevamos ahí
+  try {
+    var volver = localStorage.getItem('cala_volver');
+    if (volver) { localStorage.removeItem('cala_volver'); if (/^\/[a-z0-9\-\/]*$/i.test(volver) && volver !== '/mi-cala/') { window.location.replace(volver); return; } }
+  } catch (e) {}
   document.getElementById('salir').addEventListener('click', cala.salir);
   cala.sb.rpc('soy_asesor').then(function (r) { if (r.data === true) document.getElementById('link-panel').classList.remove('hidden'); });
 

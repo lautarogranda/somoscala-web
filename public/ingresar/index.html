@@ -44,6 +44,8 @@
 (async function () {
   var msg = document.getElementById('msg');
   if (await cala.sesion()) { window.location.replace(cala.destinoSeguro()); return; }
+  var aRegistro = document.querySelector('a[href="/registro/"]');
+  if (aRegistro && cala.destinoSeguro() !== '/mi-cala/') aRegistro.href = '/registro/?volver=' + encodeURIComponent(cala.destinoSeguro());
 
   var params = new URLSearchParams(window.location.search);
   if (params.get('clave') === 'ok') cala.mostrar(msg, 'ok', 'Listo, ya actualizaste tu contraseña. Ingresá con la nueva.');

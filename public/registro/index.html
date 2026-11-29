@@ -58,7 +58,12 @@
 <script>
 (async function () {
   var msg = document.getElementById('msg');
-  if (await cala.sesion()) { window.location.replace('/mi-cala/'); return; }
+  var destino = cala.destinoSeguro();
+  if (await cala.sesion()) { window.location.replace(destino); return; }
+  // Si vino desde otra página (p. ej. las noticias), lo recordamos para llevarlo ahí después de confirmar el mail
+  if (destino !== '/mi-cala/') { try { localStorage.setItem('cala_volver', destino); } catch (e) {} }
+  var aIngresar = document.querySelector('a[href="/ingresar/"]');
+  if (aIngresar && destino !== '/mi-cala/') aIngresar.href = '/ingresar/?volver=' + encodeURIComponent(destino);
 
   if (cala.GOOGLE_HABILITADO) {
     document.getElementById('google-box').classList.remove('hidden');
@@ -93,7 +98,7 @@
     if (r.error) { cala.ocupado(btn, false); cala.mostrar(msg, 'error', cala.traducirError(r.error)); return; }
 
     // Si la confirmación por mail está desactivada, ya hay sesión: entramos directo
-    if (r.data && r.data.session) { window.location.href = '/mi-cala/'; return; }
+    if (r.data && r.data.session) { try { localStorage.removeItem('cala_volver'); } catch (e) {} window.location.href = destino; return; }
 
     document.getElementById('email-ok').textContent = email;
     document.getElementById('card-form').classList.add('hidden');
