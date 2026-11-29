@@ -112,7 +112,7 @@
 
   // ---------- Titulares ----------
   function titulares(n) {
-    return rest('titulares?select=fuente,titulo,link,publicado_at&order=publicado_at.desc&limit=' + (n || 30));
+    return rest('titulares?select=fuente,titulo,link,imagen,tema,publicado_at&or=(tema.is.null,tema.neq.politica)&order=publicado_at.desc&limit=' + (n || 30));
   }
   function renderTitulares(cont, lista) {
     asegurarEstilos();
