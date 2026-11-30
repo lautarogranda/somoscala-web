@@ -14,7 +14,9 @@
       ['uala', 'Ualá'], ['personalpay', 'Personal Pay'], ['appypf', 'App YPF'], ['shellbox', 'Shell Box'], ['appon', 'App ON (Axion)']
     ] },
     { g: 'Tarjetas y otros', items: [
-      ['visa', 'Visa'], ['mastercard', 'Mastercard'], ['jubilado', 'Soy jubilado/a o pensionado/a de ANSES']
+      ['visa', 'Visa'], ['mastercard', 'Mastercard'], ['carrefour', 'Tarjeta o Cuenta Carrefour'], ['tarjetacoto', 'Tarjeta Coto'],
+      ['cotoapp', 'SuperApp Coto'], ['clublanacion', 'Club La Nación'], ['ciudadania', 'Ciudadanía Porteña'],
+      ['jubilado', 'Soy jubilado/a o pensionado/a de ANSES']
     ] }
   ];
   var BANCOS = MEDIOS[0].items.map(function (x) { return x[0]; });
