@@ -132,15 +132,15 @@ details.fijos .cuerpo{padding:10px 18px 14px}
   <div class="datos">
     <div>Te quedó este mes<b id="r-ahorro">–</b></div>
     <div>Ahorro sobre ingresos<b id="r-tasa">–</b></div>
-    <div>Índice CALA estimado<b id="r-indice">–</b></div>
+    <div id="r-ix">Índice CALA estimado<b id="r-indice">–</b></div>
   </div>
   <button type="submit" form="form" class="btn" id="guardar">Guardar cierre</button>
 </div></div>
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
-<script src="/assets/cala-app.js"></script>
-<script src="/assets/cala-diagnostico.js"></script>
-<script src="/assets/cala-evolucion.js"></script>
+<script src="/assets/cala-app.js?v=20261129e"></script>
+<script src="/assets/cala-diagnostico.js?v=20261129e"></script>
+<script src="/assets/cala-evolucion.js?v=20261129e"></script>
 <script>
 (async function () {
   var s = await cala.exigirSesion();
@@ -155,6 +155,7 @@ details.fijos .cuerpo{padding:10px 18px 14px}
   ]);
   var diag = res[0].data, cierres = res[1].data || [];
   if (!diag || diag.estado !== 'completo') { location.replace('/mi-cala/'); return; }
+  cala.acceso().then(function (a) { if (!a.completo) $('r-ix').classList.add('hidden'); });
 
   // ---------- Período: mes anterior por defecto; se puede elegir el actual o hasta 3 meses atrás ----------
   var hoy = E.periodoDe(new Date());

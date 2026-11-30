@@ -106,7 +106,10 @@ Deno.serve(async (req: Request) => {
     const key = Deno.env.get("RESEND_API_KEY");
     if (!key) return Response.json({ omitido: "falta RESEND_API_KEY" });
     const from = Deno.env.get("AVISO_FROM") || "Cala <hola@somoscala.lat>";
-    const ids = [...porUsuario.keys()];
+    // Solo usuarios con plan (o asesores): las alertas son parte de los planes
+    const todos = [...porUsuario.keys()];
+    const { data: conAcceso } = todos.length ? await sb.rpc("usuarios_con_acceso", { p_ids: todos }) : { data: [] };
+    const ids = (conAcceso || []).map((x: any) => typeof x === "string" ? x : x.usuarios_con_acceso);
     if (!ids.length) return Response.json({ ok: true, fecha: h.fecha, enviados: 0 });
     const { data: perfiles } = await sb.from("perfiles").select("id,email,nombre").in("id", ids);
     const res: any[] = [];

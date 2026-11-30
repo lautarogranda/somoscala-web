@@ -148,17 +148,17 @@
       <div class="h" style="width:34%"></div><div class="b" style="width:80%"></div><div class="b" style="width:58%"></div>
     </div>
     <div class="gate-card"><div class="gate-in">
-      <div class="eyebrow">Gratis, con tu cuenta</div>
-      <h2>Creá tu cuenta y leé la economía del día</h2>
-      <p class="muted" style="font-size:15px">Solo te pedimos tu mail. No tiene costo y no te vamos a llenar la casilla.</p>
+      <div class="eyebrow">Incluido en los planes de Cala</div>
+      <h2>La economía del día, para clientes de Cala</h2>
+      <p class="muted" style="font-size:15px">Cargar tus ingresos y gastos es gratis. Esta sección se activa en tu cuenta cuando contratás cualquiera de nuestros planes.</p>
       <ul>
         <li>El resumen de Cala, con <b>cómo te afecta el bolsillo</b> en cada noticia.</li>
         <li>Los titulares de economía de los principales medios, ordenados por tema y actualizados solos.</li>
         <li>El archivo de días anteriores, para ver cómo vienen las cosas.</li>
       </ul>
       <div class="gate-acc">
-        <a class="btn" href="/registro/?volver=/economia/">Crear mi cuenta gratis</a>
-        <a class="textlink" href="/ingresar/?volver=/economia/">Ya tengo cuenta</a>
+        <a class="btn" href="/#planes">Ver los planes</a>
+        <a class="textlink" id="gate-2" href="/ingresar/?volver=/economia/">Ya tengo cuenta</a>
       </div>
     </div></div>
   </div>
@@ -192,7 +192,7 @@
 </main>
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
-<script src="/assets/cala-app.js"></script>
+<script src="/assets/cala-app.js?v=20261129e"></script>
 <script src="/assets/cala-mercado.js"></script>
 <script>
 (async function () {
@@ -208,9 +208,18 @@
     setInterval(function () { if (!document.hidden) cargarDol(); }, 5 * 60000);
     return;
   }
+  $('nav-cuenta').textContent = 'Mi Cala'; $('nav-cuenta').href = '/mi-cala/';
+  var acc = await cala.acceso();
+  if (!acc.completo) {
+    $('gate-2').textContent = 'Ya contraté: activar mi cuenta';
+    $('gate-2').href = cala.linkWhatsapp('¡Hola Cala! Ya contraté un plan y quiero que activen las secciones en mi cuenta.');
+    $('gate-2').target = '_blank';
+    $('gate').classList.remove('hidden');
+    setInterval(function () { if (!document.hidden) cargarDol(); }, 5 * 60000);
+    return;
+  }
   M.usarToken(s.access_token);
   $('contenido').classList.remove('hidden');
-  $('nav-cuenta').textContent = 'Mi Cala'; $('nav-cuenta').href = '/mi-cala/';
 
   var hoyAR = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
 

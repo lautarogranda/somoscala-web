@@ -114,7 +114,56 @@
     return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: url(destinoSeguro()) } });
   }
 
+  // ---------- Accesos por plan ----------
+  // Cargar ingresos y gastos (diagnóstico y cierres) es gratis. El resto de las secciones se activa cuando el
+  // administrador le asigna un plan al usuario desde el panel. Los asesores ven todo.
+  var PLANES = { esencial: 'Esencial', acompanamiento: 'Acompañamiento', hogar: 'Hogar' };
+  var accesoCache = null;
+  async function acceso() {
+    if (accesoCache) return accesoCache;
+    var s = await sesion();
+    if (!s) return { plan: null, asesor: false, completo: false };
+    var r = await Promise.all([sb.from('perfiles').select('plan').eq('id', s.user.id).maybeSingle(), sb.rpc('soy_asesor')]);
+    var plan = (r[0].data && r[0].data.plan) || null, asesor = r[1].data === true;
+    accesoCache = { plan: plan, planNombre: plan ? PLANES[plan] || plan : null, asesor: asesor, completo: !!plan || asesor };
+    return accesoCache;
+  }
+  var CANDADO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function estilosBloqueo() {
+    if (document.getElementById('bloq-css')) return;
+    var st = document.createElement('style'); st.id = 'bloq-css';
+    st.textContent = '.bloq{background:var(--fbfa);border:1px solid var(--linea);border-radius:22px;padding:32px;margin-top:24px}' +
+      '.bloq .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--bruma);color:var(--tinta);margin-bottom:14px}' +
+      '.bloq h2{margin-bottom:8px}.bloq p{max-width:60ch}.bloq .acc{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:20px}' +
+      '.bloq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.bloq-item{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:14px 16px}' +
+      '.bloq-item .ic{width:32px;height:32px;margin:0;flex:none}.bloq-item b{display:block;font-size:15px}.bloq-item span{font-size:13.5px;color:var(--muted);line-height:1.45}' +
+      '@media(max-width:720px){.bloq{padding:24px}.bloq-grid{grid-template-columns:1fr}}';
+    document.head.appendChild(st);
+  }
+  function accionesBloqueo() {
+    return '<div class="acc"><a href="/#planes" class="btn">Ver los planes</a>' +
+      '<a class="textlink" target="_blank" rel="noopener" href="' + linkWhatsapp('¡Hola Cala! Ya contraté un plan y quiero que activen las secciones en mi cuenta.') + '">Ya contraté: activar mi cuenta</a></div>';
+  }
+  // Una sección bloqueada (página entera o panel suelto)
+  function bloqueo(cont, titulo, descripcion) {
+    estilosBloqueo();
+    cont.innerHTML = '<section class="bloq"><div class="ic">' + CANDADO + '</div><div class="eyebrow" style="margin-bottom:8px">Incluido en los planes de Cala</div>' +
+      '<h2>' + esc(titulo) + '</h2><p>' + esc(descripcion) + '</p>' +
+      '<p class="muted" style="font-size:14px;margin-top:10px">Cargar tus ingresos y gastos es gratis. Esta sección se activa en tu cuenta cuando contratás cualquiera de nuestros planes.</p>' + accionesBloqueo() + '</section>';
+  }
+  // Varias secciones bloqueadas juntas, en grilla (para Mi Cala)
+  function bloqueoGrilla(cont, items) {
+    estilosBloqueo();
+    cont.innerHTML = '<section class="bloq"><div class="eyebrow" style="margin-bottom:8px">Incluido en los planes de Cala</div>' +
+      '<h2>Sumá un plan y convertí tus números en un plan de acción</h2>' +
+      '<p>Cargar tus ingresos y gastos es gratis. Con cualquiera de nuestros planes se activan estas secciones en tu cuenta:</p>' +
+      '<div class="bloq-grid">' + items.map(function (x) { return '<div class="bloq-item"><div class="ic">' + CANDADO + '</div><div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div></div>'; }).join('') + '</div>' +
+      accionesBloqueo() + '</section>';
+  }
+
   window.cala = {
+    PLANES: PLANES, acceso: acceso, bloqueo: bloqueo, bloqueoGrilla: bloqueoGrilla,
     sb: sb, GOOGLE_HABILITADO: GOOGLE_HABILITADO, traducirError: traducirError,
     mostrar: mostrar, ocultar: ocultar, ocupado: ocupado, url: url, destinoSeguro: destinoSeguro,
     sesion: sesion, exigirSesion: exigirSesion, salir: salir,

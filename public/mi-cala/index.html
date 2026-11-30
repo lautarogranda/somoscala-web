@@ -41,9 +41,15 @@
       <p style="opacity:.86;max-width:56ch;margin-bottom:20px">Cargá cómo te fue en el mes para ver tu evolución. Te dejamos los números del mes anterior: solo cambiás lo que se movió.</p>
       <a href="/mi-cala/cierre/" class="btn" id="cp-btn">Hacer mi cierre</a>
     </div>
-    <div class="panel" id="consejo"></div>
+    <div class="panel hidden" id="resumen-mes"></div>
+    <div class="panel hidden" id="mis-cierres">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2>Tus cierres del mes</h2><a href="/mi-cala/cierre/" class="textlink" style="font-size:14px">Cargar o editar un cierre</a></div>
+      <div id="mc-lista" style="margin-top:12px"></div>
+    </div>
+    <div id="bloqueado"></div>
+    <div class="panel solo-plan" id="consejo"></div>
     <div class="panel hidden" id="desc-hoy"></div>
-    <div class="panel" id="evolucion">
+    <div class="panel solo-plan" id="evolucion">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2>Tu evolución</h2><a href="/mi-cala/cierre/" class="textlink hidden" id="evo-cargar" style="font-size:14px">Cargar o editar un cierre</a></div>
       <div id="evo-vacio" class="hidden">
         <p style="max-width:60ch;margin:6px 0 18px">Tu diagnóstico es la foto de hoy. Cada mes hacés un cierre corto (ingresos, gastos, tarjeta y ahorros) y acá vas a ver cómo cambia tu Índice CALA, cuánto ahorrás y cómo crece tu fondo de emergencia.</p>
@@ -51,22 +57,22 @@
       </div>
       <div id="evo-cont" style="margin-top:10px"></div>
     </div>
-    <div class="panel" id="proyeccion">
+    <div class="panel solo-plan" id="proyeccion">
       <h2>¿Cuándo llegás a tus objetivos?</h2>
       <p class="muted" style="font-size:14px;margin:4px 0 6px">Elegí un escenario y mirá en qué mes cumplís cada objetivo si seguís ahorrando como hoy.</p>
       <div id="proy-cont"></div>
     </div>
-    <div class="panel">
+    <div class="panel solo-plan">
       <h2>Tu Índice CALA</h2>
       <p class="muted" style="font-size:14px;margin-bottom:22px">Un número de 0 a 100 que resume tu salud financiera a partir de cuatro pilares. Abajo te mostramos cómo llegamos a tu número.</p>
       <div id="panel-indice"></div>
     </div>
-    <div class="panel">
+    <div class="panel solo-plan">
       <h2 id="foto-titulo">Tu foto de hoy</h2>
       <p class="muted" style="font-size:14px;margin-bottom:20px" id="foto-sub">Una estimación con lo que cargaste. En la charla la repasamos juntos.</p>
       <div id="panel-foto" style="max-width:560px"></div>
     </div>
-    <div class="grid2">
+    <div class="grid2 solo-plan">
       <div class="panel">
         <h2>Tus ahorros</h2>
         <ul class="clean" id="s-ahorros"></ul>
@@ -105,9 +111,9 @@
 </main>
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
-<script src="/assets/cala-app.js"></script>
-<script src="/assets/cala-diagnostico.js"></script>
-<script src="/assets/cala-evolucion.js"></script>
+<script src="/assets/cala-app.js?v=20261129e"></script>
+<script src="/assets/cala-diagnostico.js?v=20261129e"></script>
+<script src="/assets/cala-evolucion.js?v=20261129e"></script>
 <script src="/assets/cala-descuentos.js?v=20261129d"></script>
 <script>
 (async function () {
@@ -126,11 +132,12 @@
     cala.sb.from('perfiles').select('nombre, apellido, telefono, recordatorios').eq('id', uid).maybeSingle(),
     cala.sb.from('diagnosticos').select('*').eq('user_id', uid).maybeSingle(),
     cala.sb.from('cierres').select('*').eq('user_id', uid).order('periodo', { ascending: true }),
-    cala.sb.from('ipc').select('periodo, indice')
+    cala.sb.from('ipc').select('periodo, indice'),
+    cala.acceso()
   ]);
   var perfil = res[0].data || {};
   var diag = res[1].data;
-  var cierres = res[2].data || [], ipc = res[3].data || [];
+  var cierres = res[2].data || [], ipc = res[3].data || [], acc = res[4];
   var E = window.calaEvo;
 
   document.getElementById('saludo').textContent = perfil.nombre ? 'Hola, ' + perfil.nombre + '.' : 'Hola.';
@@ -174,7 +181,26 @@
       document.getElementById('cp-btn').href = '/mi-cala/cierre/?periodo=' + anterior.slice(0, 7);
       document.getElementById('cp-btn').textContent = 'Cerrar ' + E.periodoTexto(anterior, false);
     }
+    if (!acc.completo) {
+      // Sin plan: solo carga de datos. Las demás secciones aparecen bloqueadas.
+      document.querySelectorAll('.solo-plan').forEach(function (x) { x.classList.add('hidden'); });
+      var mc = document.getElementById('mis-cierres'); mc.classList.remove('hidden');
+      document.getElementById('mc-lista').innerHTML = cierres.length
+        ? '<ul class="clean">' + cierres.slice().reverse().map(function (x) { return '<li style="display:flex;justify-content:space-between;gap:12px"><span>' + E.periodoTexto(x.periodo) + '</span><a class="textlink" style="font-size:13.5px" href="/mi-cala/cierre/?periodo=' + x.periodo.slice(0, 7) + '">Editar</a></li>'; }).join('') + '</ul>'
+        : '<p style="max-width:60ch;margin:0 0 16px">Cada mes cargás tus ingresos, tus gastos y tus ahorros en unos minutos. Te dejamos precargados los números del mes anterior.</p><a href="/mi-cala/cierre/" class="btn">Hacer mi primer cierre</a>';
+      cala.bloqueoGrilla(document.getElementById('bloqueado'), [
+        ['Tu mes en una página', 'Después de cada cierre: qué cambió, cómo venís contra tu plan y una acción para el mes que viene.'],
+        ['Tu evolución', 'Tu Índice CALA, tu ahorro y tu fondo de emergencia, mes a mes.'],
+        ['¿Cuándo llegás a tus objetivos?', 'Tus objetivos uno detrás del otro, en tres escenarios de ahorro.'],
+        ['Tu Índice CALA', 'Tu salud financiera de 0 a 100, pilar por pilar.'],
+        ['Tu foto de hoy y tu consejo del mes', 'Cuánto te queda, cómo repartís tus gastos y un consejo elegido para vos.'],
+        ['Descuentos', 'Las promos de tus bancos y billeteras, día por día, con alertas por mail.'],
+        ['Economía del día', 'Las noticias que tocan tu bolsillo, explicadas en criollo.']
+      ]);
+    } else {
     if (cierres.length) {
+      var rm = document.getElementById('resumen-mes'); rm.classList.remove('hidden');
+      E.renderResumen(rm, diag, cierres, ipc, {});
       document.getElementById('evo-cargar').classList.remove('hidden');
       E.render(document.getElementById('evo-cont'), diag, cierres, ipc, { editable: true });
     } else {
@@ -202,10 +228,12 @@
         cont.classList.remove('hidden');
       } catch (e) {}
     })();
+    }
     var ok = new URLSearchParams(location.search).get('cierre');
     if (ok && /^\d{4}-\d{2}$/.test(ok)) {
-      cala.mostrar(document.getElementById('msg-cierre'), 'ok', 'Guardamos tu cierre de ' + E.periodoTexto(ok + '-01', false) + '. Abajo ves cómo vas.');
-      setTimeout(function () { var ev = document.getElementById('evolucion'); if (ev) ev.scrollIntoView({ behavior: 'smooth' }); }, 120);
+      if (acc.completo && cierres.length) E.renderResumen(document.getElementById('resumen-mes'), diag, cierres, ipc, { periodo: ok + '-01' });
+      cala.mostrar(document.getElementById('msg-cierre'), 'ok', 'Guardamos tu cierre de ' + E.periodoTexto(ok + '-01', false) + '.' + (acc.completo ? ' Este es tu mes en una página.' : ''));
+      setTimeout(function () { var ev = document.getElementById(acc.completo ? 'msg-cierre' : 'mis-cierres'); if (ev) ev.scrollIntoView({ behavior: 'smooth' }); }, 120);
     }
 
     var ah = document.getElementById('s-ahorros');
