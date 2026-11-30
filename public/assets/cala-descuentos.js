@@ -64,9 +64,10 @@
   // Estimación de cuánto puede recuperar por mes en el súper, con sus medios y su gasto mensual.
   // Asigna el gasto a las promos de mayor porcentaje primero, respetando los topes. Las promos sin tope informado
   // (ni "sin tope") no se cuentan, para no inflar el número.
-  function estimarSuper(promos, mis, gastoMes) {
+  function estimarSuper(promos, mis, gastoMes) { return estimarRubro(promos, mis, gastoMes, 'super'); }
+  function estimarRubro(promos, mis, gastoMes, rubro) {
     if (!gastoMes || gastoMes <= 0) return null;
-    var cands = promos.filter(function (p) { return p.rubro === 'super' && puedeUsar(p, mis) && (p.tope || p.tope_por === 'sin_tope') && (!p.minimo || p.minimo <= gastoMes); })
+    var cands = promos.filter(function (p) { return p.rubro === rubro && puedeUsar(p, mis) && (p.tope || p.tope_por === 'sin_tope') && (!p.minimo || p.minimo <= gastoMes); })
       .map(function (p) {
         var nd = p.dias && p.dias.length ? p.dias.length : 7;
         var capMes = p.tope_por === 'sin_tope' ? Infinity
@@ -100,17 +101,27 @@
     return r.data && r.data[0] ? r.data[0].hecho_at : null;
   }
   // Gasto mensual en supermercado del diagnóstico (en pesos)
-  function gastoSuperDe(diag) {
-    var x = diag && diag.gastos_variables && diag.gastos_variables.supermercado;
-    if (!x || !Number(x.m)) return 0;
+  function gastoSuperDe(diag) { return gastoRubroDe(diag, 'super'); }
+  // Gasto mensual del diagnóstico que corresponde a cada rubro de descuentos (en pesos)
+  var GASTO_RUBRO = {
+    super: [['gastos_variables', 'supermercado']],
+    nafta: [['gastos_variables', 'nafta']],
+    farmacia: [['gastos_fijos', 'medicamentos']],
+    transporte: [['gastos_variables', 'transporte_publico']]
+  };
+  function gastoRubroDe(diag, rubro) {
+    if (!diag) return 0;
     var dl = Number(diag.dolar_referencia) || 1500;
-    return Number(x.m) * (x.c === 'USD' ? dl : 1);
+    return (GASTO_RUBRO[rubro] || []).reduce(function (t, k) {
+      var x = diag[k[0]] && diag[k[0]][k[1]];
+      return t + (x && Number(x.m) ? Number(x.m) * (x.c === 'USD' ? dl : 1) : 0);
+    }, 0);
   }
 
   window.calaDescuentos = {
     MEDIOS: MEDIOS, ABIERTOS: ABIERTOS, NOMBRE: NOMBRE, RUBROS: RUBROS, NOMBRE_RUBRO: NOMBRE_RUBRO, DIAS: DIAS, DIAS_CORTO: DIAS_CORTO,
     hoyAR: hoyAR, puedeUsar: puedeUsar, aplicaDia: aplicaDia, diasTexto: diasTexto, topeTexto: topeTexto,
-    gastoParaTope: gastoParaTope, estimarSuper: estimarSuper, cargar: cargar, ultimaCorrida: ultimaCorrida,
+    gastoParaTope: gastoParaTope, estimarSuper: estimarSuper, estimarRubro: estimarRubro, gastoRubroDe: gastoRubroDe, cargar: cargar, ultimaCorrida: ultimaCorrida,
     gastoSuperDe: gastoSuperDe, pesos: pesos
   };
 })();
