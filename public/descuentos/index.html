@@ -72,6 +72,20 @@
 .pie a{color:var(--muted)}
 .pie button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .pie button:focus-visible{outline:2px solid var(--arcilla)}
+.campana{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--linea);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:background .15s,color .15s,border-color .15s}
+.campana:hover{border-color:var(--arcilla);color:var(--tinta)}
+.campana[aria-pressed="true"]{background:var(--arcilla);border-color:var(--arcilla);color:#fff}
+.campana:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.campana svg{width:18px;height:18px}
+.promo .que{padding-right:40px}
+.alertas{margin-top:22px}
+.alertas h2{font-size:22px}
+.al-lista{list-style:none;padding:0;margin:10px 0 0}
+.al-lista li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--bruma);font-size:14.5px}
+.al-lista li span.muted{font-size:13px}
+.al-lista button{font:inherit;font-size:13px;background:none;border:1px solid var(--linea);border-radius:100px;padding:5px 12px;cursor:pointer;color:var(--tinta);white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:var(--papel);padding:12px 18px;border-radius:14px;font-size:14.5px;max-width:min(92vw,520px);box-shadow:0 12px 30px rgba(56,63,69,.25);z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
 .vacio{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--linea);border-radius:18px}
 
 /* Semana del súper */
@@ -150,11 +164,12 @@
   <div class="hidden" id="contenido">
     <section class="panel medios" aria-labelledby="medios-h">
       <div class="medios-cab">
-        <h2 id="medios-h">Tus medios de pago</h2>
+        <h2 id="medios-h">Tus medios de pago y rubros</h2>
         <span class="medios-res" id="medios-res"></span>
       </div>
-      <p class="muted" style="font-size:14px;margin-top:4px" id="medios-ayuda">Marcá tus bancos y billeteras y te mostramos primero lo que podés usar. Lo guardamos en tu cuenta.</p>
+      <p class="muted" style="font-size:14px;margin-top:4px" id="medios-ayuda">Marcá tus bancos, billeteras y los rubros que te interesan: te mostramos lo que podés usar cada día. Lo guardamos en tu cuenta.</p>
       <div id="medios-chips"></div>
+      <div id="rubros-pref"></div>
       <div style="margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
         <button type="button" class="btn ghost hidden" id="medios-editar">Editar mis medios</button>
         <span class="guardado hidden" id="guardado" role="status">Guardado</span>
@@ -167,7 +182,7 @@
       <div class="dias" id="dias" role="toolbar" aria-label="Elegí el día"></div>
       <div class="fila-ctrl">
         <div class="chips" id="rubros" role="toolbar" aria-label="Filtrar por rubro"></div>
-        <label class="solo" id="solo-lbl"><input type="checkbox" id="solo"> Solo lo que puedo usar</label>
+        <label class="solo" id="solo-lbl"><input type="checkbox" id="solo"> Solo mis bancos y rubros</label>
       </div>
     </div>
 
@@ -179,9 +194,16 @@
       <div class="tabla-sem" id="semana"></div>
     </section>
 
+    <section class="panel alertas" id="alertas" aria-labelledby="al-h">
+      <h2 id="al-h">Tus alertas</h2>
+      <p class="muted" style="font-size:14px;margin-top:4px">Tocá la campanita en una promo y te mandamos un mail la mañana del día en que vale (a las 8:20), mientras dure la promo. Las que valen todos los días te las recordamos los lunes. Si tenés varias el mismo día, van todas en un solo mail.</p>
+      <ul class="al-lista" id="al-lista"></ul>
+    </section>
+
     <p class="aviso" id="aviso">Cala no tiene acuerdos con estos bancos, billeteras ni comercios: los mostramos solo para que ahorres. Las promos cambian seguido y tienen letra chica (topes, mínimos, días y forma de pago): confirmá en la app de tu banco o billetera antes de pagar. Si pagás con tarjeta de crédito, pagá el total del resumen: los intereses se comen cualquier descuento.</p>
   </div>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js"></script>
@@ -196,19 +218,22 @@
   $('nav-cuenta').textContent = 'Mi Cala'; $('nav-cuenta').href = '/mi-cala/';
 
   var uid = s.user.id, hoy = X.hoyAR(), diaHoy = hoy.getDay();
-  var promos = [], mis = [], editando = false, dia = diaHoy, rubro = 'todo', gastoSuper = 0, reportadas = {};
+  var promos = [], mis = [], rubrosPref = [], alertas = [], editando = false, dia = diaHoy, rubro = 'todo', gastoSuper = 0, reportadas = {};
 
   // ---------- Datos ----------
   var r = await Promise.all([
     X.cargar().catch(function () { return null; }),
-    cala.sb.from('perfiles').select('medios_pago').eq('id', uid).maybeSingle(),
+    cala.sb.from('perfiles').select('medios_pago,rubros_desc').eq('id', uid).maybeSingle(),
     cala.sb.from('diagnosticos').select('gastos_variables,dolar_referencia').eq('user_id', uid).maybeSingle(),
     X.ultimaCorrida().catch(function () { return null; }),
-    cala.sb.from('descuentos_reportes').select('descuento_id').eq('user_id', uid)
+    cala.sb.from('descuentos_reportes').select('descuento_id').eq('user_id', uid),
+    cala.sb.from('alertas_descuento').select('*').eq('user_id', uid)
   ]);
   if (r[0] === null) { $('lista').innerHTML = '<div class="vacio" style="margin-top:24px">No pudimos cargar los descuentos. Probá de nuevo en un rato.</div>'; return; }
   promos = r[0];
   mis = (r[1].data && r[1].data.medios_pago) || [];
+  rubrosPref = (r[1].data && r[1].data.rubros_desc) || [];
+  alertas = (r[5] && r[5].data) || [];
   gastoSuper = X.gastoSuperDe(r[2].data);
   ((r[4] && r[4].data) || []).forEach(function (x) { reportadas[x.descuento_id] = 1; });
   if (r[3]) {
@@ -218,12 +243,18 @@
   $('solo').checked = mis.length > 0;
 
   // ---------- Mis medios ----------
+  // ¿Entra por los filtros personales? (sus bancos y sus rubros)
+  function mio(p) { return X.puedeUsar(p, mis) && (!rubrosPref.length || rubrosPref.indexOf(p.rubro) >= 0); }
   function pintarMedios() {
     var abierto = editando || !mis.length;
+    $('rubros-pref').classList.toggle('hidden', !abierto);
+    if (abierto) $('rubros-pref').innerHTML = '<div class="grupo"><h3>Rubros que te interesan</h3><div class="chips">' + X.RUBROS.map(function (x) {
+      return '<button type="button" class="chip" data-rubro="' + x[0] + '" aria-pressed="' + (rubrosPref.indexOf(x[0]) >= 0) + '">' + X.NOMBRE_RUBRO[x[0]] + '</button>';
+    }).join('') + '</div></div>';
     $('medios-chips').classList.toggle('hidden', !abierto);
     $('medios-ayuda').classList.toggle('hidden', !abierto);
     $('medios-editar').classList.toggle('hidden', abierto);
-    $('medios-res').innerHTML = mis.length ? 'Tenés: <b>' + mis.map(function (k) { return esc(X.NOMBRE[k] || k); }).join(', ') + '</b>' : '';
+    $('medios-res').innerHTML = resumenMedios();
     if (!abierto) return;
     $('medios-chips').innerHTML = X.MEDIOS.map(function (g) {
       return '<div class="grupo"><h3>' + g.g + '</h3><div class="chips">' + g.items.map(function (it) {
@@ -231,11 +262,16 @@
       }).join('') + '</div></div>';
     }).join('') + '<div style="margin-top:16px"><button type="button" class="btn" id="medios-listo">Listo</button></div>';
   }
+  function resumenMedios() {
+    if (!mis.length) return '';
+    return 'Tenés: <b>' + mis.map(function (k) { return esc(X.NOMBRE[k] || k); }).join(', ') + '</b>' +
+      (rubrosPref.length ? ' · Rubros: <b>' + rubrosPref.map(function (k) { return X.NOMBRE_RUBRO[k]; }).join(', ') + '</b>' : '');
+  }
   var guardarT = null;
   function guardar() {
     clearTimeout(guardarT);
     guardarT = setTimeout(async function () {
-      var g = await cala.sb.from('perfiles').update({ medios_pago: mis }).eq('id', uid);
+      var g = await cala.sb.from('perfiles').update({ medios_pago: mis, rubros_desc: rubrosPref }).eq('id', uid);
       if (!g.error) { $('guardado').classList.remove('hidden'); setTimeout(function () { $('guardado').classList.add('hidden'); }, 1800); }
     }, 500);
   }
@@ -252,6 +288,13 @@
     if (e.target.id === 'medios-listo') { editando = false; pintarMedios(); }
   });
   $('medios-editar').addEventListener('click', function () { editando = true; pintarMedios(); });
+  $('rubros-pref').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rubro]'); if (!b) return;
+    var k = b.dataset.rubro, i = rubrosPref.indexOf(k);
+    if (i >= 0) rubrosPref.splice(i, 1); else rubrosPref.push(k);
+    b.setAttribute('aria-pressed', i < 0);
+    guardar(); pintarTodo(false);
+  });
 
   // ---------- Ahorro estimado en el súper ----------
   function pintarEstim() {
@@ -269,7 +312,7 @@
   function pintarDias() {
     var orden = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return (diaHoy + i) % 7; });
     $('dias').innerHTML = orden.map(function (d) {
-      var n = promos.filter(function (p) { return X.aplicaDia(p, d) && (!$('solo').checked || X.puedeUsar(p, mis)); }).length;
+      var n = promos.filter(function (p) { return X.aplicaDia(p, d) && (!$('solo').checked || mio(p)); }).length;
       return '<button type="button" class="dia" data-d="' + d + '" aria-pressed="' + (d === dia) + '"><b>' + (d === diaHoy ? 'Hoy' : X.DIAS_CORTO[d]) + '</b><span>' + n + ' promos</span></button>';
     }).join('');
   }
@@ -297,7 +340,9 @@
     var datos = ['<span class="clave">' + esc(X.diasTexto(p)) + '</span>', '<span>' + esc(X.topeTexto(p)) + '</span>'];
     if (p.minimo) datos.push('<span>Compra mínima ' + X.pesos(p.minimo) + '</span>');
     if (vigencia(p)) datos.push('<span>' + vigencia(p) + '</span>');
+    var on = tieneAlerta(p);
     return '<article class="promo' + (mia ? ' mia' : '') + '">' +
+      '<button type="button" class="campana" data-alerta="' + p.id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Desactivar alerta de ' : 'Avisarme por mail cuando vale: ') + esc(p.comercio) + ' con ' + esc(p.medio) + '" title="' + (on ? 'Alerta activada' : 'Avisarme por mail') + '">' + CAMPANA + '</button>' +
       '<div class="promo-top"><div class="pct">' + Math.round(p.porcentaje) + '%<small>' + (p.tipo === 'descuento' ? 'descuento' : 'reintegro') + '</small></div>' +
       '<div class="que">' + (mia ? '<span class="badge">Podés usarla</span> ' : '') + (p.publico === 'jubilados' ? '<span class="badge jub">Jubilados</span>' : '') +
       '<b>' + esc(p.comercio) + '</b><div class="con">con <strong>' + esc(p.medio) + '</strong></div>' + (p.como_pagar && p.como_pagar.toLowerCase() !== ('con ' + p.medio).toLowerCase() ? '<div class="como">' + esc(p.como_pagar) + '</div>' : '') + '</div></div>' +
@@ -308,12 +353,50 @@
       (reportadas[p.id] ? '<span>Gracias por avisar</span>' : '<button type="button" data-rep="' + p.id + '">¿No te funcionó?</button>') + '</div>' +
       '</article>';
   }
+  var CAMPANA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+  function tieneAlerta(p) { return alertas.some(function (a) { return a.descuento_id === p.id || (a.rubro === p.rubro && a.comercio === p.comercio && a.medio === p.medio); }); }
+  var toastT = null;
+  function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { $('toast').classList.remove('on'); }, 3800); }
+  async function alternarAlerta(id, btn) {
+    var p = promos.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    btn.disabled = true;
+    var mias = alertas.filter(function (a) { return a.descuento_id === p.id || (a.rubro === p.rubro && a.comercio === p.comercio && a.medio === p.medio); });
+    if (mias.length) {
+      var del = await cala.sb.from('alertas_descuento').delete().in('id', mias.map(function (a) { return a.id; }));
+      if (!del.error) { alertas = alertas.filter(function (a) { return mias.indexOf(a) < 0; }); toast('Listo, no te avisamos más de ' + p.comercio + ' con ' + p.medio + '.'); }
+    } else {
+      var ins = await cala.sb.from('alertas_descuento').insert({ user_id: uid, descuento_id: p.id, rubro: p.rubro, comercio: p.comercio, medio: p.medio }).select();
+      if (!ins.error && ins.data) {
+        alertas = alertas.concat(ins.data);
+        var PL = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
+        var ds = (p.dias || []).slice().sort(function (x, y) { return ((x + 6) % 7) - ((y + 6) % 7); }).map(function (d) { return PL[d]; });
+        var cuando = !ds.length ? 'los lunes a la mañana (vale toda la semana)' : 'los ' + (ds.length === 1 ? ds[0] : ds.slice(0, -1).join(', ') + ' y ' + ds[ds.length - 1]) + ' a las 8:20';
+        toast('Te avisamos por mail ' + cuando + ', mientras dure la promo.');
+      } else toast('No pudimos activar la alerta. Probá de nuevo.');
+    }
+    pintarLista(); pintarAlertas();
+  }
+  function pintarAlertas() {
+    var ul = $('al-lista');
+    if (!alertas.length) { ul.innerHTML = '<li><span class="muted">Todavía no activaste alertas. Tocá la campanita en cualquier promo.</span></li>'; return; }
+    ul.innerHTML = alertas.map(function (a) {
+      var p = promos.filter(function (x) { return x.id === a.descuento_id; })[0] || promos.filter(function (x) { return x.rubro === a.rubro && x.comercio === a.comercio && x.medio === a.medio; })[0];
+      return '<li><span><b>' + esc(a.comercio) + '</b> con ' + esc(a.medio) + '<br><span class="muted">' + (p ? Math.round(p.porcentaje) + '% · ' + esc(X.diasTexto(p)) + (p.hasta ? ' · hasta el ' + p.hasta.split('-').reverse().slice(0, 2).join('/') : '') : 'La promo ya no está vigente: si vuelve, te avisamos') + '</span></span>' +
+        '<button type="button" data-quitar="' + a.id + '">Desactivar</button></li>';
+    }).join('');
+  }
+  $('al-lista').addEventListener('click', async function (e) {
+    var b = e.target.closest('[data-quitar]'); if (!b) return;
+    b.disabled = true;
+    var del = await cala.sb.from('alertas_descuento').delete().eq('id', b.dataset.quitar);
+    if (!del.error) { alertas = alertas.filter(function (a) { return a.id !== b.dataset.quitar; }); pintarAlertas(); pintarLista(); }
+  });
   function pintarLista() {
     var solo = $('solo').checked && mis.length;
-    var del = promos.filter(function (p) { return X.aplicaDia(p, dia) && (rubro === 'todo' || p.rubro === rubro) && (!solo || X.puedeUsar(p, mis)); });
+    var del = promos.filter(function (p) { return X.aplicaDia(p, dia) && (rubro === 'todo' || p.rubro === rubro) && (!solo || mio(p)); });
     $('solo-lbl').classList.toggle('hidden', !mis.length);
     if (!del.length) {
-      $('lista').innerHTML = '<div class="vacio" style="margin-top:24px">' + (solo ? 'Con tus medios de pago no hay promos para este día. Destildá "Solo lo que puedo usar" para ver todas.' : 'No hay promos cargadas para este día.') + '</div>';
+      $('lista').innerHTML = '<div class="vacio" style="margin-top:24px">' + (solo ? 'Con tus bancos y rubros no hay promos para este día. Destildá "Solo mis bancos y rubros" para ver todas.' : 'No hay promos cargadas para este día.') + '</div>';
       return;
     }
     var html = '';
@@ -327,6 +410,7 @@
     $('lista').innerHTML = html;
   }
   $('lista').addEventListener('click', async function (e) {
+    var c = e.target.closest('[data-alerta]'); if (c) { alternarAlerta(c.dataset.alerta, c); return; }
     var b = e.target.closest('[data-rep]'); if (!b) return;
     var motivo = window.prompt('¿Qué pasó? (por ejemplo: no me hicieron el descuento, ya no está vigente)') || '';
     var ins = await cala.sb.from('descuentos_reportes').insert({ descuento_id: b.dataset.rep, user_id: uid, motivo: motivo.slice(0, 500) });
@@ -358,8 +442,8 @@
 
   function pintarTodo(conMedios) {
     if (conMedios !== false) pintarMedios();
-    else $('medios-res').innerHTML = mis.length ? 'Tenés: <b>' + mis.map(function (k) { return esc(X.NOMBRE[k] || k); }).join(', ') + '</b>' : '';
-    pintarEstim(); pintarDias(); pintarRubros(); pintarLista(); pintarSemana();
+    else $('medios-res').innerHTML = resumenMedios();
+    pintarEstim(); pintarDias(); pintarRubros(); pintarLista(); pintarSemana(); pintarAlertas();
   }
   pintarTodo();
 })();
