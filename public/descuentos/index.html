@@ -36,6 +36,9 @@
 .estim ul{list-style:none;padding:0;margin:8px 0 0;font-size:14px;opacity:.9}
 .estim li{padding:2px 0}
 .estim li b{color:#E9D6C8}
+.estim.suave{display:block;background:#fff;color:var(--tinta);border:1px solid var(--linea);padding:18px 22px}
+.estim.suave p{opacity:1;color:var(--muted)}
+.estim.suave a{color:var(--tinta);font-weight:700}
 
 /* Controles */
 .ctrl{position:sticky;top:0;z-index:5;background:var(--papel);padding:14px 0 12px;margin-top:30px;border-bottom:1px solid var(--linea)}
@@ -214,7 +217,7 @@
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js"></script>
-<script src="/assets/cala-descuentos.js?v=20261129c"></script>
+<script src="/assets/cala-descuentos.js?v=20261129d"></script>
 <script>
 (async function () {
   var X = window.calaDescuentos, $ = function (id) { return document.getElementById(id); };
@@ -225,7 +228,7 @@
   $('nav-cuenta').textContent = 'Mi Cala'; $('nav-cuenta').href = '/mi-cala/';
 
   var uid = s.user.id, hoy = X.hoyAR(), diaHoy = hoy.getDay();
-  var promos = [], mis = [], rubrosPref = [], alertas = [], editando = false, dia = diaHoy, rubro = 'todo', gastoSuper = 0, reportadas = {};
+  var promos = [], mis = [], rubrosPref = [], alertas = [], editando = false, dia = diaHoy, rubro = 'todo', diag = null, reportadas = {};
 
   // ---------- Datos ----------
   var r = await Promise.all([
@@ -241,7 +244,7 @@
   mis = (r[1].data && r[1].data.medios_pago) || [];
   rubrosPref = (r[1].data && r[1].data.rubros_desc) || [];
   alertas = (r[5] && r[5].data) || [];
-  gastoSuper = X.gastoSuperDe(r[2].data);
+  diag = r[2].data || null;
   ((r[4] && r[4].data) || []).forEach(function (x) { reportadas[x.descuento_id] = 1; });
   if (r[3]) {
     var f = new Date(r[3]);
@@ -305,14 +308,29 @@
     guardar(); pintarTodo(false);
   });
 
-  // ---------- Ahorro estimado en el súper ----------
+  // ---------- Ahorro estimado del rubro elegido ----------
+  var ESTIM_TXT = {
+    super: { pie: 'POR MES EN EL SÚPER', gasto: 'en el súper', donde: 'si concentrás las compras en estas promos', falta: 'en el súper' },
+    nafta: { pie: 'POR MES EN NAFTA', gasto: 'en nafta', donde: 'si cargás con estas promos', falta: 'en nafta' },
+    farmacia: { pie: 'POR MES EN FARMACIA', gasto: 'en medicamentos', donde: 'si comprás con estas promos', falta: 'en medicamentos' },
+    transporte: { pie: 'POR MES EN TRANSPORTE', gasto: 'en transporte público', donde: 'si pagás los viajes con estas promos', falta: 'en transporte público' }
+  };
   function pintarEstim() {
-    if (!gastoSuper || !mis.length) { $('estim').innerHTML = ''; return; }
-    var e = X.estimarSuper(promos, mis, gastoSuper);
-    if (!e || e.ahorro < 1000) { $('estim').innerHTML = ''; return; }
+    var r = rubro === 'todo' ? 'super' : rubro, T = ESTIM_TXT[r];
+    if (!mis.length || !diag) { $('estim').innerHTML = ''; return; }
+    var gasto = X.gastoRubroDe(diag, r);
+    if (!gasto) {
+      $('estim').innerHTML = '<div class="estim suave"><p>Para calcular cuánto podés recuperar por mes ' + T.falta + ', contanos cuánto gastás en tu diagnóstico. <a href="/mi-cala/diagnostico/">Editar mis respuestas</a></p></div>';
+      return;
+    }
+    var e = X.estimarRubro(promos, mis, gasto, r);
+    if (!e || e.ahorro < 500) {
+      $('estim').innerHTML = '<div class="estim suave"><p>Con tus medios de pago no encontramos promos ' + T.falta + ' que te devuelvan algo este mes. Mirá la tabla de abajo sin tildar "Solo mis bancos y rubros" para ver qué medios convienen.</p></div>';
+      return;
+    }
     var top = e.usadas.slice().sort(function (a, b) { return b.ahorro - a.ahorro; }).slice(0, 3);
-    $('estim').innerHTML = '<div class="estim"><div class="n">hasta ' + X.pesos(e.ahorro) + '<small>POR MES EN EL SÚPER</small></div>' +
-      '<div><p>Con lo que gastás en el súper (' + X.pesos(gastoSuper) + ' por mes, según tu diagnóstico) y tus medios de pago, eso es lo que podrías recuperar si concentrás las compras en estas promos:</p><ul>' +
+    $('estim').innerHTML = '<div class="estim"><div class="n">hasta ' + X.pesos(e.ahorro) + '<small>' + T.pie + '</small></div>' +
+      '<div><p>Con lo que gastás ' + T.gasto + ' (' + X.pesos(gasto) + ' por mes, según tu diagnóstico) y tus medios de pago, eso es lo que podrías recuperar ' + T.donde + ':</p><ul>' +
       top.map(function (u) { return '<li><b>' + esc(u.p.comercio) + '</b> · ' + esc(X.diasTexto(u.p).toLowerCase()) + ' con ' + esc(u.p.medio) + ' (' + Math.round(u.p.porcentaje) + '%): hasta ' + X.pesos(u.ahorro) + '</li>'; }).join('') +
       '</ul></div></div>';
   }
