@@ -104,6 +104,11 @@
 .tabla-sem td.top b{color:#2f6b3b}
 .tabla-sem tr:last-child td{border-bottom:0}
 .tabla-sem td.vac{color:var(--linea)}
+.cel-acc{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px}
+.campana.mini{position:static;width:30px;height:30px}
+.campana.mini svg{width:15px;height:15px}
+.tabla-sem .mas{font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:none;border:1px solid var(--linea);border-radius:100px;padding:5px 9px;cursor:pointer}
+.tabla-sem .mas:hover{color:var(--tinta);border-color:var(--arcilla)}
 
 .aviso{margin-top:36px;font-size:13px;color:var(--muted);max-width:76ch;line-height:1.55}
 
@@ -191,7 +196,7 @@
     <div id="lista"><p class="muted" style="margin-top:24px">Cargando…</p></div>
 
     <section class="semana" aria-labelledby="sem-h">
-      <h2 id="sem-h">Tu semana del súper</h2>
+      <h2 id="sem-h">Tu semana</h2>
       <p class="muted" style="font-size:14px;margin-top:4px" id="sem-sub">El mejor descuento de cada cadena, día por día.</p>
       <div class="tabla-sem" id="semana"></div>
     </section>
@@ -378,7 +383,7 @@
         toast('Te avisamos por mail ' + cuando + ', mientras dure la promo.');
       } else toast('No pudimos activar la alerta. Probá de nuevo.');
     }
-    pintarLista(); pintarAlertas();
+    pintarLista(); pintarSemana(); pintarAlertas();
   }
   function pintarAlertas() {
     var ul = $('al-lista');
@@ -393,7 +398,7 @@
     var b = e.target.closest('[data-quitar]'); if (!b) return;
     b.disabled = true;
     var del = await cala.sb.from('alertas_descuento').delete().eq('id', b.dataset.quitar);
-    if (!del.error) { alertas = alertas.filter(function (a) { return a.id !== b.dataset.quitar; }); pintarAlertas(); pintarLista(); }
+    if (!del.error) { alertas = alertas.filter(function (a) { return a.id !== b.dataset.quitar; }); pintarAlertas(); pintarLista(); pintarSemana(); }
   });
   function pintarLista() {
     var solo = $('solo').checked && mis.length;
@@ -421,28 +426,53 @@
     if (!ins.error || ins.error.code === '23505') { reportadas[b.dataset.rep] = 1; b.outerHTML = '<span>Gracias por avisar</span>'; }
   });
 
-  // ---------- Semana del súper ----------
+  // ---------- Semana por rubro (tabla con campanita) ----------
+  var TITULO_SEM = { super: 'Tu semana del súper', nafta: 'Tu semana de nafta', farmacia: 'Tu semana en farmacias', transporte: 'Tu semana en transporte' };
+  var FILA_SEM = { super: 'Cadena', nafta: 'Estación', farmacia: 'Farmacia', transporte: 'Medio de transporte' };
+  // Separa "YPF, Shell y Axion" en filas y unifica nombres ("Subte y colectivos adheridos" → Subte, Colectivos)
+  function lugares(p) {
+    if (p.comercio === 'Supermercados adheridos') return [];
+    var nota = (p.comercio.match(/\(([^)]+)\)/) || [])[1] || '';
+    return p.comercio.replace(/\s*\([^)]*\)/g, '').split(/, | y /).map(function (c) {
+      c = c.trim().replace(/ adherid[oa]s$/i, '');
+      return { c: c.charAt(0).toUpperCase() + c.slice(1), nota: nota };
+    }).filter(function (x) { return x.c; });
+  }
   function pintarSemana() {
-    var sup = promos.filter(function (p) { return p.rubro === 'super' && p.publico !== 'jubilados' || (p.rubro === 'super' && p.publico === 'jubilados' && mis.indexOf('jubilado') >= 0); });
-    var usar = mis.length ? sup.filter(function (p) { return X.puedeUsar(p, mis); }) : sup;
-    $('sem-sub').textContent = mis.length ? 'El mejor descuento que podés usar en cada cadena, día por día.' : 'El mejor descuento de cada cadena, día por día. Marcá tus medios de pago para ver solo los tuyos.';
-    var cadenas = {};
-    usar.forEach(function (p) { if (p.comercio !== 'Supermercados adheridos') p.comercio.split(/, | y /).forEach(function (c) { cadenas[c] = 1; }); });
-    var lista = Object.keys(cadenas).sort();
-    if (!lista.length) { $('semana').innerHTML = '<div class="vacio" style="border:0">Con tus medios de pago no hay promos de súper esta semana.</div>'; return; }
+    var r = rubro === 'todo' ? 'super' : rubro;
+    var solo = $('solo').checked && mis.length;
+    var delRubro = promos.filter(function (p) { return p.rubro === r && (p.publico !== 'jubilados' || mis.indexOf('jubilado') >= 0); });
+    var usar = solo ? delRubro.filter(function (p) { return X.puedeUsar(p, mis); }) : delRubro;
+    $('sem-h').textContent = TITULO_SEM[r];
+    $('sem-sub').textContent = (solo ? 'El mejor descuento que podés usar' : 'El mejor descuento') + ' en cada ' + FILA_SEM[r].toLowerCase() + ', día por día. Tocá la campanita para que te avisemos por mail ese día.' + (rubro === 'todo' ? ' Elegí Nafta, Farmacia o Transporte arriba para ver esas tablas.' : '');
+    var filas = {};
+    usar.forEach(function (p) { lugares(p).forEach(function (x) { (filas[x.c] = filas[x.c] || []).push({ p: p, nota: x.nota }); }); });
+    var lista = Object.keys(filas).sort(function (a, b) { return a.localeCompare(b, 'es'); });
+    if (!lista.length) { $('semana').innerHTML = '<div class="vacio" style="border:0">' + (solo ? 'Con tus medios de pago no hay promos de ' + X.NOMBRE_RUBRO[r].toLowerCase() + ' esta semana. Destildá "Solo mis bancos y rubros" para ver todas.' : 'No hay promos cargadas de ' + X.NOMBRE_RUBRO[r].toLowerCase() + '.') + '</div>'; return; }
     var orden = [1, 2, 3, 4, 5, 6, 0];
-    var html = '<table><thead><tr><th style="text-align:left">Cadena</th>' + orden.map(function (d) { return '<th class="' + (d === diaHoy ? 'hoy' : '') + '">' + (d === diaHoy ? 'Hoy' : X.DIAS_CORTO[d]) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    var html = '<table><thead><tr><th style="text-align:left">' + FILA_SEM[r] + '</th>' + orden.map(function (d) { return '<th class="' + (d === diaHoy ? 'hoy' : '') + '">' + (d === diaHoy ? 'Hoy' : X.DIAS_CORTO[d]) + '</th>'; }).join('') + '</tr></thead><tbody>';
     lista.forEach(function (c) {
-      var mejoresDia = orden.map(function (d) {
-        return usar.filter(function (p) { return X.aplicaDia(p, d) && p.comercio.split(/, | y /).indexOf(c) >= 0; }).sort(function (a, b) { return b.porcentaje - a.porcentaje; })[0] || null;
+      var porDia = orden.map(function (d) {
+        return filas[c].filter(function (x) { return X.aplicaDia(x.p, d); })
+          .sort(function (a, b) { return (b.p.porcentaje - a.p.porcentaje) || ((b.p.tope_por === 'sin_tope') - (a.p.tope_por === 'sin_tope')) || ((b.p.tope || 0) - (a.p.tope || 0)); });
       });
-      var max = Math.max.apply(null, mejoresDia.map(function (p) { return p ? p.porcentaje : 0; }));
-      html += '<tr><td class="cad">' + esc(c) + '</td>' + mejoresDia.map(function (p) {
-        return p ? '<td class="' + (p.porcentaje === max ? 'top' : '') + '"><b>' + Math.round(p.porcentaje) + '%</b><span>' + esc(p.medio.replace('MODO (bancos adheridos)', 'MODO').replace('Jubilados y pensionados de ANSES', 'Jubilados')) + '</span></td>' : '<td class="vac">–</td>';
+      var max = Math.max.apply(null, porDia.map(function (l) { return l[0] ? l[0].p.porcentaje : 0; }));
+      html += '<tr><td class="cad">' + esc(c) + '</td>' + porDia.map(function (l, i) {
+        if (!l.length) return '<td class="vac">–</td>';
+        var p = l[0].p, on = tieneAlerta(p), d = orden[i];
+        var medio = p.medio.replace('MODO (bancos adheridos)', 'MODO').replace('Jubilados y pensionados de ANSES', 'Jubilados') + (l[0].nota ? ' · ' + l[0].nota : '');
+        return '<td class="' + (p.porcentaje === max ? 'top' : '') + '"><b>' + Math.round(p.porcentaje) + '%</b><span>' + esc(medio) + '</span>' +
+          '<div class="cel-acc"><button type="button" class="campana mini" data-alerta="' + p.id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Desactivar alerta: ' : 'Avisarme por mail: ') + esc(c) + ' ' + X.DIAS[d].toLowerCase() + ', ' + Math.round(p.porcentaje) + '% con ' + esc(p.medio) + '" title="' + (on ? 'Alerta activada' : 'Avisarme por mail') + '">' + CAMPANA + '</button>' +
+          (l.length > 1 ? '<button type="button" class="mas" data-ver="' + d + '" title="Ver todas las promos de ese día">+' + (l.length - 1) + '</button>' : '') + '</div></td>';
       }).join('') + '</tr>';
     });
     $('semana').innerHTML = html + '</tbody></table>';
   }
+  $('semana').addEventListener('click', function (e) {
+    var c = e.target.closest('[data-alerta]'); if (c) { alternarAlerta(c.dataset.alerta, c); return; }
+    var v = e.target.closest('[data-ver]');
+    if (v) { dia = Number(v.dataset.ver); if (rubro === 'todo') rubro = 'super'; pintarTodo(false); $('dias').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
 
   function pintarTodo(conMedios) {
     if (conMedios !== false) pintarMedios();
