@@ -1,0 +1,1318 @@
+{
+ "fecha": "2026-11-29",
+ "notas": "Carga inicial (noviembre 2026, AMBA) - prueba del circuito",
+ "promos": [
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Banco Nación",
+   "medios": [
+    "nacion"
+   ],
+   "porcentaje": 25,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Con MODO BNA+ y tarjeta Visa",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "mariovadillo.com.ar",
+   "fuente_url": "https://mariovadillo.com.ar/nacion-macro-y-santander-descuentos-de-hasta-30-en-noviembre-dias-topes-y-que-revisar-antes/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Makro",
+   "medio": "Banco Nación",
+   "medios": [
+    "nacion"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    4
+   ],
+   "como_pagar": "Con MODO BNA+ y tarjeta Visa",
+   "tope": 20000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "mariovadillo.com.ar",
+   "fuente_url": "https://mariovadillo.com.ar/nacion-macro-y-santander-descuentos-de-hasta-30-en-noviembre-dias-topes-y-que-revisar-antes/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Blow Max",
+   "medio": "Banco Nación",
+   "medios": [
+    "nacion"
+   ],
+   "porcentaje": 15,
+   "dias": [],
+   "como_pagar": "Con MODO BNA+ y tarjeta Visa",
+   "tope": 10000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": 60000,
+   "hasta": "2026-12-29",
+   "detalle": null,
+   "fuente": "mariovadillo.com.ar",
+   "fuente_url": "https://mariovadillo.com.ar/nacion-macro-y-santander-descuentos-de-hasta-30-en-noviembre-dias-topes-y-que-revisar-antes/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Supermercados adheridos",
+   "medio": "Banco Nación",
+   "medios": [
+    "nacion"
+   ],
+   "porcentaje": 5,
+   "dias": [],
+   "como_pagar": "Con MODO BNA+, cobrando la jubilación en el Nación",
+   "tope": 5000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Adicional para jubilados que cobran en el Nación. Tope de $ 20.000 por mes.",
+   "fuente": "a24.com",
+   "fuente_url": "https://www.a24.com/previsional/jubilados-anses-noviembre-2026-que-supermercados-y-bancos-devuelven-40000-n1619738",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": "jubilados",
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Banco Macro",
+   "medios": [
+    "macro"
+   ],
+   "porcentaje": 25,
+   "dias": [
+    2
+   ],
+   "como_pagar": "QR desde la app Macro o MODO, con débito o crédito",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "mariovadillo.com.ar",
+   "fuente_url": "https://mariovadillo.com.ar/nacion-macro-y-santander-descuentos-de-hasta-30-en-noviembre-dias-topes-y-que-revisar-antes/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Banco Macro",
+   "medios": [
+    "macro"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    1
+   ],
+   "como_pagar": "QR desde la app Macro o MODO",
+   "tope": 25000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-12-31",
+   "detalle": "La fuente no aclara si el tope es por semana o por mes.",
+   "fuente": "mariovadillo.com.ar",
+   "fuente_url": "https://mariovadillo.com.ar/nacion-macro-y-santander-descuentos-de-hasta-30-en-noviembre-dias-topes-y-que-revisar-antes/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Makro",
+   "medio": "Banco Macro",
+   "medios": [
+    "macro"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    4
+   ],
+   "como_pagar": "QR desde la app Macro o MODO",
+   "tope": 20000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "La fuente no aclara si el tope es por semana o por mes.",
+   "fuente": "mariovadillo.com.ar",
+   "fuente_url": "https://mariovadillo.com.ar/nacion-macro-y-santander-descuentos-de-hasta-30-en-noviembre-dias-topes-y-que-revisar-antes/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Santander",
+   "medios": [
+    "santander"
+   ],
+   "porcentaje": 30,
+   "dias": [
+    4
+   ],
+   "como_pagar": "Visa sin contacto desde el celular (NFC, Apple Pay o Google Pay). No vale con la tarjeta física",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "mariovadillo.com.ar",
+   "fuente_url": "https://mariovadillo.com.ar/nacion-macro-y-santander-descuentos-de-hasta-30-en-noviembre-dias-topes-y-que-revisar-antes/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo",
+   "medio": "MODO (bancos adheridos)",
+   "medios": [
+    "modo"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    2,
+    4
+   ],
+   "como_pagar": "Con MODO o la app de tu banco",
+   "tope": 25000,
+   "tope_periodo": "mes",
+   "tope_por": "banco",
+   "minimo": 100000,
+   "hasta": "2026-11-30",
+   "detalle": "Ofrecida por Nación, Macro, Santander y otros bancos adheridos a MODO.",
+   "fuente": "mariovadillo.com.ar",
+   "fuente_url": "https://mariovadillo.com.ar/nacion-macro-y-santander-descuentos-de-hasta-30-en-noviembre-dias-topes-y-que-revisar-antes/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Vea",
+   "medio": "MODO (bancos adheridos)",
+   "medios": [
+    "modo"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    5
+   ],
+   "como_pagar": "Con MODO o la app de tu banco",
+   "tope": 25000,
+   "tope_periodo": "mes",
+   "tope_por": "banco",
+   "minimo": 100000,
+   "hasta": "2026-11-30",
+   "detalle": "Ofrecida por Nación, Macro, Santander y otros bancos adheridos a MODO.",
+   "fuente": "mariovadillo.com.ar",
+   "fuente_url": "https://mariovadillo.com.ar/nacion-macro-y-santander-descuentos-de-hasta-30-en-noviembre-dias-topes-y-que-revisar-antes/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Vea",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    1
+   ],
+   "como_pagar": "Con QR de Mercado Pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Tope según la promo en la app.",
+   "fuente": "eldestapeweb.com",
+   "fuente_url": "https://www.eldestapeweb.com/sociedad/dias-hay-descuentos-mercado-pago-supermercados-noviembre-2026-obtenerlos-202611199120",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    1,
+    4
+   ],
+   "como_pagar": "Con QR de Mercado Pago en la línea de cajas",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Tope según la promo en la app.",
+   "fuente": "eldestapeweb.com",
+   "fuente_url": "https://www.eldestapeweb.com/sociedad/dias-hay-descuentos-mercado-pago-supermercados-noviembre-2026-obtenerlos-202611199120",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Con QR de Mercado Pago (también MasOnline)",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Tope según la promo en la app.",
+   "fuente": "eldestapeweb.com",
+   "fuente_url": "https://www.eldestapeweb.com/sociedad/dias-hay-descuentos-mercado-pago-supermercados-noviembre-2026-obtenerlos-202611199120",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    3
+   ],
+   "como_pagar": "Con QR de Mercado Pago (también Día Online)",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Tope según la promo en la app.",
+   "fuente": "eldestapeweb.com",
+   "fuente_url": "https://www.eldestapeweb.com/sociedad/dias-hay-descuentos-mercado-pago-supermercados-noviembre-2026-obtenerlos-202611199120",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "porcentaje": 25,
+   "dias": [
+    5
+   ],
+   "como_pagar": "Con QR de Mercado Pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Tope según la promo en la app.",
+   "fuente": "eldestapeweb.com",
+   "fuente_url": "https://www.eldestapeweb.com/sociedad/dias-hay-descuentos-mercado-pago-supermercados-noviembre-2026-obtenerlos-202611199120",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Makro",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    5
+   ],
+   "como_pagar": "Con QR de Mercado Pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "eldestapeweb.com",
+   "fuente_url": "https://www.eldestapeweb.com/sociedad/dias-hay-descuentos-mercado-pago-supermercados-noviembre-2026-obtenerlos-202611199120",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    1
+   ],
+   "como_pagar": "Pagando con NFC desde Cuenta DNI",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "minutouno.com",
+   "fuente_url": "https://www.minutouno.com/lifestyle/descuentos-jubilados-como-acceder-rebajas-las-compras-supermercado-n6348470",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    3
+   ],
+   "como_pagar": "Con Cuenta DNI",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": 15000,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "minutouno.com",
+   "fuente_url": "https://www.minutouno.com/lifestyle/descuentos-jubilados-como-acceder-rebajas-las-compras-supermercado-n6348470",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni"
+   ],
+   "porcentaje": 30,
+   "dias": [
+    4
+   ],
+   "como_pagar": "Con Cuenta DNI",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "minutouno.com",
+   "fuente_url": "https://www.minutouno.com/lifestyle/descuentos-jubilados-como-acceder-rebajas-las-compras-supermercado-n6348470",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    4
+   ],
+   "como_pagar": "Con Cuenta DNI",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "minutouno.com",
+   "fuente_url": "https://www.minutouno.com/lifestyle/descuentos-jubilados-como-acceder-rebajas-las-compras-supermercado-n6348470",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Jubilados y pensionados de ANSES",
+   "medios": [
+    "jubilado"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "como_pagar": "Con cualquier medio, presentando el carnet de ANSES",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Con exclusiones (carnes, electro y marcas seleccionadas).",
+   "fuente": "eldestapeweb.com",
+   "fuente_url": "https://www.eldestapeweb.com/sociedad/descuentos-supermercados-jubilados-anses-noviembre-2026-obtenerlos-20261116102647",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": "jubilados",
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Jubilados y pensionados de ANSES",
+   "medios": [
+    "jubilado"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    1,
+    2,
+    3
+   ],
+   "como_pagar": "Con cualquier medio, presentando el carnet de ANSES",
+   "tope": 35000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "No incluye carnes ni electrodomésticos.",
+   "fuente": "eldestapeweb.com",
+   "fuente_url": "https://www.eldestapeweb.com/sociedad/descuentos-supermercados-jubilados-anses-noviembre-2026-obtenerlos-20261116102647",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": "jubilados",
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo, Disco y Vea",
+   "medio": "Jubilados y pensionados de ANSES",
+   "medios": [
+    "jubilado"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "como_pagar": "Con cualquier medio, presentando el carnet de ANSES",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "20% en perfumería y limpieza. No incluye electrodomésticos.",
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/actualidad/468611-jubilados-como-ahorrar-hasta-35-en-supermercados-en-noviembre",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": "jubilados",
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Jubilados y pensionados de ANSES",
+   "medios": [
+    "jubilado"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    1
+   ],
+   "como_pagar": "Con cualquier medio, presentando el carnet de ANSES",
+   "tope": 2000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Acumulable con otras promociones.",
+   "fuente": "a24.com",
+   "fuente_url": "https://www.a24.com/previsional/jubilados-anses-noviembre-2026-que-supermercados-y-bancos-devuelven-40000-n1619738",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": "jubilados",
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Jubilados y pensionados de ANSES",
+   "medios": [
+    "jubilado"
+   ],
+   "porcentaje": 10,
+   "dias": [],
+   "como_pagar": "Con cualquier medio, presentando el carnet de ANSES",
+   "tope": 12000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Tope de $ 50.000 por mes. No incluye carnes ni electro.",
+   "fuente": "eldestapeweb.com",
+   "fuente_url": "https://www.eldestapeweb.com/sociedad/descuentos-supermercados-jubilados-anses-noviembre-2026-obtenerlos-20261116102647",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": "jubilados",
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF, Shell, Axion, Puma y Gulf",
+   "medio": "Banco Nación",
+   "medios": [
+    "nacion"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    5
+   ],
+   "como_pagar": "Con MODO BNA+ y Visa o Mastercard",
+   "tope": 10000,
+   "tope_periodo": null,
+   "tope_por": "cuenta",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Las fuentes no coinciden en si el tope es semanal o mensual: verificalo en BNA+.",
+   "fuente": "ambito.com",
+   "fuente_url": "https://www.ambito.com/energia/combustibles-todas-las-promociones-noviembre-ahorrar-30-naftas-y-gasoil-n6345846",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF, Shell, Axion, Puma y Gulf",
+   "medio": "Banco Columbia",
+   "medios": [
+    "columbia"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    5
+   ],
+   "como_pagar": "Con MODO y Visa o Mastercard",
+   "tope": 16000,
+   "tope_periodo": "mes",
+   "tope_por": "cuenta",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "ambito.com",
+   "fuente_url": "https://www.ambito.com/energia/combustibles-todas-las-promociones-noviembre-ahorrar-30-naftas-y-gasoil-n6345846",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF",
+   "medio": "Banco Macro",
+   "medios": [
+    "macro"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    3
+   ],
+   "como_pagar": "Visa crédito, con QR desde la app Macro o MODO",
+   "tope": 10000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2027-03-31",
+   "detalle": null,
+   "fuente": "mariovadillo.com.ar",
+   "fuente_url": "https://mariovadillo.com.ar/nacion-macro-y-santander-descuentos-de-hasta-30-en-noviembre-dias-topes-y-que-revisar-antes/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF",
+   "medio": "Banco Ciudad",
+   "medios": [
+    "ciudad"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    0
+   ],
+   "como_pagar": "Con MODO y Visa o Mastercard",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Si cobrás el sueldo o la jubilación en el Ciudad: 20% con tope de $ 20.000.",
+   "fuente": "elchorrillero.com",
+   "fuente_url": "https://elchorrillero.com/nota/2026/11/06/675899-nafta-y-gasoil-estos-son-los-descuentos-de-ypf-shell-axion-y-puma-en-noviembre-2026/amp/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF",
+   "medio": "ICBC",
+   "medios": [
+    "icbc"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Con MODO y Visa o Mastercard crédito",
+   "tope": 15000,
+   "tope_periodo": "mes",
+   "tope_por": "cuenta",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Solo para clientes con cuenta sueldo.",
+   "fuente": "ambito.com",
+   "fuente_url": "https://www.ambito.com/energia/combustibles-todas-las-promociones-noviembre-ahorrar-30-naftas-y-gasoil-n6345846",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF",
+   "medio": "Santander",
+   "medios": [
+    "santander"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    4
+   ],
+   "como_pagar": "Visa crédito o débito desde la App YPF",
+   "tope": 20000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Solo para clientes suscriptos a Sorpresa Santander.",
+   "fuente": "ambito.com",
+   "fuente_url": "https://www.ambito.com/energia/combustibles-todas-las-promociones-noviembre-ahorrar-30-naftas-y-gasoil-n6345846",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF",
+   "medio": "App YPF",
+   "medios": [
+    "mastercard"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    1
+   ],
+   "como_pagar": "Mastercard desde la App YPF",
+   "tope": 6000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "ambito.com",
+   "fuente_url": "https://www.ambito.com/energia/combustibles-todas-las-promociones-noviembre-ahorrar-30-naftas-y-gasoil-n6345846",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF",
+   "medio": "App YPF",
+   "medios": [
+    "appypf"
+   ],
+   "porcentaje": 6,
+   "dias": [],
+   "como_pagar": "Pagando desde la App YPF, cargando entre las 0 y las 6",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "examedia.com.ar",
+   "fuente_url": "https://examedia.com.ar/portada/post/88190620",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF",
+   "medio": "Personal Pay",
+   "medios": [
+    "personalpay"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Con Personal Pay desde la App YPF",
+   "tope": 5000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Hasta 2 operaciones.",
+   "fuente": "ambito.com",
+   "fuente_url": "https://www.ambito.com/energia/combustibles-todas-las-promociones-noviembre-ahorrar-30-naftas-y-gasoil-n6345846",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "Shell",
+   "medio": "Banco Supervielle",
+   "medios": [
+    "supervielle"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    0
+   ],
+   "como_pagar": "Con MODO y Visa débito",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": "cuenta",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "ambito.com",
+   "fuente_url": "https://www.ambito.com/energia/combustibles-todas-las-promociones-noviembre-ahorrar-30-naftas-y-gasoil-n6345846",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "Shell (V-Power)",
+   "medio": "Shell Box",
+   "medios": [
+    "shellbox"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    3
+   ],
+   "como_pagar": "Desde la app Shell Box",
+   "tope": 5000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Solo combustibles V-Power.",
+   "fuente": "ambito.com",
+   "fuente_url": "https://www.ambito.com/energia/combustibles-todas-las-promociones-noviembre-ahorrar-30-naftas-y-gasoil-n6345846",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "Axion",
+   "medio": "Banco Galicia",
+   "medios": [
+    "galicia"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    1
+   ],
+   "como_pagar": "Con MODO",
+   "tope": 10000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Clientes Éminent: 15% con tope de $ 15.000.",
+   "fuente": "elchorrillero.com",
+   "fuente_url": "https://elchorrillero.com/nota/2026/11/06/675899-nafta-y-gasoil-estos-son-los-descuentos-de-ypf-shell-axion-y-puma-en-noviembre-2026/amp/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "Axion",
+   "medio": "Banco Macro",
+   "medios": [
+    "macro"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    3
+   ],
+   "como_pagar": "Desde la app ON, pagando con MODO",
+   "tope": 8000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Clientes Selecta: 30% con tope de $ 20.000 por mes.",
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/energia/468036-ahorros-en-nafta-noviembre-llega-con-descuentas-de-hasta-el-30",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "Axion (Quantium)",
+   "medio": "App ON",
+   "medios": [
+    "appon"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    1,
+    5
+   ],
+   "como_pagar": "Desde la app ON de Axion",
+   "tope": 7000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "El tope va de $ 7.000 a $ 14.000 por mes según tu nivel en ON.",
+   "fuente": "ambito.com",
+   "fuente_url": "https://www.ambito.com/energia/combustibles-todas-las-promociones-noviembre-ahorrar-30-naftas-y-gasoil-n6345846",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "Puma",
+   "medio": "Santander",
+   "medios": [
+    "santander"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Desde la app Puma Pris con tarjeta de crédito",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/energia/468036-ahorros-en-nafta-noviembre-llega-con-descuentas-de-hasta-el-30",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "Gulf",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    2,
+    4
+   ],
+   "como_pagar": "Desde la app de Mercado Pago",
+   "tope": 7000,
+   "tope_periodo": "mes",
+   "tope_por": "cuenta",
+   "minimo": 40000,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "ambito.com",
+   "fuente_url": "https://www.ambito.com/energia/combustibles-todas-las-promociones-noviembre-ahorrar-30-naftas-y-gasoil-n6345846",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "Gulf",
+   "medio": "Naranja X",
+   "medios": [
+    "naranjax"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    6,
+    0
+   ],
+   "como_pagar": "Con tarjeta de crédito Naranja X",
+   "tope": 3000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "ambito.com",
+   "fuente_url": "https://www.ambito.com/energia/combustibles-todas-las-promociones-noviembre-ahorrar-30-naftas-y-gasoil-n6345846",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacity",
+   "medio": "Santander",
+   "medios": [
+    "santander"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Visa desde MODO, con 3 cuotas sin interés",
+   "tope": 9000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Clientes Sorpresa: 25% con tope de $ 15.000 por mes.",
+   "fuente": "vocessaludables.com.ar",
+   "fuente_url": "https://www.vocessaludables.com.ar/farmacias-los-descuentos-que-podes-sumar-al-de-tu-obra-social-o-prepaga/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacity",
+   "medio": "Banco Hipotecario",
+   "medios": [
+    "hipotecario"
+   ],
+   "porcentaje": 25,
+   "dias": [
+    1
+   ],
+   "como_pagar": "Con tarjeta del Hipotecario",
+   "tope": 10000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacity/banco-hipotecario",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacias adheridas",
+   "medio": "Banco Nación",
+   "medios": [
+    "nacion"
+   ],
+   "porcentaje": 10,
+   "dias": [],
+   "como_pagar": "Cobrando la jubilación en el Nación",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Adicional para jubilados que cobran en el Nación.",
+   "fuente": "mariovadillo.com.ar",
+   "fuente_url": "https://mariovadillo.com.ar/nacion-macro-y-santander-descuentos-de-hasta-30-en-noviembre-dias-topes-y-que-revisar-antes/",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": "jubilados",
+   "desde": null
+  },
+  {
+   "rubro": "transporte",
+   "comercio": "Colectivos y subte",
+   "medio": "Santander",
+   "medios": [
+    "santander"
+   ],
+   "porcentaje": 50,
+   "dias": [],
+   "como_pagar": "QR Transporte desde la app Santander o MODO, con dinero en cuenta",
+   "tope": 8000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Clientes Sorpresa: 100% con tope de $ 16.000 por mes.",
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/economia/468097-colectivos-y-subtes-como-recuperar-hasta-100-por-ciento-del-boleto-en-noviembre",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "transporte",
+   "comercio": "Colectivos y subte",
+   "medio": "BBVA",
+   "medios": [
+    "bbva"
+   ],
+   "porcentaje": 100,
+   "dias": [],
+   "como_pagar": "NFC con Mastercard crédito BBVA en Apple Pay o Google Pay",
+   "tope": 25000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/economia/468097-colectivos-y-subtes-como-recuperar-hasta-100-por-ciento-del-boleto-en-noviembre",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "transporte",
+   "comercio": "Colectivos y subte",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni"
+   ],
+   "porcentaje": 50,
+   "dias": [],
+   "como_pagar": "\"Pagar viaje con QR\" desde Cuenta DNI",
+   "tope": 8000,
+   "tope_periodo": "mes",
+   "tope_por": "persona",
+   "minimo": null,
+   "hasta": "2026-12-31",
+   "detalle": "No hace falta inscribirse.",
+   "fuente": "eleco.com.ar",
+   "fuente_url": "https://www.eleco.com.ar/economia/cuenta-dni-brinda-un-reintegro-del-50-en-viajes-en-colectivo-y-subte-como-acceder-al-beneficio",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "transporte",
+   "comercio": "Colectivos",
+   "medio": "Banco Galicia",
+   "medios": [
+    "galicia"
+   ],
+   "porcentaje": 50,
+   "dias": [],
+   "como_pagar": "NFC desde el celular con Visa, Mastercard o débito Galicia",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/economia/468097-colectivos-y-subtes-como-recuperar-hasta-100-por-ciento-del-boleto-en-noviembre",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "transporte",
+   "comercio": "Colectivos y subte",
+   "medio": "Naranja X",
+   "medios": [
+    "naranjax"
+   ],
+   "porcentaje": 50,
+   "dias": [],
+   "como_pagar": "QR Transporte desde la app, con dinero en cuenta",
+   "tope": 5000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-12-31",
+   "detalle": "El reintegro se acredita dentro de las 48 horas.",
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/economia/468097-colectivos-y-subtes-como-recuperar-hasta-100-por-ciento-del-boleto-en-noviembre",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "transporte",
+   "comercio": "Colectivos, subte y peajes",
+   "medio": "Naranja X",
+   "medios": [
+    "naranjax"
+   ],
+   "porcentaje": 50,
+   "dias": [],
+   "como_pagar": "NFC con tarjeta Naranja X vinculada al celular",
+   "tope": 5000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-12-31",
+   "detalle": "Tope de $ 5.000 con Visa débito, $ 5.000 con Visa crédito y $ 15.000 con Mastercard.",
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/economia/468097-colectivos-y-subtes-como-recuperar-hasta-100-por-ciento-del-boleto-en-noviembre",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "transporte",
+   "comercio": "Colectivos y subte",
+   "medio": "Banco Macro",
+   "medios": [
+    "macro"
+   ],
+   "porcentaje": 20,
+   "dias": [],
+   "como_pagar": "QR Transporte desde la app Macro o MODO, con dinero en cuenta",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": "persona",
+   "minimo": null,
+   "hasta": "2026-12-31",
+   "detalle": null,
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/economia/468097-colectivos-y-subtes-como-recuperar-hasta-100-por-ciento-del-boleto-en-noviembre",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "transporte",
+   "comercio": "Subte y colectivos adheridos",
+   "medio": "Banco Macro",
+   "medios": [
+    "macro"
+   ],
+   "porcentaje": 20,
+   "dias": [],
+   "como_pagar": "NFC con Visa débito Macro en Apple Pay, Google Pay o MODO",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": "tarjeta",
+   "minimo": null,
+   "hasta": "2026-12-31",
+   "detalle": null,
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/economia/468097-colectivos-y-subtes-como-recuperar-hasta-100-por-ciento-del-boleto-en-noviembre",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  }
+ ]
+}
