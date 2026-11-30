@@ -18,8 +18,8 @@
       ['jubilado', 'Soy jubilado/a o pensionado/a de ANSES']
     ] },
     { g: 'Apps y clubes de supermercados', items: [
-      ['clubdia', 'ClubDia (App Dia)'], ['cotoapp', 'SuperApp Coto'], ['tarjetacoto', 'Tarjeta Coto'],
-      ['carrefour', 'App, Cuenta o Tarjeta Carrefour'], ['masclub', 'MásClub (ChangoMás)']
+      ['clubdia', 'ClubDia (App Dia)'], ['cotoapp', 'SuperApp Coto'], ['masclub', 'MásClub (ChangoMás)'],
+      ['tarjetacoto', 'Tarjeta Coto'], ['carrefour', 'App, Cuenta o Tarjeta Carrefour']
     ] }
   ];
   var BANCOS = MEDIOS[0].items.map(function (x) { return x[0]; });
@@ -35,9 +35,11 @@
     return new Date(s);
   }
   // ¿La persona puede usar esta promo con sus medios? MODO funciona con casi todos los bancos.
+  // Apps y clubes gratuitos de las cadenas que aceptan cualquier medio de pago: los puede usar cualquiera.
+  var ABIERTOS = ['clubdia', 'cotoapp', 'masclub'];
   function puedeUsar(p, mis) {
     if (!mis || !mis.length) return false;
-    var tiene = function (k) { return mis.indexOf(k) >= 0 || (k === 'modo' && mis.some(function (m) { return BANCOS.indexOf(m) >= 0; })); };
+    var tiene = function (k) { return ABIERTOS.indexOf(k) >= 0 || mis.indexOf(k) >= 0 || (k === 'modo' && mis.some(function (m) { return BANCOS.indexOf(m) >= 0; })); };
     if (p.publico === 'jubilados' && mis.indexOf('jubilado') < 0) return false;
     return (p.medios || []).some(tiene);
   }
@@ -106,7 +108,7 @@
   }
 
   window.calaDescuentos = {
-    MEDIOS: MEDIOS, NOMBRE: NOMBRE, RUBROS: RUBROS, NOMBRE_RUBRO: NOMBRE_RUBRO, DIAS: DIAS, DIAS_CORTO: DIAS_CORTO,
+    MEDIOS: MEDIOS, ABIERTOS: ABIERTOS, NOMBRE: NOMBRE, RUBROS: RUBROS, NOMBRE_RUBRO: NOMBRE_RUBRO, DIAS: DIAS, DIAS_CORTO: DIAS_CORTO,
     hoyAR: hoyAR, puedeUsar: puedeUsar, aplicaDia: aplicaDia, diasTexto: diasTexto, topeTexto: topeTexto,
     gastoParaTope: gastoParaTope, estimarSuper: estimarSuper, cargar: cargar, ultimaCorrida: ultimaCorrida,
     gastoSuperDe: gastoSuperDe, pesos: pesos
