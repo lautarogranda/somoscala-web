@@ -1,6 +1,6 @@
 {
  "fecha": "2026-11-29",
- "notas": "Carga inicial (noviembre 2026, AMBA) + revisión cadena por cadena: Día, Coto, Carrefour, Disco, ChangoMás, Diarco, Nini",
+ "notas": "Carga inicial (noviembre 2026, AMBA) + revisión cadena por cadena: Día, Coto, Carrefour, Disco, ChangoMás, Diarco, Nini + apps y clubes de supermercados (ClubDia, Prex)",
  "promos": [
   {
    "rubro": "super",
@@ -287,31 +287,6 @@
     4
    ],
    "como_pagar": "Con QR de Mercado Pago en la línea de cajas",
-   "tope": null,
-   "tope_periodo": null,
-   "tope_por": null,
-   "minimo": null,
-   "hasta": "2026-11-30",
-   "detalle": "Tope según la promo en la app.",
-   "fuente": "eldestapeweb.com",
-   "fuente_url": "https://www.eldestapeweb.com/sociedad/dias-hay-descuentos-mercado-pago-supermercados-noviembre-2026-obtenerlos-202611199120",
-   "tipo": "descuento",
-   "canal": null,
-   "publico": null,
-   "desde": null
-  },
-  {
-   "rubro": "super",
-   "comercio": "ChangoMás",
-   "medio": "Mercado Pago",
-   "medios": [
-    "mercadopago"
-   ],
-   "porcentaje": 15,
-   "dias": [
-    2
-   ],
-   "como_pagar": "Con QR de Mercado Pago (también MasOnline)",
    "tope": null,
    "tope_periodo": null,
    "tope_por": null,
@@ -1959,7 +1934,7 @@
    "dias": [
     5
    ],
-   "como_pagar": "Cuenta Digital de Carrefour Banco",
+   "como_pagar": "Cuenta Digital de Carrefour Banco, desde la App Carrefour",
    "tope": null,
    "tope_periodo": null,
    "tope_por": "sin_tope",
@@ -1985,7 +1960,7 @@
     6,
     0
    ],
-   "como_pagar": "Cuenta Digital de Carrefour Banco",
+   "como_pagar": "Cuenta Digital de Carrefour Banco, desde la App Carrefour",
    "tope": null,
    "tope_periodo": null,
    "tope_por": "sin_tope",
@@ -2010,7 +1985,7 @@
    "dias": [
     4
    ],
-   "como_pagar": "Cuenta Digital de Carrefour Banco",
+   "como_pagar": "Cuenta Digital de Carrefour Banco, desde la App Carrefour",
    "tope": 10000,
    "tope_periodo": "semana",
    "tope_por": null,
@@ -2279,6 +2254,110 @@
    "fuente": "cronista.com",
    "fuente_url": "https://www.cronista.com/informacion-gral/banco-provincia-anuncio-los-beneficios-de-cuenta-dni-en-noviembre-todos-los-descuentos-que-entran-este-mes",
    "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "ClubDia (App Dia)",
+   "medios": [
+    "clubdia"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Activá el cupón en la App Dia (o con la tarjeta ClubDia) y pagá con cualquier medio",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-12-31",
+   "detalle": "Sin compra mínima y acumulable con las promos de bancos y billeteras. Vale en tiendas, App Dia y Dia Online.",
+   "fuente": "supermercadosdia.com.ar",
+   "fuente_url": "https://diaonline.supermercadosdia.com.ar/novedades/clubdia-el-programa-de-fidelizacion",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "ClubDia +60 (App Dia)",
+   "medios": [
+    "clubdia"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "como_pagar": "Cupón ClubDia +60 en la App Dia, con cualquier medio de pago",
+   "tope": 2500,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Para socios ClubDia de 60 años o más. Hasta 8 usos en el mes, sin mínimo. El legal de noviembre no repite el porcentaje: Dia lo informó como 10% en ediciones anteriores.",
+   "fuente": "supermercadosdia.com.ar",
+   "fuente_url": "https://diaonline.supermercadosdia.com.ar/legales",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "porcentaje": 15,
+   "dias": [],
+   "como_pagar": "Escaneando el QR con la app de Mercado Pago (también en MásOnline eligiendo pago online)",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Vale en Híper ChangoMás, ChangoMás y MásGo.",
+   "fuente": "masonline.com.ar",
+   "fuente_url": "https://www.masonline.com.ar/promociones-bancarias",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Prex",
+   "medios": [
+    "prex"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    5,
+    6,
+    0
+   ],
+   "como_pagar": "Escaneando el QR de Mercado Pago desde la app Prex",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Sucursales ChangoMás e Híper ChangoMás.",
+   "fuente": "prexcard.com.ar",
+   "fuente_url": "https://www.prexcard.com.ar/promociones/changomas-qr",
+   "tipo": "descuento",
    "canal": null,
    "publico": null,
    "desde": null
