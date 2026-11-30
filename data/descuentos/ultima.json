@@ -1,6 +1,6 @@
 {
  "fecha": "2026-11-29",
- "notas": "Carga inicial (noviembre 2026, AMBA) - prueba del circuito",
+ "notas": "Carga inicial (noviembre 2026, AMBA) + revisión cadena por cadena: Día, Coto, Carrefour, Disco, ChangoMás, Diarco, Nini",
  "promos": [
   {
    "rubro": "super",
@@ -312,31 +312,6 @@
     2
    ],
    "como_pagar": "Con QR de Mercado Pago (también MasOnline)",
-   "tope": null,
-   "tope_periodo": null,
-   "tope_por": null,
-   "minimo": null,
-   "hasta": "2026-11-30",
-   "detalle": "Tope según la promo en la app.",
-   "fuente": "eldestapeweb.com",
-   "fuente_url": "https://www.eldestapeweb.com/sociedad/dias-hay-descuentos-mercado-pago-supermercados-noviembre-2026-obtenerlos-202611199120",
-   "tipo": "descuento",
-   "canal": null,
-   "publico": null,
-   "desde": null
-  },
-  {
-   "rubro": "super",
-   "comercio": "Día",
-   "medio": "Mercado Pago",
-   "medios": [
-    "mercadopago"
-   ],
-   "porcentaje": 15,
-   "dias": [
-    3
-   ],
-   "como_pagar": "Con QR de Mercado Pago (también Día Online)",
    "tope": null,
    "tope_periodo": null,
    "tope_por": null,
@@ -1309,6 +1284,1000 @@
    "detalle": null,
    "fuente": "iprofesional.com",
    "fuente_url": "https://www.iprofesional.com/economia/468097-colectivos-y-subtes-como-recuperar-hasta-100-por-ciento-del-boleto-en-noviembre",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Naranja X",
+   "medios": [
+    "naranjax"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Tarjeta Naranja X o Visa débito Naranja X",
+   "tope": 3000,
+   "tope_periodo": "semana",
+   "tope_por": "persona",
+   "minimo": null,
+   "hasta": "2026-12-31",
+   "detalle": "El porcentaje depende de tu plan en Naranja X: Inicial 20% (tope $ 3.000 por semana), Turbo 25% (tope $ 9.500) y Épico 30% (tope $ 12.000). Vale en tiendas y online.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16411/promos-dia-noviembre-2026.html",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    1
+   ],
+   "como_pagar": "Con dinero en cuenta y Clave DNI",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Solo en tiendas. Con Visa crédito vinculada a la app, por NFC, es 20%.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16411/promos-dia-noviembre-2026.html",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Cuenta DNI (jubilados)",
+   "medios": [
+    "cuentadni"
+   ],
+   "porcentaje": 5,
+   "dias": [
+    1
+   ],
+   "como_pagar": "Con dinero en cuenta y Clave DNI",
+   "tope": 5000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Adicional para jubilados y pensionados. Solo en tiendas.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16411/promos-dia-noviembre-2026.html",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": "jubilados",
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Personal Pay",
+   "medios": [
+    "personalpay"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    4
+   ],
+   "como_pagar": "Visa Personal Pay por NFC o QR",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Tiendas y online.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16411/promos-dia-noviembre-2026.html",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "MODO (bancos adheridos)",
+   "medios": [
+    "modo"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    5,
+    6
+   ],
+   "como_pagar": "Con MODO o la app de tu banco, débito o crédito",
+   "tope": 20000,
+   "tope_periodo": "mes",
+   "tope_por": "banco",
+   "minimo": 35000,
+   "hasta": "2026-11-30",
+   "detalle": "Lo ofrecen Nación y otros bancos adheridos a MODO. Tiendas y online.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16411/promos-dia-noviembre-2026.html",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Banco Nación (BNA+ MODO)",
+   "medios": [
+    "nacion"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    5,
+    6
+   ],
+   "como_pagar": "Con BNA+ MODO",
+   "tope": 7500,
+   "tope_periodo": "mes",
+   "tope_por": "persona",
+   "minimo": 35000,
+   "hasta": "2026-12-31",
+   "detalle": "La fuente lo lista aparte del 20% de MODO: confirmá en BNA+ si se suman.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16411/promos-dia-noviembre-2026.html",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Banco Columbia (jubilados)",
+   "medios": [
+    "columbia"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    1,
+    5
+   ],
+   "como_pagar": "Tarjeta de crédito Columbia",
+   "tope": 10000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2027-03-31",
+   "detalle": "Para jubilados y pensionados que cobran en Columbia. Tiendas y online.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16411/promos-dia-noviembre-2026.html",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": "jubilados",
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Ciudadanía Porteña",
+   "medios": [
+    "ciudadania"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    1,
+    4
+   ],
+   "como_pagar": "Tarjeta Ciudadanía Porteña",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Solo en tiendas de CABA.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16411/promos-dia-noviembre-2026.html",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    3
+   ],
+   "como_pagar": "Con dinero en cuenta de Mercado Pago (también Día Online)",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Algunas fuentes informan 15%: confirmá el porcentaje en la app antes de pagar.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16411/promos-dia-noviembre-2026.html",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "MODO (bancos adheridos)",
+   "medios": [
+    "modo"
+   ],
+   "porcentaje": 25,
+   "dias": [
+    2
+   ],
+   "como_pagar": "QR desde MODO o la app de tu banco, en un pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "En sucursal, solo productos sin otra oferta. Bancos: Nación, Macro, Galicia, Santander, BBVA, Ciudad, ICBC, Hipotecario, Supervielle, Comafi, Credicoop, Columbia y otros. Con BNA+ hay un 10% extra (tope $ 7.500).",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Comafi",
+   "medios": [
+    "comafi"
+   ],
+   "porcentaje": 35,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Visa débito o crédito Comafi, en un pago",
+   "tope": 15000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2027-01-31",
+   "detalle": "Tope de $ 25.000 por compra para clientes Único. Online en coto.com.ar también 35%.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Credicoop",
+   "medios": [
+    "credicoop"
+   ],
+   "porcentaje": 30,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Cabal débito o crédito, o Visa Credicoop con MODO",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "En sucursal. Con exclusiones.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Supervielle",
+   "medios": [
+    "supervielle"
+   ],
+   "porcentaje": 30,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Débito o crédito Supervielle con MODO desde la app, en un pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "En sucursal, solo productos sin otra oferta. No se suma al 25% de MODO.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Naranja X",
+   "medios": [
+    "naranjax"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Tarjeta Naranja X o Visa débito Naranja X, en un pago",
+   "tope": 3000,
+   "tope_periodo": "semana",
+   "tope_por": "persona",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Según tu plan: Inicial 20% (tope $ 3.000 por semana), Turbo 25% (tope $ 9.500) y Épico 30% (tope $ 12.000).",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Personal Pay",
+   "medios": [
+    "personalpay"
+   ],
+   "porcentaje": 25,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Visa prepaga Personal Pay, en un pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Con exclusiones.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Tarjeta Coto (TCI)",
+   "medios": [
+    "tarjetacoto"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Tarjeta de crédito Coto TCI, en un pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Con exclusiones.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "SuperApp Coto",
+   "medios": [
+    "cotoapp"
+   ],
+   "porcentaje": 25,
+   "dias": [
+    3
+   ],
+   "como_pagar": "Pagando con cualquier medio desde la SuperApp de Coto, en un pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "En sucursales de CABA y Buenos Aires. No acumulable.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Brubank",
+   "medios": [
+    "brubank"
+   ],
+   "porcentaje": 30,
+   "dias": [
+    4
+   ],
+   "como_pagar": "Tarjeta Brubank",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": null,
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Banco Columbia",
+   "medios": [
+    "columbia"
+   ],
+   "porcentaje": 30,
+   "dias": [
+    4
+   ],
+   "como_pagar": "Visa o Mastercard crédito Columbia, en un pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Con exclusiones.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Banco Patagonia",
+   "medios": [
+    "patagonia"
+   ],
+   "porcentaje": 30,
+   "dias": [
+    4
+   ],
+   "como_pagar": "Visa débito Patagonia pagando con el celular (NFC)",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Con la tarjeta física es 20%. La fuente no informa tope.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "ICBC",
+   "medios": [
+    "icbc"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    4
+   ],
+   "como_pagar": "Visa débito ICBC, en un pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Requiere paquete de productos ICBC. Excluye electro, neumáticos y algunos vinos.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "ICBC (plan sueldo)",
+   "medios": [
+    "icbc"
+   ],
+   "porcentaje": 30,
+   "dias": [
+    1
+   ],
+   "como_pagar": "Visa o Mastercard crédito o Visa débito ICBC, en un pago",
+   "tope": 15000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Solo si cobrás el sueldo en ICBC. La fuente menciona topes de $ 15.000 y $ 20.000 por compra. Excluye electro.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Banco Ciudad",
+   "medios": [
+    "ciudad"
+   ],
+   "porcentaje": 25,
+   "dias": [
+    1
+   ],
+   "como_pagar": "QR de MODO desde Buepp o la App Ciudad, con crédito Ciudad",
+   "tope": 30000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "También online.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    6,
+    0
+   ],
+   "como_pagar": "Con QR de Mercado Pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Tope según la promo en la app.",
+   "fuente": "eldestapeweb.com",
+   "fuente_url": "https://www.eldestapeweb.com/sociedad/dias-hay-descuentos-mercado-pago-supermercados-noviembre-2026-obtenerlos-202611199120",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Tarjeta Carrefour",
+   "medios": [
+    "carrefour"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Tarjeta de crédito Carrefour Banco",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Descuento en caja. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/carrefour",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Tarjeta Carrefour",
+   "medios": [
+    "carrefour"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    1,
+    3,
+    5,
+    6,
+    0
+   ],
+   "como_pagar": "Mastercard Carrefour Banco, en un pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Online (web y app). No acumulable.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16402/carrefour-todas-las-promociones-bancarias-de-noviembre-2026.html",
+   "tipo": "descuento",
+   "canal": "online",
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Cuenta Digital Carrefour",
+   "medios": [
+    "carrefour"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    5
+   ],
+   "como_pagar": "Cuenta Digital de Carrefour Banco",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Acumulable con las otras promos.",
+   "fuente": "carrefour.com.ar",
+   "fuente_url": "https://www.carrefour.com.ar/descuentos-bancarios",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Cuenta Digital Carrefour",
+   "medios": [
+    "carrefour"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    6,
+    0
+   ],
+   "como_pagar": "Cuenta Digital de Carrefour Banco",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Hiper, Market, Express, Maxi y online. Acumulable (en Maxi no).",
+   "fuente": "carrefour.com.ar",
+   "fuente_url": "https://www.carrefour.com.ar/descuentos-bancarios",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Cuenta Digital Carrefour",
+   "medios": [
+    "carrefour"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    4
+   ],
+   "como_pagar": "Cuenta Digital de Carrefour Banco",
+   "tope": 10000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Solo compras online.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/carrefour",
+   "tipo": "descuento",
+   "canal": "online",
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Banco Patagonia",
+   "medios": [
+    "patagonia"
+   ],
+   "porcentaje": 25,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Visa débito o crédito Patagonia, en un pago",
+   "tope": 20000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Requiere Plan Sueldo Plus. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/carrefour",
+   "tipo": "reintegro",
+   "canal": "online",
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Club La Nación",
+   "medios": [
+    "clublanacion"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "como_pagar": "Con el cupón de Club La Nación",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Online, con Entrega Inmediata. Registrate 24 h antes. Una vez por día.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16402/carrefour-todas-las-promociones-bancarias-de-noviembre-2026.html",
+   "tipo": "descuento",
+   "canal": "online",
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "porcentaje": 10,
+   "dias": [
+    5
+   ],
+   "como_pagar": "Con dinero en cuenta de Mercado Pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Con exclusiones.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/carrefour/mercado-pago",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Disco",
+   "medio": "MODO (bancos adheridos)",
+   "medios": [
+    "modo"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    5,
+    6
+   ],
+   "como_pagar": "QR de MODO o la app de tu banco",
+   "tope": 25000,
+   "tope_periodo": "mes",
+   "tope_por": "banco",
+   "minimo": 100000,
+   "hasta": "2026-11-30",
+   "detalle": "Lo ofrecen Nación y otros bancos adheridos a MODO. Presencial y online.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16394/supermercados-banco-nacion-renueva-descuentos-en-tus-compras-de-noviembre-2026.html",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Banco Nación",
+   "medios": [
+    "nacion"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    1
+   ],
+   "como_pagar": "Con BNA+ MODO",
+   "tope": 25000,
+   "tope_periodo": "mes",
+   "tope_por": "persona",
+   "minimo": 75000,
+   "hasta": "2026-11-30",
+   "detalle": "Presencial y online.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16394/supermercados-banco-nacion-renueva-descuentos-en-tus-compras-de-noviembre-2026.html",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo, Disco, Vea y ChangoMás",
+   "medio": "Supervielle",
+   "medios": [
+    "supervielle"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Visa débito Supervielle o QR de MODO",
+   "tope": 25000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Para clientes con plan sueldo o jubilación en Supervielle. Tope de $ 25.000 con débito y $ 15.000 con QR.",
+   "fuente": "derechadiario.com.ar",
+   "fuente_url": "https://derechadiario.com.ar/economia/jubilados-como-aprovechar-descuentos-supermercados-en-noviembre-2026",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Diarco",
+   "medio": "Banco Nación",
+   "medios": [
+    "nacion"
+   ],
+   "porcentaje": 20,
+   "dias": [
+    5,
+    6,
+    0
+   ],
+   "como_pagar": "Con BNA+ MODO",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": 35000,
+   "hasta": "2026-11-29",
+   "detalle": "Diarco Barrio y Pueblo 20%; Diarco Mayorista 15%. Presencial.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16394/supermercados-banco-nacion-renueva-descuentos-en-tus-compras-de-noviembre-2026.html",
+   "tipo": "reintegro",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Diarco",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    6,
+    0
+   ],
+   "como_pagar": "Con QR de Mercado Pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Tope según la promo en la app.",
+   "fuente": "eldestapeweb.com",
+   "fuente_url": "https://www.eldestapeweb.com/sociedad/dias-hay-descuentos-mercado-pago-supermercados-noviembre-2026-obtenerlos-202611199120",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "The Food Market",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "porcentaje": 25,
+   "dias": [
+    1
+   ],
+   "como_pagar": "Con QR de Mercado Pago",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Tope según la promo en la app.",
+   "fuente": "eldestapeweb.com",
+   "fuente_url": "https://www.eldestapeweb.com/sociedad/dias-hay-descuentos-mercado-pago-supermercados-noviembre-2026-obtenerlos-202611199120",
+   "tipo": "descuento",
+   "canal": null,
+   "publico": null,
+   "desde": null
+  },
+  {
+   "rubro": "super",
+   "comercio": "Nini Mayorista",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni"
+   ],
+   "porcentaje": 15,
+   "dias": [
+    2
+   ],
+   "como_pagar": "Con Cuenta DNI en sucursales Nini",
+   "tope": 20000,
+   "tope_periodo": "dia",
+   "tope_por": "persona",
+   "minimo": null,
+   "hasta": "2026-11-30",
+   "detalle": "Algunas fuentes informan 20%: confirmá en la app.",
+   "fuente": "cronista.com",
+   "fuente_url": "https://www.cronista.com/informacion-gral/banco-provincia-anuncio-los-beneficios-de-cuenta-dni-en-noviembre-todos-los-descuentos-que-entran-este-mes",
    "tipo": "reintegro",
    "canal": null,
    "publico": null,
