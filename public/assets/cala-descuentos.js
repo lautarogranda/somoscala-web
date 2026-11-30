@@ -11,12 +11,15 @@
     ] },
     { g: 'Billeteras y apps', items: [
       ['modo', 'MODO'], ['mercadopago', 'Mercado Pago'], ['cuentadni', 'Cuenta DNI'], ['naranjax', 'Naranja X'],
-      ['uala', 'Ualá'], ['personalpay', 'Personal Pay'], ['appypf', 'App YPF'], ['shellbox', 'Shell Box'], ['appon', 'App ON (Axion)']
+      ['uala', 'Ualá'], ['personalpay', 'Personal Pay'], ['prex', 'Prex'], ['appypf', 'App YPF'], ['shellbox', 'Shell Box'], ['appon', 'App ON (Axion)']
     ] },
     { g: 'Tarjetas y otros', items: [
-      ['visa', 'Visa'], ['mastercard', 'Mastercard'], ['carrefour', 'Tarjeta o Cuenta Carrefour'], ['tarjetacoto', 'Tarjeta Coto'],
-      ['cotoapp', 'SuperApp Coto'], ['clublanacion', 'Club La Nación'], ['ciudadania', 'Ciudadanía Porteña'],
+      ['visa', 'Visa'], ['mastercard', 'Mastercard'], ['clublanacion', 'Club La Nación'], ['ciudadania', 'Ciudadanía Porteña'],
       ['jubilado', 'Soy jubilado/a o pensionado/a de ANSES']
+    ] },
+    { g: 'Apps y clubes de supermercados', items: [
+      ['clubdia', 'ClubDia (App Dia)'], ['cotoapp', 'SuperApp Coto'], ['tarjetacoto', 'Tarjeta Coto'],
+      ['carrefour', 'App, Cuenta o Tarjeta Carrefour'], ['masclub', 'MásClub (ChangoMás)']
     ] }
   ];
   var BANCOS = MEDIOS[0].items.map(function (x) { return x[0]; });
