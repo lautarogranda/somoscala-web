@@ -554,6 +554,170 @@
     dibujar();
   }
 
+  // ---------- Tu mes en una página ----------
+  // Resumen de un cierre: qué cambió contra el mes anterior (o el diagnóstico), cómo viene contra su plan,
+  // cuándo llega a cada objetivo y una sola acción para el mes siguiente. Lo usan Mi Cala y el mail del servidor.
+  // Nunca propone recortar el súper ni la comida de la casa: las acciones de gasto son solo sobre gastos opcionales.
+  var OPCIONALES = { afuera: 'comidas afuera y delivery', personales: 'ropa y cuidado personal', ocio: 'salidas, ocio y viajes', hormiga: 'otros gastos y gastos hormiga' };
+  function enPesos(par, dl) { return par ? (par.ars || 0) + (par.usd || 0) * dl : 0; }
+  function mesesEntre(m) { return m === 1 ? '1 mes' : m + ' meses'; }
+  function resumenMes(diag, cierres, ipc, periodo) {
+    var cs = (cierres || []).slice().sort(function (a, b) { return a.periodo < b.periodo ? -1 : 1; });
+    if (!diag || !cs.length) return null;
+    var idx = periodo ? cs.map(function (c) { return c.periodo; }).indexOf(periodo) : cs.length - 1;
+    if (idx < 0) return null;
+    var hasta = cs.slice(0, idx + 1), cierre = cs[idx], previo = idx > 0 ? cs[idx - 1] : null;
+    var ps = serie(diag, hasta, ipc), u = ps[ps.length - 1], a = ps[ps.length - 2];
+    var vs = previo ? periodoTexto(previo.periodo, false) : 'tu diagnóstico';
+    var dl = u.dolar || D.DOLAR_POR_DEFECTO;
+    var r = { periodo: cierre.periodo, mes: periodoTexto(cierre.periodo, false), mesAnio: periodoTexto(cierre.periodo), siguiente: periodoTexto(sumarMeses(cierre.periodo, 1), false), vs: vs, nota: cierre.nota || null };
+
+    // Índice
+    r.indice = { v: u.indice, ant: a.indice, d: u.indice != null && a.indice != null ? u.indice - a.indice : null, banda: u.banda, color: u.color };
+
+    // Números del mes contra el anterior
+    function kpi(k, t, v, ant, fmt, masEsMejor) {
+      var d = v != null && ant != null ? v - ant : null;
+      return { k: k, t: t, v: v, ant: ant, txt: v == null ? '–' : fmt(v), antTxt: ant == null ? '–' : fmt(ant), d: d,
+        bien: d == null || Math.abs(d) < 1e-9 ? null : (masEsMejor ? d > 0 : d < 0) };
+    }
+    r.kpis = [
+      kpi('ingresos', 'Ingresos', u.ingresos, a.ingresos, D.pesos, true),
+      kpi('gastos', 'Gastos', u.gastos, a.gastos, D.pesos, false),
+      kpi('ahorro', 'Te quedó', u.ahorro, a.ahorro, D.pesos, true),
+      kpi('patrimonio', 'Tus ahorros', u.patrimonioUSD, a.patrimonioUSD, usd, true)
+    ];
+    r.tasa = u.tasa; r.tasaAnt = a.tasa;
+    r.fondo = { meses: u.meses, ant: a.meses, meta: Number(diag.fondo_meses_objetivo) || 3 };
+
+    // Qué se movió: grupos de gasto con cambios relevantes
+    var antesFuente = previo || diag;
+    var cambios = [];
+    [[GRUPOS_VARIABLES, 'gastos_variables'], [GRUPOS_FIJOS, 'gastos_fijos']].forEach(function (par) {
+      var ahora = porGrupo(cierre[par[1]], par[0]), antes = porGrupo(antesFuente[par[1]], par[0]);
+      par[0].forEach(function (g) {
+        var v = enPesos(ahora[g.k], dl), w = enPesos(antes[g.k], dl), d = v - w;
+        if (Math.abs(d) >= 10000 && (w === 0 || Math.abs(d) / w >= 0.05)) cambios.push({ k: g.k, t: g.t, v: v, ant: w, d: d, pct: w ? d / w : null, opcional: !!OPCIONALES[g.k] });
+      });
+    });
+    cambios.sort(function (x, y) { return Math.abs(y.d) - Math.abs(x.d); });
+    r.cambios = cambios.slice(0, 3);
+
+    // Objetivos: cuándo llega a cada uno con lo que ahorró este mes, y si se movió contra el mes anterior
+    var objs = objetivosOrdenados(diag);
+    var baseHoy = { ahorroMensual: u.ahorro, ahorros: D.calcular(combinar(diag, cierre)).ahorros, dolar: dl };
+    var baseAnt = { ahorroMensual: a.ahorro, ahorros: D.calcular(combinar(diag, previo)).ahorros, dolar: a.dolar || dl };
+    r.objetivos = [];
+    r.plan = null;
+    if (objs.length) {
+      var p = planObjetivos(objs, baseHoy, 1), q = planObjetivos(objs, baseAnt, 1);
+      objs.forEach(function (o, k) {
+        var h = p.hitos[k], h0 = q.hitos[k];
+        var item = { que: o.que, monto: Number(o.monto), moneda: o.moneda === 'USD' ? 'USD' : 'ARS', fecha: D.fechaTexto(o.fecha) || null };
+        if (!h) { item.estado = 'lejos'; item.txt = 'Con lo que ahorraste este mes, tardarías más de 10 años.'; }
+        else {
+          item.cuando = mesTxt(mesDesdeHoy(h.mes));
+          item.tarde = h.plazo != null && h.mes > h.plazo ? h.mes - h.plazo : 0;
+          item.estado = item.tarde ? 'tarde' : 'ok';
+          item.txt = h.plazo == null ? 'Lo cumplís en ' + item.cuando + '.' : item.tarde ? 'Llegás en ' + item.cuando + ': ' + mesesEntre(item.tarde) + ' después de tu fecha.' : 'Llegás a tiempo (' + item.cuando + ').';
+          if (h0) { var mov = h.mes - h0.mes; item.mov = mov; if (mov) item.txt += ' ' + (mov < 0 ? 'Se adelantó ' + mesesEntre(-mov) : 'Se atrasó ' + mesesEntre(mov)) + ' respecto de ' + vs + '.'; }
+        }
+        r.objetivos.push(item);
+      });
+      // Cuánto haría falta ahorrar por mes (en dólares) para llegar a tiempo a todos los que tienen fecha
+      var conFecha = p.metas.some(function (m) { return m.plazo != null; });
+      if (conFecha) {
+        var ok = function (mensualUSD) {
+          var pl = planObjetivos(objs, { ahorroMensual: mensualUSD * dl, ahorros: baseHoy.ahorros, dolar: dl }, 1);
+          return pl.metas.every(function (m, k) { var h = pl.hitos[k]; return h && (m.plazo == null || h.mes <= m.plazo); });
+        };
+        var bajo = 0, alto = 1, n = 0;
+        while (!ok(alto) && n++ < 40) alto *= 2;
+        if (ok(alto)) { n = 0; while (n++ < 30) { var mid = (bajo + alto) / 2; if (ok(mid)) alto = mid; else bajo = mid; } }
+        var necesita = Math.ceil(alto * dl / 1000) * 1000, tiene = Math.max(0, u.ahorro);
+        r.plan = { necesita: necesita, tiene: tiene, ok: tiene >= necesita,
+          txt: tiene >= necesita
+            ? 'Para llegar a tiempo a tus objetivos necesitás ahorrar ' + D.pesos(necesita) + ' por mes. Este mes te quedaron ' + D.pesos(tiene) + ': vas en plan.'
+            : 'Para llegar a tiempo a tus objetivos necesitás ahorrar ' + D.pesos(necesita) + ' por mes. Este mes te quedaron ' + D.pesos(tiene) + ': te faltaron ' + D.pesos(Math.ceil((necesita - tiene) / 1000) * 1000) + '.' };
+      }
+    }
+    if (!r.plan && u.tasa != null) {
+      r.plan = { ok: u.tasa >= 0.2, txt: 'Lo recomendado es ahorrar el 20% de lo que ganás. Este mes te quedó el ' + D.pct(Math.max(u.tasa, -9.99)) + (u.tasa >= 0.2 ? ': vas muy bien.' : '.') };
+    }
+
+    // Una sola acción para el mes que viene
+    var sig = r.siguiente, ac = null;
+    var subeOpc = cambios.filter(function (c) { return c.opcional && c.d >= 20000 && (c.pct == null || c.pct >= 0.15); })[0];
+    var tarde = r.objetivos.filter(function (o) { return o.estado === 'tarde' || o.estado === 'lejos'; })[0];
+    if (u.tasa != null && u.tasa < 0) {
+      ac = { t: 'Volvé a ponerte en positivo', b: 'En ' + r.mes + ' gastaste ' + D.pesos(-u.ahorro) + ' más de lo que ganaste. Para ' + sig + ', elegí uno de tus gastos opcionales (salidas, delivery, ropa) y decidí hoy cuánto vas a gastar ahí en todo el mes.' };
+    } else if (u.tarjeta === 'pago_parcial') {
+      ac = { t: 'Pagá el total de la tarjeta', b: 'Pagar solo una parte hace que el resto genere intereses muy altos. En ' + sig + ', antes de sumar ahorro, usá lo que te quede para cancelar el saldo.' };
+    } else if (subeOpc) {
+      ac = { t: 'Ponele un tope a ' + OPCIONALES[subeOpc.k], b: 'En ' + r.mes + ' fueron ' + D.pesos(subeOpc.v) + ', ' + D.pesos(subeOpc.d) + ' más que en ' + vs + '. No hace falta dejarlo: decidí cuánto querés gastar ahí en ' + sig + ' y anotalo donde lo veas.' };
+    } else if (tarde && r.plan && r.plan.necesita && !r.plan.ok) {
+      ac = { t: 'Sumá ' + D.pesos(Math.ceil((r.plan.necesita - r.plan.tiene) / 1000) * 1000) + ' por mes a tu ahorro', b: 'Es lo que te falta para llegar a tiempo a ' + (tarde.que || 'tus objetivos') + '. Si no se puede todo junto, empezá por la mitad y separalo el mismo día que cobrás.' };
+    } else if (u.meses != null && u.meses < r.fondo.meta && u.ahorro > 0) {
+      var faltaFondo = (r.fondo.meta - u.meses) * u.gastos, mesesF = Math.ceil(faltaFondo / u.ahorro);
+      ac = { t: 'Seguí armando tu fondo de emergencia', b: 'Hoy tus ahorros cubren ' + mesesTxt(u.meses) + ' de gastos y tu meta es ' + r.fondo.meta + '. Si separás lo que te quedó este mes, en unos ' + mesesEntre(mesesF) + ' lo completás.' };
+    } else {
+      var cm = consejoDelMes(diag, hasta, new Date(Number(cierre.periodo.slice(0, 4)), Number(cierre.periodo.slice(5, 7)), 1));
+      ac = { t: cm.t, b: cm.b };
+    }
+    r.accion = ac;
+
+    // Logros de este mes
+    r.logros = logros(diag, ps).hechos.filter(function (l) { return l.cuando === cierre.periodo; }).map(function (l) { return l.t; });
+    return r;
+  }
+  function flecha(d, bien, fmt) {
+    if (d == null || Math.abs(d) < 1e-9) return '<span class="rm-d">igual</span>';
+    return '<span class="rm-d ' + (bien ? 'up' : 'down') + '">' + (d > 0 ? '▲ ' : '▼ ') + fmt(Math.abs(d)) + '</span>';
+  }
+  function renderResumen(cont, diag, cierres, ipc, opciones) {
+    opciones = opciones || {};
+    asegurarEstilos();
+    if (!document.getElementById('rm-css')) {
+      var st = document.createElement('style'); st.id = 'rm-css';
+      st.textContent = '.rm-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}.rm-cab select{width:auto;min-width:170px}' +
+        '.rm-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;margin-top:18px}.rm-ix{text-align:center;min-width:120px}.rm-ix .n{font-family:Fraunces,serif;font-variation-settings:"opsz" 144,"wght" 380;font-size:64px;line-height:1}.rm-ix small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:4px}' +
+        '.rm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.rm-kpi{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 14px}.rm-kpi .k{font-size:12px;color:var(--muted);font-weight:600}.rm-kpi .v{font-family:Fraunces,serif;font-variation-settings:"opsz" 144,"wght" 420;font-size:20px;white-space:nowrap;margin:2px 0}' +
+        '.rm-d{display:inline-block;font-size:12px;font-weight:600;border-radius:100px;padding:2px 9px;background:var(--bruma);white-space:nowrap}.rm-d.up{background:#E5EEE6;color:#2f6b3b}.rm-d.down{background:#F6E7E1;color:#A4513B}' +
+        '.rm-sec{margin-top:24px}.rm-sec h3{font-size:14px;font-weight:700;margin-bottom:8px}.rm-sec ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.rm-sec li{font-size:14.5px;line-height:1.5;padding-left:16px;position:relative}.rm-sec li:before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--arcilla)}' +
+        '.rm-sec li.ok:before{background:#119B7F}.rm-sec li.mal:before{background:#C46E36}.rm-plan{font-size:15px;line-height:1.55;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--linea)}' +
+        '.rm-accion{margin-top:24px;background:var(--tinta2,#383F45);color:var(--papel,#F4F1EA);border-radius:18px;padding:20px 22px}.rm-accion .e{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#DCC9BA}.rm-accion h3{font-family:Fraunces,serif;font-weight:400;font-size:24px;margin:6px 0 6px;color:inherit}.rm-accion p{opacity:.9;max-width:62ch;margin:0}' +
+        '.rm-logros{display:flex;flex-wrap:wrap;gap:8px}' +
+        '@media(max-width:720px){.rm-top{grid-template-columns:1fr;gap:14px}.rm-ix{text-align:left;display:flex;align-items:baseline;gap:12px}.rm-ix .n{font-size:52px}.rm-kpis{grid-template-columns:1fr 1fr}}';
+      document.head.appendChild(st);
+    }
+    var cs = (cierres || []).slice().sort(function (x, y) { return x.periodo < y.periodo ? -1 : 1; });
+    var per = opciones.periodo || (cs.length ? cs[cs.length - 1].periodo : null);
+    var r = resumenMes(diag, cs, ipc, per);
+    if (!r) { cont.innerHTML = ''; return null; }
+    var quien = opciones.asesor ? 'Su' : 'Tu';
+    var h = '<div class="rm-cab"><div><div class="eyebrow" style="margin-bottom:6px">' + quien + ' mes en una página</div><h2>' + ESC(r.mesAnio) + '</h2>' +
+      '<p class="muted" style="font-size:13.5px;margin-top:4px">Comparado con ' + ESC(r.vs) + '.</p></div>' +
+      (cs.length > 1 ? '<label class="muted" style="font-size:13px">Ver otro mes <select class="rm-sel">' + cs.slice().reverse().map(function (c) { return '<option value="' + c.periodo + '"' + (c.periodo === r.periodo ? ' selected' : '') + '>' + periodoTexto(c.periodo) + '</option>'; }).join('') + '</select></label>' : '') + '</div>';
+    h += '<div class="rm-top"><div class="rm-ix"><span class="n">' + (r.indice.v == null ? '–' : r.indice.v) + '</span><small>Índice CALA' + (r.indice.banda ? '<br><span style="color:' + r.indice.color + '">●</span> ' + ESC(r.indice.banda) : '') + '</small>' +
+      (r.indice.d == null ? '' : '<div style="margin-top:6px">' + flecha(r.indice.d, r.indice.d > 0, function (v) { return v + (v === 1 ? ' punto' : ' puntos'); }) + '</div>') + '</div>' +
+      '<div class="rm-kpis">' + r.kpis.map(function (k) {
+        return '<div class="rm-kpi"><div class="k">' + k.t + '</div><div class="v">' + k.txt + '</div>' + flecha(k.d, k.bien, k.k === 'patrimonio' ? usd : D.pesos) + '</div>';
+      }).join('') + '</div></div>';
+    if (r.plan) h += '<div class="rm-sec"><h3>Respecto de ' + (opciones.asesor ? 'su' : 'tu') + ' plan</h3><div class="rm-plan">' + ESC(r.plan.txt) + '</div></div>';
+    if (r.objetivos.length) h += '<div class="rm-sec"><h3>' + quien + 's objetivos</h3><ul>' + r.objetivos.map(function (o) {
+      return '<li class="' + (o.estado === 'ok' ? 'ok' : 'mal') + '"><b>' + ESC(o.que) + '</b>' + (o.fecha ? ' <span class="muted">(meta: ' + ESC(o.fecha) + ')</span>' : '') + ' · ' + ESC(o.txt) + '</li>';
+    }).join('') + '</ul></div>';
+    if (r.cambios.length) h += '<div class="rm-sec"><h3>Qué se movió</h3><ul>' + r.cambios.map(function (c) {
+      return '<li><b>' + ESC(c.t) + ':</b> ' + D.pesos(c.v) + ' <span class="muted">(' + (c.d > 0 ? '+' : '−') + D.pesos(Math.abs(c.d)) + (c.pct != null ? ', ' + (c.d > 0 ? '+' : '−') + Math.round(Math.abs(c.pct) * 100) + '%' : '') + ')</span></li>';
+    }).join('') + '</ul></div>';
+    if (r.logros.length) h += '<div class="rm-sec"><h3>Logros de este mes</h3><div class="rm-logros">' + r.logros.map(function (l) { return '<span class="evo-logro"><b aria-hidden="true">✓</b>' + ESC(l) + '</span>'; }).join('') + '</div></div>';
+    h += '<div class="rm-accion"><div class="e">' + (opciones.asesor ? 'Su acción para ' : 'Tu acción para ') + ESC(r.siguiente) + '</div><h3>' + ESC(r.accion.t) + '</h3><p>' + ESC(r.accion.b) + '</p></div>';
+    cont.innerHTML = h;
+    var sel = cont.querySelector('.rm-sel');
+    if (sel) sel.addEventListener('change', function () { renderResumen(cont, diag, cierres, ipc, Object.assign({}, opciones, { periodo: sel.value })); });
+    return r;
+  }
+
 
   // ---------- Consejo del mes: según el pilar más flojo del Índice, rota cada mes ----------
   var CONSEJOS = {
@@ -606,6 +770,6 @@
     VERSION_INDICE: VERSION_INDICE, GRUPOS_FIJOS: GRUPOS_FIJOS, GRUPOS_VARIABLES: GRUPOS_VARIABLES,
     periodoDe: periodoDe, sumarMeses: sumarMeses, mesAnterior: mesAnterior, periodoTexto: periodoTexto, periodoCorto: periodoCorto,
     precarga: precarga, aCierre: aCierre, combinar: combinar, fotoIndice: fotoIndice, serie: serie, logros: logros,
-    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, baseProyeccion: baseProyeccion, renderProyeccion: renderProyeccion, consejoDelMes: consejoDelMes, renderConsejo: renderConsejo, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
+    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, baseProyeccion: baseProyeccion, renderProyeccion: renderProyeccion, consejoDelMes: consejoDelMes, renderConsejo: renderConsejo, resumenMes: resumenMes, renderResumen: renderResumen, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
   };
 })();

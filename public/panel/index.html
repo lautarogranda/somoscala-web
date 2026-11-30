@@ -85,9 +85,9 @@ details.todo summary{cursor:pointer;font-weight:600}
 </main>
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
-<script src="/assets/cala-app.js"></script>
-<script src="/assets/cala-diagnostico.js"></script>
-<script src="/assets/cala-evolucion.js"></script>
+<script src="/assets/cala-app.js?v=20261129e"></script>
+<script src="/assets/cala-diagnostico.js?v=20261129e"></script>
+<script src="/assets/cala-evolucion.js?v=20261129e"></script>
 <script>
 (async function () {
   var s = await cala.exigirSesion();
@@ -223,6 +223,7 @@ details.todo summary{cursor:pointer;font-weight:600}
     if (d.estado !== 'completo') h += '<div class="msg" style="background:var(--bruma);margin-top:20px">Diagnóstico en curso: va por el paso ' + d.paso_actual + ' de 7. Los números pueden estar incompletos.</div>';
 
     var ix = a.indice;
+    if (d.estado === 'completo' && x.cs.length) h += '<div class="panel" id="resumen-mes"></div>';
     if (d.estado === 'completo') {
       h += '<div class="panel"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2>Evolución</h2>' +
         (debeCierre(x) ? '<span class="pill">No cargó el cierre de ' + E.periodoTexto(ANTERIOR, false) + '</span>' : '') + '</div>' +
@@ -300,6 +301,7 @@ details.todo summary{cursor:pointer;font-weight:600}
       '</details></div>';
 
     v.innerHTML = h;
+    if ($('resumen-mes')) E.renderResumen($('resumen-mes'), d, x.cs, ipc, { asesor: true });
     if ($('evo')) E.render($('evo'), d, x.cs, ipc, { asesor: true });
     if ($('proy')) E.renderProyeccion($('proy'), d, x.cs, { asesor: true });
     conectarPlan(x);
