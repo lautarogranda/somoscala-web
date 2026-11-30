@@ -3,19 +3,22 @@
 //  - "recordatorios": el día 1 y el día 5 (pg_cron) recuerda el cierre del mes anterior a quien no lo hizo.
 //  - "actualizaciones": (pg_cron cada 5 min) si alguien editó un cierre ya avisado y hace 10 minutos que no lo toca,
 //    manda al asesor el aviso actualizado con qué cambió (solo planes Acompañamiento y Hogar).
+//  - "resumenes": (pg_cron cada 5 min) "Tu mes en una página": mail al cliente con plan 10 minutos después de su cierre.
+//  - "vista_resumen": { user_id, periodo? } devuelve el HTML de ese mail sin mandarlo.
 //  - "ipc": actualiza la tabla ipc con la serie oficial del INDEC (para mostrar montos en pesos de hoy).
 // Todo es idempotente: llamarla de más no manda mails repetidos.
 // Secrets: RESEND_API_KEY, AVISO_EMAIL, AVISO_FROM (opcional).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import "./shim.ts";
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@64afed559daaa9e067c09a859fce678ef8e313c0/public/assets/cala-diagnostico.js";
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@64afed559daaa9e067c09a859fce678ef8e313c0/public/assets/cala-evolucion.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@90b417f8e1204835cd9a0c5300aac58186207334/public/assets/cala-diagnostico.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@90b417f8e1204835cd9a0c5300aac58186207334/public/assets/cala-evolucion.js";
+import { mailResumen, asuntoResumen } from "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@90b417f8e1204835cd9a0c5300aac58186207334/supabase/functions/cierres-mensuales/resumen.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const WEB = "https://somoscala.lat";
 const D = (globalThis as any).calaDiag;
 const E = (globalThis as any).calaEvo;
-const META = ["id", "user_id", "estado", "paso_actual", "creado_at", "actualizado_at", "completado_at", "aviso_enviado_at", "aviso_snapshot", "cambios_pendientes_at", "indice"];
+const META = ["id", "user_id", "estado", "paso_actual", "creado_at", "actualizado_at", "completado_at", "aviso_enviado_at", "aviso_snapshot", "cambios_pendientes_at", "indice", "resumen_enviado_at"];
 const datosDe = (row: any) => Object.fromEntries(Object.entries(row || {}).filter(([k]) => !META.includes(k)));
 // Serie del IPC nacional, nivel general (INDEC, base dic-2016), en la API de series de tiempo del Estado.
 const IPC_URL = "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELNAL_DICI_M_26&format=json&limit=1000";
@@ -103,7 +106,48 @@ Deno.serve(async (req: Request) => {
       return Response.json({ ok: true, meses: filas.length, ultimo: filas[filas.length - 1] });
     }
 
+    // Datos para "Tu mes en una página"
+    const resumenDe = async (userId: string, periodo: string | null) => {
+      const [{ data: p }, { data: diag }, { data: cs }, { data: ipc }] = await Promise.all([
+        sb.from("perfiles").select("*").eq("id", userId).maybeSingle(),
+        sb.from("diagnosticos").select("*").eq("user_id", userId).maybeSingle(),
+        sb.from("cierres").select("*").eq("user_id", userId).order("periodo"),
+        sb.from("ipc").select("periodo, indice"),
+      ]);
+      if (!diag || !cs || !cs.length) return null;
+      const r = E.resumenMes(diag, cs, ipc || [], periodo);
+      return r ? { p, r } : null;
+    };
+    if (accion === "vista_resumen") {
+      const x = await resumenDe(String(body.user_id), body.periodo || null);
+      if (!x) return Response.json({ omitido: "sin cierres" });
+      return new Response(mailResumen(x.p?.nombre || "", x.r), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    }
+
     if (!key) return Response.json({ omitido: "falta RESEND_API_KEY" });
+
+    if (accion === "resumenes") {
+      const limite = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+      const desde = new Date(Date.now() - 20 * 86400000).toISOString();
+      const { data: lista } = await sb.from("cierres").select("id, user_id, periodo").is("resumen_enviado_at", null).lt("actualizado_at", limite).gt("creado_at", desde);
+      const ids = [...new Set((lista || []).map((c: any) => c.user_id))];
+      const { data: conAcceso } = ids.length ? await sb.rpc("usuarios_con_acceso", { p_ids: ids }) : { data: [] };
+      const ok = new Set((conAcceso || []).map((x: any) => typeof x === "string" ? x : x.usuarios_con_acceso));
+      const hechos: any[] = [];
+      for (const c of lista || []) {
+        if (!ok.has(c.user_id)) continue;
+        // Reserva el envío antes de mandar (si la función corre dos veces, no duplica)
+        const { data: res } = await sb.from("cierres").update({ resumen_enviado_at: new Date().toISOString() }).eq("id", c.id).is("resumen_enviado_at", null).select("id");
+        if (!res || !res.length) continue;
+        const x = await resumenDe(c.user_id, c.periodo);
+        if (!x || !x.p?.email) { hechos.push({ cierre: c.id, omitido: "sin datos" }); continue; }
+        const err = await enviar(key, from, [x.p.email], asuntoResumen(x.r), mailResumen(x.p.nombre || "", x.r));
+        if (err) { await sb.from("cierres").update({ resumen_enviado_at: null }).eq("id", c.id); hechos.push({ cierre: c.id, error: err }); }
+        else hechos.push({ cierre: c.id, enviado: true });
+        await pausa(600);
+      }
+      return Response.json({ ok: true, hechos });
+    }
 
     // Aviso al asesor de un cierre (nuevo o actualizado)
     const avisar = async (c: any, actualizacion: null | { antes: any; cambios: string[] | null }) => {
