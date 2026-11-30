@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descuentos · Cala</title>
+<meta name="description" content="Los descuentos de bancos y billeteras para súper, nafta, farmacia y transporte en AMBA, verificados todos los días. Gratis con tu cuenta de Cala.">
+<link rel="stylesheet" href="/assets/cala.css">
+<style>
+.app{max-width:1120px}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.cab p{max-width:56ch}
+
+/* Mis medios de pago */
+.medios{margin-top:28px}
+.medios-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.medios-cab h2{font-size:22px}
+.medios-res{font-size:14.5px;color:var(--muted)}
+.medios-res b{color:var(--tinta)}
+.grupo{margin-top:14px}
+.grupo h3{font-family:'Jakarta',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--linea);border-radius:100px;padding:7px 14px;cursor:pointer;color:var(--tinta);transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--arcilla)}
+.chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--papel)}
+.chip:focus-visible{outline:2px solid var(--arcilla);outline-offset:2px}
+.guardado{font-size:13px;color:var(--ok);font-weight:600}
+
+/* Ahorro estimado */
+.estim{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--tinta);color:var(--papel);border-radius:22px;padding:24px 28px}
+.estim .n{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 380;font-size:clamp(34px,5vw,48px);line-height:1}
+.estim .n small{display:block;font-family:'Jakarta',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.04em;opacity:.7;margin-top:6px}
+.estim p{font-size:15px;opacity:.9;line-height:1.5}
+.estim ul{list-style:none;padding:0;margin:8px 0 0;font-size:14px;opacity:.9}
+.estim li{padding:2px 0}
+.estim li b{color:#E9D6C8}
+
+/* Controles */
+.ctrl{position:sticky;top:0;z-index:5;background:var(--papel);padding:14px 0 12px;margin-top:30px;border-bottom:1px solid var(--linea)}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dia{font:inherit;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:8px 4px;cursor:pointer;color:var(--tinta);text-align:center;line-height:1.2}
+.dia b{display:block;font-size:14px}
+.dia span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.dia[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--papel)}
+.dia[aria-pressed="true"] span{color:rgba(244,241,234,.7)}
+.fila-ctrl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.solo{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;user-select:none}
+.solo input{width:18px;height:18px;accent-color:var(--tinta)}
+
+/* Promos */
+.rubro{margin-top:30px}
+.rubro-cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.rubro-cab h2{font-size:24px}
+.rubro-cab span{font-size:13.5px;color:var(--muted)}
+.promos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.promo{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px;position:relative}
+.promo.mia{border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
+.promo-top{display:flex;gap:14px;align-items:flex-start}
+.pct{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 420;font-size:38px;line-height:.95;min-width:78px;color:var(--tinta)}
+.pct small{display:block;font-family:'Jakarta',sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.que{flex:1;min-width:0}
+.que b{display:block;font-size:16.5px;line-height:1.3}
+.que .con{font-size:14.5px;margin-top:2px}
+.que .como{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.4}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:100px;padding:3px 9px;background:#E5EEE6;color:#2f6b3b;margin-bottom:6px}
+.badge.jub{background:#F1ECE2;color:#7A5A45}
+.datos{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;padding-top:8px;border-top:1px solid var(--bruma)}
+.datos span{white-space:nowrap}
+.datos .clave{font-weight:700}
+.det{font-size:13px;color:var(--muted);line-height:1.45}
+.pie{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);margin-top:auto;padding-top:4px}
+.pie a{color:var(--muted)}
+.pie button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.pie button:focus-visible{outline:2px solid var(--arcilla)}
+.vacio{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--linea);border-radius:18px}
+
+/* Semana del súper */
+.semana{margin-top:44px}
+.semana h2{font-size:24px}
+.tabla-sem{overflow-x:auto;margin-top:12px;border:1px solid var(--linea);border-radius:16px;background:#fff}
+.tabla-sem table{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}
+.tabla-sem th,.tabla-sem td{padding:10px 10px;border-bottom:1px solid var(--bruma);text-align:center;vertical-align:top}
+.tabla-sem th{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--fbfa)}
+.tabla-sem th.hoy{color:var(--tinta)}
+.tabla-sem td.cad{text-align:left;font-weight:700;position:sticky;left:0;background:#fff;white-space:nowrap}
+.tabla-sem td b{display:block;font-family:'Fraunces',serif;font-size:19px;font-weight:400;font-variation-settings:'opsz' 144,'wght' 420}
+.tabla-sem td span{display:block;color:var(--muted);font-size:11.5px;line-height:1.3}
+.tabla-sem td.top b{color:#2f6b3b}
+.tabla-sem tr:last-child td{border-bottom:0}
+.tabla-sem td.vac{color:var(--linea)}
+
+.aviso{margin-top:36px;font-size:13px;color:var(--muted);max-width:76ch;line-height:1.55}
+
+@media(max-width:760px){
+  .estim{grid-template-columns:1fr;padding:20px}
+  .dias{gap:4px}
+  .dia{padding:7px 2px;border-radius:12px}
+  .dia b{font-size:13px}
+  .dia span{display:none}
+  .promos{grid-template-columns:1fr}
+  .ctrl{position:static;padding-top:6px}
+  #rubros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px}
+  #rubros::-webkit-scrollbar{display:none}
+  #rubros .chip{flex:none}
+  .pct{font-size:32px;min-width:66px}
+}
+
+/* Sin cuenta */
+.gate{margin-top:26px;border-radius:22px;border:1px solid var(--linea);background:#fff;padding:30px 32px;max-width:640px}
+.gate h2{font-size:clamp(24px,3vw,30px);margin-bottom:8px}
+.gate ul{margin:14px 0 20px;padding:0;list-style:none}
+.gate li{position:relative;padding-left:26px;margin:9px 0;font-size:15px;line-height:1.45}
+.gate li:before{content:'';position:absolute;left:4px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--arcilla)}
+.gate-acc{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav class="app-nav"><div class="in">
+  <a href="/" class="brand">cala<span class="dot">.</span></a>
+  <div class="links">
+    <a href="/economia/" class="opt-hide">Economía del día</a>
+    <a href="/descuentos/" aria-current="page" style="opacity:1;font-weight:700">Descuentos</a>
+    <a href="/ingresar/?volver=/descuentos/" id="nav-cuenta">Ingresar</a>
+  </div>
+</div></nav>
+
+<main class="app">
+  <div class="cab">
+    <div>
+      <div class="eyebrow">Descuentos</div>
+      <h1>Pagá menos en lo que ya comprás</h1>
+    </div>
+    <p class="muted">Promos de bancos y billeteras en súper, nafta, farmacia y transporte del AMBA, revisadas todos los días. Conviene usarlas solo para lo que ibas a comprar igual.</p>
+  </div>
+
+  <div class="gate hidden" id="gate">
+    <div class="eyebrow">Gratis, con tu cuenta</div>
+    <h2>Creá tu cuenta y mirá qué descuento te toca hoy</h2>
+    <ul>
+      <li>Las promos del día en súper, nafta, farmacia y transporte, con topes y condiciones claras.</li>
+      <li>Marcás tus bancos y billeteras una vez y ves primero lo que podés usar.</li>
+      <li>Cuánto podrías recuperar por mes en el súper con los medios de pago que ya tenés.</li>
+    </ul>
+    <div class="gate-acc">
+      <a class="btn" href="/registro/?volver=/descuentos/">Crear mi cuenta gratis</a>
+      <a class="textlink" href="/ingresar/?volver=/descuentos/">Ya tengo cuenta</a>
+    </div>
+  </div>
+
+  <div class="hidden" id="contenido">
+    <section class="panel medios" aria-labelledby="medios-h">
+      <div class="medios-cab">
+        <h2 id="medios-h">Tus medios de pago</h2>
+        <span class="medios-res" id="medios-res"></span>
+      </div>
+      <p class="muted" style="font-size:14px;margin-top:4px" id="medios-ayuda">Marcá tus bancos y billeteras y te mostramos primero lo que podés usar. Lo guardamos en tu cuenta.</p>
+      <div id="medios-chips"></div>
+      <div style="margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="btn ghost hidden" id="medios-editar">Editar mis medios</button>
+        <span class="guardado hidden" id="guardado" role="status">Guardado</span>
+      </div>
+    </section>
+
+    <div id="estim"></div>
+
+    <div class="ctrl" id="ctrl">
+      <div class="dias" id="dias" role="toolbar" aria-label="Elegí el día"></div>
+      <div class="fila-ctrl">
+        <div class="chips" id="rubros" role="toolbar" aria-label="Filtrar por rubro"></div>
+        <label class="solo" id="solo-lbl"><input type="checkbox" id="solo"> Solo lo que puedo usar</label>
+      </div>
+    </div>
+
+    <div id="lista"><p class="muted" style="margin-top:24px">Cargando…</p></div>
+
+    <section class="semana" aria-labelledby="sem-h">
+      <h2 id="sem-h">Tu semana del súper</h2>
+      <p class="muted" style="font-size:14px;margin-top:4px" id="sem-sub">El mejor descuento de cada cadena, día por día.</p>
+      <div class="tabla-sem" id="semana"></div>
+    </section>
+
+    <p class="aviso" id="aviso">Cala no tiene acuerdos con estos bancos, billeteras ni comercios: los mostramos solo para que ahorres. Las promos cambian seguido y tienen letra chica (topes, mínimos, días y forma de pago): confirmá en la app de tu banco o billetera antes de pagar. Si pagás con tarjeta de crédito, pagá el total del resumen: los intereses se comen cualquier descuento.</p>
+  </div>
+</main>
+
+<script src="/assets/vendor/supabase-2.119.2.js"></script>
+<script src="/assets/cala-app.js"></script>
+<script src="/assets/cala-descuentos.js"></script>
+<script>
+(async function () {
+  var X = window.calaDescuentos, $ = function (id) { return document.getElementById(id); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var s = await cala.sesion();
+  if (!s) { $('gate').classList.remove('hidden'); return; }
+  $('contenido').classList.remove('hidden');
+  $('nav-cuenta').textContent = 'Mi Cala'; $('nav-cuenta').href = '/mi-cala/';
+
+  var uid = s.user.id, hoy = X.hoyAR(), diaHoy = hoy.getDay();
+  var promos = [], mis = [], editando = false, dia = diaHoy, rubro = 'todo', gastoSuper = 0, reportadas = {};
+
+  // ---------- Datos ----------
+  var r = await Promise.all([
+    X.cargar().catch(function () { return null; }),
+    cala.sb.from('perfiles').select('medios_pago').eq('id', uid).maybeSingle(),
+    cala.sb.from('diagnosticos').select('gastos_variables,dolar_referencia').eq('user_id', uid).maybeSingle(),
+    X.ultimaCorrida().catch(function () { return null; }),
+    cala.sb.from('descuentos_reportes').select('descuento_id').eq('user_id', uid)
+  ]);
+  if (r[0] === null) { $('lista').innerHTML = '<div class="vacio" style="margin-top:24px">No pudimos cargar los descuentos. Probá de nuevo en un rato.</div>'; return; }
+  promos = r[0];
+  mis = (r[1].data && r[1].data.medios_pago) || [];
+  gastoSuper = X.gastoSuperDe(r[2].data);
+  ((r[4] && r[4].data) || []).forEach(function (x) { reportadas[x.descuento_id] = 1; });
+  if (r[3]) {
+    var f = new Date(r[3]);
+    $('aviso').insertAdjacentHTML('afterbegin', '<b>Última revisión: ' + f.toLocaleDateString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: 'numeric', month: 'long' }) + ' a las ' + f.toLocaleTimeString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', hour: '2-digit', minute: '2-digit' }) + '.</b> ');
+  }
+  $('solo').checked = mis.length > 0;
+
+  // ---------- Mis medios ----------
+  function pintarMedios() {
+    var abierto = editando || !mis.length;
+    $('medios-chips').classList.toggle('hidden', !abierto);
+    $('medios-ayuda').classList.toggle('hidden', !abierto);
+    $('medios-editar').classList.toggle('hidden', abierto);
+    $('medios-res').innerHTML = mis.length ? 'Tenés: <b>' + mis.map(function (k) { return esc(X.NOMBRE[k] || k); }).join(', ') + '</b>' : '';
+    if (!abierto) return;
+    $('medios-chips').innerHTML = X.MEDIOS.map(function (g) {
+      return '<div class="grupo"><h3>' + g.g + '</h3><div class="chips">' + g.items.map(function (it) {
+        return '<button type="button" class="chip" data-k="' + it[0] + '" aria-pressed="' + (mis.indexOf(it[0]) >= 0) + '">' + esc(it[1]) + '</button>';
+      }).join('') + '</div></div>';
+    }).join('') + '<div style="margin-top:16px"><button type="button" class="btn" id="medios-listo">Listo</button></div>';
+  }
+  var guardarT = null;
+  function guardar() {
+    clearTimeout(guardarT);
+    guardarT = setTimeout(async function () {
+      var g = await cala.sb.from('perfiles').update({ medios_pago: mis }).eq('id', uid);
+      if (!g.error) { $('guardado').classList.remove('hidden'); setTimeout(function () { $('guardado').classList.add('hidden'); }, 1800); }
+    }, 500);
+  }
+  $('medios-chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (b) {
+      var k = b.dataset.k, i = mis.indexOf(k);
+      if (i >= 0) mis.splice(i, 1); else mis.push(k);
+      b.setAttribute('aria-pressed', i < 0);
+      if (mis.length) $('solo').checked = true;
+      guardar(); pintarTodo(false);
+      return;
+    }
+    if (e.target.id === 'medios-listo') { editando = false; pintarMedios(); }
+  });
+  $('medios-editar').addEventListener('click', function () { editando = true; pintarMedios(); });
+
+  // ---------- Ahorro estimado en el súper ----------
+  function pintarEstim() {
+    if (!gastoSuper || !mis.length) { $('estim').innerHTML = ''; return; }
+    var e = X.estimarSuper(promos, mis, gastoSuper);
+    if (!e || e.ahorro < 1000) { $('estim').innerHTML = ''; return; }
+    var top = e.usadas.slice().sort(function (a, b) { return b.ahorro - a.ahorro; }).slice(0, 3);
+    $('estim').innerHTML = '<div class="estim"><div class="n">hasta ' + X.pesos(e.ahorro) + '<small>POR MES EN EL SÚPER</small></div>' +
+      '<div><p>Con lo que gastás en el súper (' + X.pesos(gastoSuper) + ' por mes, según tu diagnóstico) y tus medios de pago, eso es lo que podrías recuperar si concentrás las compras en estas promos:</p><ul>' +
+      top.map(function (u) { return '<li><b>' + esc(u.p.comercio) + '</b> · ' + esc(X.diasTexto(u.p).toLowerCase()) + ' con ' + esc(u.p.medio) + ' (' + Math.round(u.p.porcentaje) + '%): hasta ' + X.pesos(u.ahorro) + '</li>'; }).join('') +
+      '</ul></div></div>';
+  }
+
+  // ---------- Días y rubros ----------
+  function pintarDias() {
+    var orden = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return (diaHoy + i) % 7; });
+    $('dias').innerHTML = orden.map(function (d) {
+      var n = promos.filter(function (p) { return X.aplicaDia(p, d) && (!$('solo').checked || X.puedeUsar(p, mis)); }).length;
+      return '<button type="button" class="dia" data-d="' + d + '" aria-pressed="' + (d === dia) + '"><b>' + (d === diaHoy ? 'Hoy' : X.DIAS_CORTO[d]) + '</b><span>' + n + ' promos</span></button>';
+    }).join('');
+  }
+  $('dias').addEventListener('click', function (e) { var b = e.target.closest('.dia'); if (!b) return; dia = Number(b.dataset.d); pintarTodo(false); });
+  function pintarRubros() {
+    $('rubros').innerHTML = [['todo', 'Todo']].concat(X.RUBROS).map(function (x) {
+      return '<button type="button" class="chip" data-r="' + x[0] + '" aria-pressed="' + (rubro === x[0]) + '">' + x[1] + '</button>';
+    }).join('');
+  }
+  $('rubros').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; rubro = b.dataset.r; pintarTodo(false); });
+  $('solo').addEventListener('change', function () { pintarTodo(false); });
+
+  // ---------- Tarjetas ----------
+  function vigencia(p) {
+    if (!p.hasta) return '';
+    var f = new Date(p.hasta + 'T12:00:00');
+    return 'Hasta el ' + f.toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' });
+  }
+  function verificada(p) {
+    var h = (Date.now() - new Date(p.verificado_at).getTime()) / 3600000;
+    return h < 24 ? 'Revisada hoy' : h < 48 ? 'Revisada ayer' : 'Revisada hace ' + Math.floor(h / 24) + ' días';
+  }
+  function tarjeta(p) {
+    var mia = X.puedeUsar(p, mis), g = X.gastoParaTope(p);
+    var datos = ['<span class="clave">' + esc(X.diasTexto(p)) + '</span>', '<span>' + esc(X.topeTexto(p)) + '</span>'];
+    if (p.minimo) datos.push('<span>Compra mínima ' + X.pesos(p.minimo) + '</span>');
+    if (vigencia(p)) datos.push('<span>' + vigencia(p) + '</span>');
+    return '<article class="promo' + (mia ? ' mia' : '') + '">' +
+      '<div class="promo-top"><div class="pct">' + Math.round(p.porcentaje) + '%<small>' + (p.tipo === 'descuento' ? 'descuento' : 'reintegro') + '</small></div>' +
+      '<div class="que">' + (mia ? '<span class="badge">Podés usarla</span> ' : '') + (p.publico === 'jubilados' ? '<span class="badge jub">Jubilados</span>' : '') +
+      '<b>' + esc(p.comercio) + '</b><div class="con">con <strong>' + esc(p.medio) + '</strong></div>' + (p.como_pagar && p.como_pagar.toLowerCase() !== ('con ' + p.medio).toLowerCase() ? '<div class="como">' + esc(p.como_pagar) + '</div>' : '') + '</div></div>' +
+      '<div class="datos">' + datos.join('') + '</div>' +
+      (g && p.tope_periodo ? '<div class="det">Para aprovechar el tope entero: gastá hasta ' + X.pesos(g) + ' ' + ({ compra: 'por compra', dia: 'por día', semana: 'por semana', mes: 'por mes', promo: 'en total' })[p.tope_periodo] + '.</div>' : '') +
+      (p.detalle ? '<div class="det">' + esc(p.detalle) + '</div>' : '') +
+      '<div class="pie"><span>' + verificada(p) + ' · <a href="' + esc(p.fuente_url) + '" target="_blank" rel="noopener">Fuente</a></span>' +
+      (reportadas[p.id] ? '<span>Gracias por avisar</span>' : '<button type="button" data-rep="' + p.id + '">¿No te funcionó?</button>') + '</div>' +
+      '</article>';
+  }
+  function pintarLista() {
+    var solo = $('solo').checked && mis.length;
+    var del = promos.filter(function (p) { return X.aplicaDia(p, dia) && (rubro === 'todo' || p.rubro === rubro) && (!solo || X.puedeUsar(p, mis)); });
+    $('solo-lbl').classList.toggle('hidden', !mis.length);
+    if (!del.length) {
+      $('lista').innerHTML = '<div class="vacio" style="margin-top:24px">' + (solo ? 'Con tus medios de pago no hay promos para este día. Destildá "Solo lo que puedo usar" para ver todas.' : 'No hay promos cargadas para este día.') + '</div>';
+      return;
+    }
+    var html = '';
+    X.RUBROS.forEach(function (rb) {
+      var lst = del.filter(function (p) { return p.rubro === rb[0]; });
+      if (!lst.length) return;
+      // Primero las que puede usar, después por porcentaje
+      lst.sort(function (a, b) { return (X.puedeUsar(b, mis) - X.puedeUsar(a, mis)) || (b.porcentaje - a.porcentaje); });
+      html += '<section class="rubro"><div class="rubro-cab"><h2>' + X.NOMBRE_RUBRO[rb[0]] + '</h2><span>' + lst.length + (lst.length === 1 ? ' promo' : ' promos') + ' · ' + (dia === diaHoy ? 'hoy' : X.DIAS[dia].toLowerCase()) + '</span></div><div class="promos">' + lst.map(tarjeta).join('') + '</div></section>';
+    });
+    $('lista').innerHTML = html;
+  }
+  $('lista').addEventListener('click', async function (e) {
+    var b = e.target.closest('[data-rep]'); if (!b) return;
+    var motivo = window.prompt('¿Qué pasó? (por ejemplo: no me hicieron el descuento, ya no está vigente)') || '';
+    var ins = await cala.sb.from('descuentos_reportes').insert({ descuento_id: b.dataset.rep, user_id: uid, motivo: motivo.slice(0, 500) });
+    if (!ins.error || ins.error.code === '23505') { reportadas[b.dataset.rep] = 1; b.outerHTML = '<span>Gracias por avisar</span>'; }
+  });
+
+  // ---------- Semana del súper ----------
+  function pintarSemana() {
+    var sup = promos.filter(function (p) { return p.rubro === 'super' && p.publico !== 'jubilados' || (p.rubro === 'super' && p.publico === 'jubilados' && mis.indexOf('jubilado') >= 0); });
+    var usar = mis.length ? sup.filter(function (p) { return X.puedeUsar(p, mis); }) : sup;
+    $('sem-sub').textContent = mis.length ? 'El mejor descuento que podés usar en cada cadena, día por día.' : 'El mejor descuento de cada cadena, día por día. Marcá tus medios de pago para ver solo los tuyos.';
+    var cadenas = {};
+    usar.forEach(function (p) { if (p.comercio !== 'Supermercados adheridos') p.comercio.split(/, | y /).forEach(function (c) { cadenas[c] = 1; }); });
+    var lista = Object.keys(cadenas).sort();
+    if (!lista.length) { $('semana').innerHTML = '<div class="vacio" style="border:0">Con tus medios de pago no hay promos de súper esta semana.</div>'; return; }
+    var orden = [1, 2, 3, 4, 5, 6, 0];
+    var html = '<table><thead><tr><th style="text-align:left">Cadena</th>' + orden.map(function (d) { return '<th class="' + (d === diaHoy ? 'hoy' : '') + '">' + (d === diaHoy ? 'Hoy' : X.DIAS_CORTO[d]) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    lista.forEach(function (c) {
+      var mejoresDia = orden.map(function (d) {
+        return usar.filter(function (p) { return X.aplicaDia(p, d) && p.comercio.split(/, | y /).indexOf(c) >= 0; }).sort(function (a, b) { return b.porcentaje - a.porcentaje; })[0] || null;
+      });
+      var max = Math.max.apply(null, mejoresDia.map(function (p) { return p ? p.porcentaje : 0; }));
+      html += '<tr><td class="cad">' + esc(c) + '</td>' + mejoresDia.map(function (p) {
+        return p ? '<td class="' + (p.porcentaje === max ? 'top' : '') + '"><b>' + Math.round(p.porcentaje) + '%</b><span>' + esc(p.medio.replace('MODO (bancos adheridos)', 'MODO').replace('Jubilados y pensionados de ANSES', 'Jubilados')) + '</span></td>' : '<td class="vac">–</td>';
+      }).join('') + '</tr>';
+    });
+    $('semana').innerHTML = html + '</tbody></table>';
+  }
+
+  function pintarTodo(conMedios) {
+    if (conMedios !== false) pintarMedios();
+    else $('medios-res').innerHTML = mis.length ? 'Tenés: <b>' + mis.map(function (k) { return esc(X.NOMBRE[k] || k); }).join(', ') + '</b>' : '';
+    pintarEstim(); pintarDias(); pintarRubros(); pintarLista(); pintarSemana();
+  }
+  pintarTodo();
+})();
+</script>
+</body>
+</html>

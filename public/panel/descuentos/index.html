@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Descuentos · Panel · Cala</title>
+<link rel="stylesheet" href="/assets/cala.css">
+<style>
+.app{max-width:1180px}
+.resumen{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.kpi{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:12px 16px;min-width:150px}
+.kpi b{display:block;font-family:'Fraunces',serif;font-size:26px;font-weight:400}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 10px}
+.filtros select,.filtros input{width:auto;padding:9px 12px;font-size:14px}
+.tabla{overflow-x:auto;background:#fff;border:1px solid var(--linea);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--bruma);text-align:left;vertical-align:top}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--fbfa)}
+tr.off td{opacity:.45}
+td .rep{display:inline-block;background:#FBE9E3;color:#A4513B;border-radius:100px;padding:2px 8px;font-weight:700;font-size:12px}
+td button{font:inherit;font-size:13px;background:none;border:1px solid var(--linea);border-radius:100px;padding:4px 12px;cursor:pointer;color:var(--tinta)}
+.motivos{font-size:12.5px;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<nav class="app-nav"><div class="in">
+  <a href="/panel/" class="brand">cala<span class="dot">.</span></a>
+  <div class="links">
+    <a href="/panel/">Clientes</a>
+    <a href="/panel/economia/" class="opt-hide">Economía del día</a>
+    <a href="/panel/descuentos/" style="opacity:1;font-weight:700">Descuentos</a>
+    <button type="button" id="salir">Salir</button>
+  </div>
+</div></nav>
+
+<main class="app hidden" id="app">
+  <div id="sin-acceso" class="panel hidden"><h2>Esta sección es solo para asesores.</h2></div>
+  <div id="contenido" class="hidden">
+    <div class="eyebrow">Panel del asesor</div>
+    <h1>Descuentos</h1>
+    <p class="muted" style="margin-top:8px;max-width:72ch">Todas las mañanas Claude revisa las promos de bancos, billeteras y comercios del AMBA y actualiza esta lista. Los usuarios ven las vigentes y revisadas en los últimos 7 días. Si una está mal, ocultala y avisame; los reportes de los usuarios aparecen en rojo.</p>
+    <div class="resumen" id="resumen"></div>
+    <div class="filtros">
+      <select id="f-rubro"><option value="">Todos los rubros</option><option value="super">Supermercados</option><option value="nafta">Combustible</option><option value="farmacia">Farmacias</option><option value="transporte">Transporte</option></select>
+      <select id="f-estado"><option value="vis">Visibles para usuarios</option><option value="rep">Con reportes</option><option value="oc">Ocultas</option><option value="">Todas</option></select>
+      <input type="search" id="f-texto" placeholder="Buscar comercio o medio">
+      <a href="/descuentos/" target="_blank" rel="noopener" class="textlink" style="font-size:14px">Ver como usuario</a>
+    </div>
+    <div class="tabla"><table><thead><tr><th>%</th><th>Comercio</th><th>Medio</th><th>Días</th><th>Tope</th><th>Vence</th><th>Revisada</th><th>Reportes</th><th></th></tr></thead><tbody id="filas"></tbody></table></div>
+  </div>
+</main>
+
+<script src="/assets/vendor/supabase-2.119.2.js"></script>
+<script src="/assets/cala-app.js"></script>
+<script src="/assets/cala-descuentos.js"></script>
+<script>
+(async function () {
+  var s = await cala.exigirSesion(); if (!s) return;
+  document.getElementById('salir').addEventListener('click', cala.salir);
+  var $ = function (id) { return document.getElementById(id); }, X = window.calaDescuentos;
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var r = await cala.sb.rpc('soy_asesor');
+  $('app').classList.remove('hidden');
+  if (r.error || !r.data) { $('sin-acceso').classList.remove('hidden'); return; }
+  $('contenido').classList.remove('hidden');
+
+  var datos = [], reps = {}, hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
+  var visible = function (p) { return !p.oculto && (!p.hasta || p.hasta >= hoy) && (Date.now() - new Date(p.verificado_at)) < 7 * 86400000; };
+  async function cargar() {
+    var q = await Promise.all([
+      cala.sb.from('descuentos').select('*').order('rubro').order('porcentaje', { ascending: false }),
+      cala.sb.from('descuentos_reportes').select('descuento_id,motivo,creado_at'),
+      cala.sb.from('descuentos_corridas').select('*').order('hecho_at', { ascending: false }).limit(1)
+    ]);
+    datos = q[0].data || []; reps = {};
+    (q[1].data || []).forEach(function (x) { (reps[x.descuento_id] = reps[x.descuento_id] || []).push(x); });
+    var c = q[2].data && q[2].data[0];
+    var vis = datos.filter(visible).length, conRep = Object.keys(reps).length;
+    $('resumen').innerHTML = [
+      [vis, 'visibles para usuarios'], [conRep, 'con reportes'], [datos.filter(function (p) { return p.oculto; }).length, 'ocultas'],
+      [c ? new Date(c.hecho_at).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–', c ? 'última revisión (' + c.recibidas + ' promos, ' + c.nuevas + ' nuevas)' : 'todavía no hubo revisiones']
+    ].map(function (k) { return '<div class="kpi"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>'; }).join('');
+    pintar();
+  }
+  function pintar() {
+    var fr = $('f-rubro').value, fe = $('f-estado').value, ft = $('f-texto').value.toLowerCase();
+    var l = datos.filter(function (p) {
+      if (fr && p.rubro !== fr) return false;
+      if (fe === 'vis' && !visible(p)) return false;
+      if (fe === 'rep' && !reps[p.id]) return false;
+      if (fe === 'oc' && !p.oculto) return false;
+      if (ft && (p.comercio + ' ' + p.medio).toLowerCase().indexOf(ft) < 0) return false;
+      return true;
+    });
+    $('filas').innerHTML = l.map(function (p) {
+      var rp = reps[p.id] || [];
+      return '<tr class="' + (visible(p) ? '' : 'off') + '"><td><b>' + Math.round(p.porcentaje) + '%</b></td><td>' + esc(p.comercio) + (p.publico === 'jubilados' ? ' <span class="muted">(jubilados)</span>' : '') + '<div class="motivos"><a href="' + esc(p.fuente_url) + '" target="_blank" rel="noopener">' + esc(p.fuente || 'fuente') + '</a></div></td>' +
+        '<td>' + esc(p.medio) + '<div class="motivos">' + esc(p.como_pagar || '') + '</div></td><td>' + esc(X.diasTexto(p)) + '</td><td>' + esc(X.topeTexto(p)) + '</td><td>' + (p.hasta ? p.hasta.split('-').reverse().slice(0, 2).join('/') : '–') + '</td>' +
+        '<td>' + new Date(p.verificado_at).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit' }) + '</td>' +
+        '<td>' + (rp.length ? '<span class="rep">' + rp.length + '</span><div class="motivos">' + rp.map(function (x) { return esc(x.motivo || 'sin comentario'); }).join(' · ') + '</div>' : '–') + '</td>' +
+        '<td><button type="button" data-id="' + p.id + '" data-oc="' + (p.oculto ? 1 : 0) + '">' + (p.oculto ? 'Mostrar' : 'Ocultar') + '</button></td></tr>';
+    }).join('') || '<tr><td colspan="9" class="muted">No hay promos con este filtro.</td></tr>';
+  }
+  $('filas').addEventListener('click', async function (e) {
+    var b = e.target.closest('button[data-id]'); if (!b) return;
+    b.disabled = true;
+    await cala.sb.from('descuentos').update({ oculto: b.dataset.oc !== '1' }).eq('id', b.dataset.id);
+    await cargar();
+  });
+  ['f-rubro', 'f-estado'].forEach(function (id) { $(id).addEventListener('change', pintar); });
+  $('f-texto').addEventListener('input', pintar);
+  cargar();
+})();
+</script>
+</body>
+</html>
