@@ -32,7 +32,7 @@
 .bloque{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:16px 18px;margin-bottom:12px}
 .bloque h2{font-size:16px;font-weight:700;font-family:inherit;margin:0 0 4px}
 .bloque .ayuda{font-size:13.5px;color:var(--muted);margin:0 0 10px}
-.tildes-g{margin-top:12px}.tildes-g b{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.tildes-g{margin-top:12px}.montos-g:not(:empty){margin-top:6px;padding:2px 0 0 12px;border-left:2px solid var(--arcilla)}.tildes-g b{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
 .tildes{display:flex;flex-wrap:wrap;gap:8px}
 .tilde{font:inherit;font-size:14px;border:1px solid var(--linea);background:var(--papel);color:var(--tinta);border-radius:100px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;line-height:1.2;text-align:left}
 .tilde:before{content:'';width:15px;height:15px;border-radius:5px;border:1.5px solid #B9B2A4;background:#fff;flex:none}
@@ -129,9 +129,8 @@
       </div>
       <div class="bloque">
         <h2>¿Qué más pagás todos los meses?</h2>
-        <p class="ayuda">Tocá lo que pagás. Te aparece abajo para que pongas el monto.</p>
+        <p class="ayuda">Tocá lo que pagás y poné el monto ahí mismo, debajo de cada grupo.</p>
         <div id="fijos-tildes"></div>
-        <div class="filas" id="fijos-montos" style="margin-top:10px"></div>
       </div>
       <div class="bloque">
         <h2>Suscripciones</h2>
@@ -313,28 +312,29 @@
   function pintarFijos() {
     var pf = perfil();
     FILAS_F.alquiler.querySelector('label').textContent = etiquetaAlquiler(pf);
-    var dir = $('fijos-directos'), mon = $('fijos-montos');
+    var dir = $('fijos-directos'), cont = $('fijos-tildes');
+    // Antes de redibujar los grupos, las filas vuelven al depósito (si no, quedarían sueltas fuera de la página)
+    TILDES.forEach(function (t) { t.k.forEach(function (k) { if (cont.contains(FILAS_F[k])) aPool(k); }); });
     if (pf.alquila) dir.appendChild(FILAS_F.alquiler); else if (FILAS_F.alquiler.parentNode === dir) aPool('alquiler');
     DIRECTOS.forEach(function (k) { dir.appendChild(FILAS_F[k]); });
-    $('fijos-tildes').innerHTML = TILDES.filter(function (t) { return !t.si || pf[t.si]; }).map(function (t) {
+    var visibles = TILDES.filter(function (t) { return !t.si || pf[t.si]; });
+    cont.innerHTML = visibles.map(function (t, i) {
       var ks = t.k.filter(function (k) { return !(k === 'alquiler' && pf.alquila); });
       return '<div class="tildes-g"><b>' + t.g + '</b><div class="tildes">' + ks.map(function (k) {
         return '<button type="button" class="tilde" data-tf="' + k + '" aria-pressed="' + !!TILDADOS[k] + '">' + (k === 'alquiler' ? etiquetaAlquiler(pf) : NOMBRE_F[k]) + '</button>';
-      }).join('') + '</div></div>';
+      }).join('') + '</div><div class="filas montos-g" data-g="' + i + '"></div></div>';
     }).join('');
-    var orden = [].concat.apply([], TILDES.map(function (t) { return t.k; }));
-    var activos = orden.filter(function (k) { return !(k === 'alquiler' && pf.alquila) && filaActivaF(k); });
-    orden.forEach(function (k) { if (!(k === 'alquiler' && pf.alquila) && FILAS_F[k].parentNode === mon) aPool(k); });
-    activos.forEach(function (k) { mon.appendChild(FILAS_F[k]); });
-    if (!activos.length) mon.innerHTML = '<p class="montos-vacio">Todavía no tildaste nada.</p>';
-    else { var v = mon.querySelector('.montos-vacio'); if (v) v.remove(); }
+    // Cada monto aparece justo debajo de su grupo: se tilda y se completa en el mismo lugar
+    visibles.forEach(function (t, i) {
+      var caja = cont.querySelector('[data-g="' + i + '"]');
+      t.k.forEach(function (k) { if (!(k === 'alquiler' && pf.alquila) && filaActivaF(k)) caja.appendChild(FILAS_F[k]); });
+    });
   }
   $('fijos-tildes').addEventListener('click', function (e) {
     var b = e.target.closest('[data-tf]'); if (!b) return;
     var k = b.dataset.tf;
     if (TILDADOS[k]) { delete TILDADOS[k]; $('f_' + k).value = ''; } else TILDADOS[k] = true;
     pintarFijos(); programar();
-    if (TILDADOS[k]) setTimeout(function () { $('f_' + k).focus(); }, 30);
   });
 
   // ---------- Suscripciones: se tildan; el precio sale del catálogo ----------
@@ -362,7 +362,6 @@
     if (enCatalogo(k)) { if (SUBS[k]) delete SUBS[k]; else { var v = D.suscripcionTildada(CATALOGO, k, dolar()); if (v) SUBS[k] = v; } }
     else { if (TILDADOS[k]) { delete TILDADOS[k]; $('f_' + k).value = ''; } else TILDADOS[k] = true; }
     pintarSubs(); programar();
-    if (!enCatalogo(k) && TILDADOS[k]) setTimeout(function () { $('f_' + k).focus(); }, 30);
   });
   // Si cambia el dólar, se recalculan las suscripciones estimadas (las que el asesor ya confirmó no se tocan)
   function recalcularSubs() {
