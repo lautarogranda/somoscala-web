@@ -108,14 +108,15 @@ Deno.serve(async (req: Request) => {
 
     // Datos para "Tu mes en una página"
     const resumenDe = async (userId: string, periodo: string | null) => {
-      const [{ data: p }, { data: diag }, { data: cs }, { data: ipc }] = await Promise.all([
+      const [{ data: p }, { data: diag }, { data: cs }, { data: ipc }, { data: pres }] = await Promise.all([
         sb.from("perfiles").select("*").eq("id", userId).maybeSingle(),
         sb.from("diagnosticos").select("*").eq("user_id", userId).maybeSingle(),
         sb.from("cierres").select("*").eq("user_id", userId).order("periodo"),
         sb.from("ipc").select("periodo, indice"),
+        sb.from("presupuestos").select("topes, desde").eq("user_id", userId).maybeSingle(),
       ]);
       if (!diag || !cs || !cs.length) return null;
-      const r = E.resumenMes(diag, cs, ipc || [], periodo);
+      const r = E.resumenMes(diag, cs, ipc || [], periodo, pres || null);
       return r ? { p, r } : null;
     };
     if (accion === "vista_resumen") {

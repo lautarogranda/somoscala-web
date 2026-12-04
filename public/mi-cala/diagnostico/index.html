@@ -220,7 +220,7 @@
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js?v=20261129e"></script>
-<script src="/assets/cala-diagnostico.js?v=20261204b"></script>
+<script src="/assets/cala-diagnostico.js?v=20261204c"></script>
 <script>
 (async function () {
   var s = await cala.exigirSesion();
@@ -346,6 +346,7 @@
     $('subs-tildes').innerHTML = D.SUSCRIPCIONES.map(function (k) {
       var on = enCatalogo(k) ? !!SUBS[k] : !!TILDADOS[k], est = '';
       if (enCatalogo(k)) { var v = SUBS[k] || D.suscripcionTildada(CATALOGO, k, dl); if (v) est = ' <small>≈ ' + (v.c === 'USD' ? 'US$ ' + v.m : cala.pesos(v.m)) + '</small>'; }
+      else if (CATALOGO.length) est = ' <small>poné cuánto</small>';
       return '<button type="button" class="tilde" data-ts="' + k + '" aria-pressed="' + on + '">' + NOMBRE_S[k] + est + '</button>';
     }).join('');
     var mon = $('subs-montos');

@@ -48,6 +48,7 @@
     </div>
     <div id="bloqueado"></div>
     <div class="panel solo-plan" id="consejo"></div>
+    <div class="panel solo-plan hidden" id="presupuesto"></div>
     <div class="panel hidden" id="desc-hoy"></div>
     <div class="panel solo-plan" id="evolucion">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2>Tu evolución</h2><a href="/mi-cala/cierre/" class="textlink hidden" id="evo-cargar" style="font-size:14px">Cargar o editar un cierre</a></div>
@@ -112,8 +113,8 @@
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js?v=20261129e"></script>
-<script src="/assets/cala-diagnostico.js?v=20261204b"></script>
-<script src="/assets/cala-evolucion.js?v=20261204b"></script>
+<script src="/assets/cala-diagnostico.js?v=20261204c"></script>
+<script src="/assets/cala-evolucion.js?v=20261204c"></script>
 <script src="/assets/cala-descuentos.js?v=20261129d"></script>
 <script>
 (async function () {
@@ -133,11 +134,13 @@
     cala.sb.from('diagnosticos').select('*').eq('user_id', uid).maybeSingle(),
     cala.sb.from('cierres').select('*').eq('user_id', uid).order('periodo', { ascending: true }),
     cala.sb.from('ipc').select('periodo, indice'),
-    cala.acceso()
+    cala.acceso(),
+    cala.sb.from('presupuestos').select('topes, desde').eq('user_id', uid).maybeSingle()
   ]);
   var perfil = res[0].data || {};
   var diag = res[1].data;
   var cierres = res[2].data || [], ipc = res[3].data || [], acc = res[4];
+  var pres = (res[5] && res[5].data) || null, topes = pres && pres.topes;
   var E = window.calaEvo;
 
   document.getElementById('saludo').textContent = perfil.nombre ? 'Hola, ' + perfil.nombre + '.' : 'Hola.';
@@ -200,7 +203,7 @@
     } else {
     if (cierres.length) {
       var rm = document.getElementById('resumen-mes'); rm.classList.remove('hidden');
-      E.renderResumen(rm, diag, cierres, ipc, {});
+      E.renderResumen(rm, diag, cierres, ipc, { presupuesto: pres });
       document.getElementById('evo-cargar').classList.remove('hidden');
       E.render(document.getElementById('evo-cont'), diag, cierres, ipc, { editable: true });
     } else {
@@ -208,6 +211,18 @@
     }
     E.renderProyeccion(document.getElementById('proy-cont'), diag, cierres, {});
     E.renderConsejo(document.getElementById('consejo'), diag, cierres);
+    // Presupuesto que armó el asesor: topes para los gastos opcionales
+    if (topes && Object.keys(topes).length) {
+      var pc = document.getElementById('presupuesto');
+      var ev = calaDiag.evaluarPresupuesto(topes, actual);
+      if (ev) {
+        pc.innerHTML = '<h2>Tu presupuesto</h2><p class="muted" style="font-size:14px;margin:4px 0 0;max-width:62ch">Los topes que armamos para tus gastos opcionales. Son una parte de lo que ganás: si tu ingreso cambia, se ajustan solos.</p>' +
+          (ultimo && ultimo.periodo >= pres.desde
+            ? '<p style="margin:14px 0 0;font-size:15px"><b>' + E.periodoTexto(ultimo.periodo, false).replace(/^./, function (c) { return c.toUpperCase(); }) + ':</b> ' + (ev.cumplidos === ev.total ? 'respetaste todos tus topes.' : 'respetaste ' + ev.cumplidos + ' de ' + ev.total + '.') + '</p>' + E.barrasPresupuesto(ev)
+            : '<ul class="clean" style="margin-top:12px">' + ev.items.map(function (i) { return '<li style="display:flex;justify-content:space-between;gap:12px"><span>' + i.t + '</span><b>hasta ' + calaDiag.pesos(i.tope) + ' por mes</b></li>'; }).join('') + '</ul><p class="muted" style="font-size:13.5px;margin-top:10px">Rige desde ' + E.periodoTexto(pres.desde, false) + '. Cuando hagas ese cierre te mostramos cómo te fue con cada uno.</p>');
+        pc.classList.remove('hidden');
+      }
+    }
     // Descuentos de hoy con sus medios de pago + cuánto podría recuperar en el súper
     (async function () {
       try {
@@ -231,7 +246,7 @@
     }
     var ok = new URLSearchParams(location.search).get('cierre');
     if (ok && /^\d{4}-\d{2}$/.test(ok)) {
-      if (acc.completo && cierres.length) E.renderResumen(document.getElementById('resumen-mes'), diag, cierres, ipc, { periodo: ok + '-01' });
+      if (acc.completo && cierres.length) E.renderResumen(document.getElementById('resumen-mes'), diag, cierres, ipc, { periodo: ok + '-01', presupuesto: pres });
       cala.mostrar(document.getElementById('msg-cierre'), 'ok', 'Guardamos tu cierre de ' + E.periodoTexto(ok + '-01', false) + '.' + (acc.completo ? ' Este es tu mes en una página.' : ''));
       setTimeout(function () { var ev = document.getElementById(acc.completo ? 'msg-cierre' : 'mis-cierres'); if (ev) ev.scrollIntoView({ behavior: 'smooth' }); }, 120);
     }
