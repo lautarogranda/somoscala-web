@@ -784,6 +784,11 @@
     var clave = !flojo || flojo.puntos >= 80 ? 'bien' : flojo.k;
     var f = hoy || new Date(), n = f.getFullYear() * 12 + f.getMonth();
     var lista = CONSEJOS[clave] || CONSEJOS.bien;
+    // Quien no usa tarjeta de crédito: un mes sí y uno no, el consejo es usarla bien (pagando siempre el total)
+    var tarjeta = ((ultimo && ultimo.deudas) || diag.deudas || {}).tarjeta;
+    if (tarjeta === 'no_uso' && n % 2 === 0) return { pilar: null, mes: MESES[f.getMonth()], t: 'Usá la tarjeta de crédito a tu favor',
+      b: 'Si pagás tus gastos con tarjeta de crédito y cancelás siempre el total del resumen, ganás entre 20 y 50 días sin costo, tenés todos tus gastos registrados en un solo lugar y, mientras tanto, tu plata puede estar en una cuenta remunerada o en un fondo money market generando algo de interés. La regla de oro: nunca pagues el mínimo y no gastes más de lo que tenés en la cuenta.',
+      h: '/descuentos/', hl: 'Mirá los descuentos de tus bancos y billeteras' };
     return Object.assign({ pilar: clave === 'bien' ? null : flojo.nombre, mes: MESES[f.getMonth()] }, lista[n % lista.length]);
   }
   function renderConsejo(cont, diag, cierres) {
