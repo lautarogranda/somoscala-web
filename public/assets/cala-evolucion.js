@@ -585,7 +585,7 @@
     return r.mejor ? 'Este mes no sumaste a tu colchón y se cortó tu racha de ' + r.mejor + (r.mejor === 1 ? ' mes' : ' meses') + '. Con lo que sea que separes el mes que viene, arranca de nuevo.' : 'Todavía no arrancaste tu racha: el mes que tus ahorros crezcan, aunque sea un poco, empieza a contar.';
   }
 
-  function resumenMes(diag, cierres, ipc, periodo) {
+  function resumenMes(diag, cierres, ipc, periodo, pres) {
     var cs = (cierres || []).slice().sort(function (a, b) { return a.periodo < b.periodo ? -1 : 1; });
     if (!diag || !cs.length) return null;
     var idx = periodo ? cs.map(function (c) { return c.periodo; }).indexOf(periodo) : cs.length - 1;
@@ -669,14 +669,26 @@
       r.plan = { ok: u.tasa >= 0.2, txt: 'Lo recomendado es ahorrar el 20% de lo que ganás. Este mes te quedó el ' + D.pct(Math.max(u.tasa, -9.99)) + (u.tasa >= 0.2 ? ': vas muy bien.' : '.') };
     }
 
+    // Presupuesto: cómo le fue con los topes que le propuso su asesor
+    // pres: { topes, desde }. Solo se compara desde el mes en que empezó a regir.
+    r.presupuesto = pres && pres.topes && (!pres.desde || cierre.periodo >= pres.desde) ? D.evaluarPresupuesto(pres.topes, combinar(diag, cierre)) : null;
+    if (r.presupuesto) {
+      var pr = r.presupuesto;
+      pr.txt = pr.cumplidos === pr.total ? (pr.total === 1 ? 'Respetaste tu tope.' : 'Respetaste los ' + pr.total + ' topes de tu presupuesto.')
+        : 'Respetaste ' + pr.cumplidos + ' de ' + pr.total + ' topes.';
+    }
+
     // Una sola acción para el mes que viene
     var sig = r.siguiente, ac = null;
+    var pasado = r.presupuesto && r.presupuesto.excedidos[0];
     var subeOpc = cambios.filter(function (c) { return c.opcional && c.d >= 20000 && (c.pct == null || c.pct >= 0.15); })[0];
     var tarde = r.objetivos.filter(function (o) { return o.estado === 'tarde' || o.estado === 'lejos'; })[0];
     if (u.tasa != null && u.tasa < 0) {
       ac = { t: 'Volvé a ponerte en positivo', b: 'En ' + r.mes + ' gastaste ' + D.pesos(-u.ahorro) + ' más de lo que ganaste. Para ' + sig + ', elegí uno de tus gastos opcionales (salidas, delivery, ropa) y decidí hoy cuánto vas a gastar ahí en todo el mes.' };
     } else if (u.tarjeta === 'pago_parcial') {
       ac = { t: 'Pagá el total de la tarjeta', b: 'Pagar solo una parte hace que el resto genere intereses muy altos. En ' + sig + ', antes de sumar ahorro, usá lo que te quede para cancelar el saldo.' };
+    } else if (pasado) {
+      ac = { t: 'Volvé a tu tope en ' + pasado.t.toLowerCase(), b: 'En ' + r.mes + ' fueron ' + D.pesos(pasado.gasto) + ' y tu tope es ' + D.pesos(pasado.tope) + '. Para ' + sig + ', fijate a mitad de mes cuánto llevás gastado ahí: si ya vas por la mitad, frená un poco.' };
     } else if (subeOpc) {
       ac = { t: 'Ponele un tope a ' + OPCIONALES[subeOpc.k], b: 'En ' + r.mes + ' fueron ' + D.pesos(subeOpc.v) + ', ' + D.pesos(subeOpc.d) + ' más que en ' + vs + '. No hace falta dejarlo: decidí cuánto querés gastar ahí en ' + sig + ' y anotalo donde lo veas.' };
     } else if (tarde && r.plan && r.plan.necesita && !r.plan.ok) {
@@ -699,6 +711,19 @@
     if (d == null || Math.abs(d) < 1e-9) return '<span class="rm-d">igual</span>';
     return '<span class="rm-d ' + (bien ? 'up' : 'down') + '">' + (d > 0 ? '▲ ' : '▼ ') + fmt(Math.abs(d)) + '</span>';
   }
+  // Barras de gasto contra tope (las usa el resumen y la tarjeta de presupuesto de Mi Cala)
+  function barrasPresupuesto(pr, asesor) {
+    if (!document.getElementById('pres-css')) {
+      var st = document.createElement('style'); st.id = 'pres-css';
+      st.textContent = '.pres-l{display:grid;gap:12px;margin-top:12px}.pres-i .t{display:flex;justify-content:space-between;gap:10px;font-size:14px}.pres-i .t span{color:var(--muted);font-size:13px;white-space:nowrap}' +
+        '.pres-b{height:8px;border-radius:100px;background:var(--bruma,#ECE7DD);margin-top:6px;overflow:hidden}.pres-b s{display:block;height:100%;border-radius:100px;background:#119B7F}.pres-i.mal .pres-b s{background:#C46E36}';
+      document.head.appendChild(st);
+    }
+    return '<div class="pres-l">' + pr.items.map(function (i) {
+      var w = i.tope > 0 ? Math.min(100, Math.round(i.gasto / i.tope * 100)) : 100;
+      return '<div class="pres-i ' + (i.ok ? 'ok' : 'mal') + '"><div class="t"><b>' + ESC(i.t) + '</b><span>' + D.pesos(i.gasto) + ' de ' + D.pesos(i.tope) + (i.ok ? '' : (asesor ? ' · se pasó ' : ' · te pasaste ') + D.pesos(i.dif)) + '</span></div><div class="pres-b"><s style="width:' + w + '%"></s></div></div>';
+    }).join('') + '</div>';
+  }
   function renderResumen(cont, diag, cierres, ipc, opciones) {
     opciones = opciones || {};
     asegurarEstilos();
@@ -719,7 +744,7 @@
     }
     var cs = (cierres || []).slice().sort(function (x, y) { return x.periodo < y.periodo ? -1 : 1; });
     var per = opciones.periodo || (cs.length ? cs[cs.length - 1].periodo : null);
-    var r = resumenMes(diag, cs, ipc, per);
+    var r = resumenMes(diag, cs, ipc, per, opciones.presupuesto);
     if (!r) { cont.innerHTML = ''; return null; }
     var quien = opciones.asesor ? 'Su' : 'Tu';
     var h = '<div class="rm-cab"><div><div class="eyebrow" style="margin-bottom:6px">' + quien + ' mes en una página</div><h2>' + ESC(r.mesAnio) + '</h2>' +
@@ -737,6 +762,7 @@
     if (r.cambios.length) h += '<div class="rm-sec"><h3>Qué se movió</h3><ul>' + r.cambios.map(function (c) {
       return '<li><b>' + ESC(c.t) + ':</b> ' + D.pesos(c.v) + ' <span class="muted">(' + (c.d > 0 ? '+' : '−') + D.pesos(Math.abs(c.d)) + (c.pct != null ? ', ' + (c.d > 0 ? '+' : '−') + Math.round(Math.abs(c.pct) * 100) + '%' : '') + ')</span></li>';
     }).join('') + '</ul></div>';
+    if (r.presupuesto) h += '<div class="rm-sec"><h3>' + quien + ' presupuesto</h3><div class="rm-plan">' + ESC(opciones.asesor ? r.presupuesto.txt.replace('Respetaste', 'Respetó').replace('tu ', 'su ') : r.presupuesto.txt) + '</div>' + barrasPresupuesto(r.presupuesto, opciones.asesor) + '</div>';
     if (r.racha) h += '<div class="rm-sec"><h3>Tu racha de ahorro</h3><div class="rm-racha"><div class="rm-r-n"><b>' + r.racha.meses + '</b><span>' + (r.racha.meses === 1 ? 'mes' : 'meses') + '</span></div><div><div class="rm-dots" aria-hidden="true">' +
       r.racha.historia.map(function (m) { return '<i class="' + (m.sumo ? 'on' : '') + '" title="' + periodoTexto(m.periodo, false) + '"></i>'; }).join('') + '</div><p>' + ESC(opciones.asesor ? r.racha.txt.replace('tu colchón', 'su colchón').replace('tu récord', 'su récord') : r.racha.txt) + '</p></div></div></div>';
     if (r.logros.length) h += '<div class="rm-sec"><h3>Logros de este mes</h3><div class="rm-logros">' + r.logros.map(function (l) { return '<span class="evo-logro"><b aria-hidden="true">✓</b>' + ESC(l) + '</span>'; }).join('') + '</div></div>';
@@ -804,6 +830,6 @@
     VERSION_INDICE: VERSION_INDICE, GRUPOS_FIJOS: GRUPOS_FIJOS, GRUPOS_VARIABLES: GRUPOS_VARIABLES,
     periodoDe: periodoDe, sumarMeses: sumarMeses, mesAnterior: mesAnterior, periodoTexto: periodoTexto, periodoCorto: periodoCorto,
     precarga: precarga, aCierre: aCierre, combinar: combinar, fotoIndice: fotoIndice, serie: serie, logros: logros,
-    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, baseProyeccion: baseProyeccion, renderProyeccion: renderProyeccion, consejoDelMes: consejoDelMes, renderConsejo: renderConsejo, resumenMes: resumenMes, rachaAhorro: rachaAhorro, renderResumen: renderResumen, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
+    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, baseProyeccion: baseProyeccion, renderProyeccion: renderProyeccion, consejoDelMes: consejoDelMes, renderConsejo: renderConsejo, resumenMes: resumenMes, barrasPresupuesto: barrasPresupuesto, rachaAhorro: rachaAhorro, renderResumen: renderResumen, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
   };
 })();

@@ -587,12 +587,63 @@
     cont.innerHTML = h;
   }
 
+
+  // ---------- Presupuesto de gastos variables (topes que propone el asesor) ----------
+  // Referencia: máximo razonable de cada gasto opcional, como parte del ingreso. El súper nunca lleva tope.
+  var TOPES_REF = { comidas_afuera: 0.05, delivery: 0.03, uber: 0.02, indumentaria: 0.04, peluqueria: 0.02, compras_impulsivas: 0.03,
+    salidas: 0.04, deportes: 0.03, viajes: 0.05, regalos: 0.02, hormiga: 0.02 };
+  var SIN_TOPE = ['supermercado'];
+  var META_AHORRO = 0.2, RECORTE_MAX = 0.25;
+  var NOMBRE_V = {}; VARIABLES.forEach(function (g) { g.items.forEach(function (it) { NOMBRE_V[it.k] = it.t; }); });
+  function redondeo(v) { return v >= 100000 ? Math.round(v / 5000) * 5000 : Math.round(v / 1000) * 1000; }
+  // d: datos del mes (diagnóstico o cierre combinado). Devuelve una propuesta de topes.
+  // 1) Cada gasto opcional, como mucho su referencia. 2) Si con eso no llega al 20% de ahorro, recorta parejo
+  //    los opcionales (hasta un 25% cada uno) para acercarse. Lo que no alcance, hay que buscarlo en los fijos.
+  function presupuestoSugerido(d) {
+    var c = calcular(d), dl = c.dolar, ing = c.ingresos, gv = d.gastos_variables || {};
+    var filas = [];
+    VARIABLES.forEach(function (g) { g.items.forEach(function (it) {
+      if (SIN_TOPE.indexOf(it.k) >= 0) return;
+      var gasto = aPesos(gv[it.k], dl), ref = TOPES_REF[it.k] || null;
+      var f = { k: it.k, t: it.t, g: g.g, gasto: gasto, pct: ing > 0 ? gasto / ing : null, ref: ref, opcional: !!ref, sugerido: gasto };
+      if (ref && ing > 0) f.sugerido = Math.min(gasto, ref * ing);
+      filas.push(f);
+    }); });
+    var ahorro1 = c.ahorro + filas.reduce(function (t, f) { return t + f.gasto - f.sugerido; }, 0);
+    if (ing > 0 && ahorro1 / ing < META_AHORRO) {
+      var falta = META_AHORRO * ing - ahorro1;
+      var recortable = filas.reduce(function (t, f) { return t + (f.opcional ? f.sugerido * RECORTE_MAX : 0); }, 0);
+      var factor = recortable > 0 ? Math.min(1, falta / recortable) : 0;
+      filas.forEach(function (f) { if (f.opcional) f.sugerido = f.sugerido * (1 - RECORTE_MAX * factor); });
+    }
+    filas.forEach(function (f) {
+      f.sugerido = Math.min(f.gasto, redondeo(f.sugerido));
+      f.propone = f.opcional && f.gasto - f.sugerido >= 1000;
+    });
+    var extra = filas.reduce(function (t, f) { return t + (f.propone ? f.gasto - f.sugerido : 0); }, 0);
+    return { ingresos: ing, ahorro: c.ahorro, tasa: c.tasa, extra: extra, tasaNueva: ing > 0 ? (c.ahorro + extra) / ing : null, meta: META_AHORRO,
+      filas: filas.filter(function (f) { return f.gasto > 0; }) };
+  }
+  // topes: { k: { pct } } (parte del ingreso). d: datos del mes. Devuelve cada tope en pesos y lo gastado.
+  function evaluarPresupuesto(topes, d) {
+    if (!topes || !Object.keys(topes).length || !d) return null;
+    var c = calcular(d), gv = d.gastos_variables || {};
+    var items = Object.keys(topes).filter(function (k) { return NOMBRE_V[k] && topes[k] && topes[k].pct > 0; }).map(function (k) {
+      var tope = redondeo(topes[k].pct * c.ingresos), gasto = aPesos(gv[k], c.dolar);
+      return { k: k, t: NOMBRE_V[k], tope: tope, gasto: gasto, ok: gasto <= tope + 500, dif: gasto - tope };
+    });
+    if (!items.length) return null;
+    return { items: items, cumplidos: items.filter(function (i) { return i.ok; }).length, total: items.length,
+      excedidos: items.filter(function (i) { return !i.ok; }).sort(function (a, b) { return b.dif - a.dif; }) };
+  }
+
   window.calaDiag = {
     INGRESOS: INGRESOS, FIJOS: FIJOS, VARIABLES: VARIABLES, DOLAR_POR_DEFECTO: DOLAR_POR_DEFECTO,
     calcular: calcular, render: render, dolarHoy: dolarHoy, pesos: pesos, pct: pct,
     analizar: analizar, fechaTexto: fechaTexto, mesesHasta: mesesHasta, MESES: MESES,
     indiceCala: indiceCala, renderIndice: renderIndice, CBA_ADULTO: CBA_ADULTO, CBA_PERIODO: CBA_PERIODO, REF: REF,
     planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, PLAN: { MAX_MESES: MAX_MESES, TASA_ANUAL: TASA_ANUAL },
-    IMP: IMP, SUSCRIPCIONES: SUSCRIPCIONES, precioSuscripcion: precioSuscripcion, suscripcionTildada: suscripcionTildada
+    IMP: IMP, SUSCRIPCIONES: SUSCRIPCIONES, precioSuscripcion: precioSuscripcion, suscripcionTildada: suscripcionTildada,
+    TOPES_REF: TOPES_REF, presupuestoSugerido: presupuestoSugerido, evaluarPresupuesto: evaluarPresupuesto
   };
 })();

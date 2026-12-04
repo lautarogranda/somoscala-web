@@ -86,8 +86,8 @@ details.todo summary{cursor:pointer;font-weight:600}
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js?v=20261129e"></script>
-<script src="/assets/cala-diagnostico.js?v=20261204b"></script>
-<script src="/assets/cala-evolucion.js?v=20261204b"></script>
+<script src="/assets/cala-diagnostico.js?v=20261204c"></script>
+<script src="/assets/cala-evolucion.js?v=20261204c"></script>
 <script>
 (async function () {
   var s = await cala.exigirSesion();
@@ -106,13 +106,15 @@ details.todo summary{cursor:pointer;font-weight:600}
     cala.sb.from('diagnosticos').select('*'),
     cala.sb.from('cierres').select('*').order('periodo', { ascending: true }),
     cala.sb.from('ipc').select('periodo, indice'),
-    cala.sb.from('precios_suscripciones').select('*').order('orden')
+    cala.sb.from('precios_suscripciones').select('*').order('orden'),
+    cala.sb.from('presupuestos').select('*')
   ]);
   if (res[0].error || res[1].error || res[2].error) { $('vacio').textContent = 'No pudimos cargar los datos. Recargá la página.'; $('vista-lista').classList.remove('hidden'); return; }
   var diags = {}; (res[1].data || []).forEach(function (d) { diags[d.user_id] = d; });
   var E = window.calaEvo, ipc = res[3].data || [], CATALOGO = res[4].data || [];
   var cierresDe = {}; (res[2].data || []).forEach(function (c) { (cierresDe[c.user_id] = cierresDe[c.user_id] || []).push(c); });
-  var personas = (res[0].data || []).map(function (p) { return { p: p, d: diags[p.id] || null, cs: cierresDe[p.id] || [] }; });
+  var presDe = {}; (res[5].data || []).forEach(function (x) { presDe[x.user_id] = x; });
+  var personas = (res[0].data || []).map(function (p) { return { p: p, d: diags[p.id] || null, cs: cierresDe[p.id] || [], pres: presDe[p.id] || null }; });
   var ANTERIOR = E.mesAnterior(new Date()), HOY = E.periodoDe(new Date());
   var PLANES = { esencial: 'Esencial', acompanamiento: 'Acompañamiento', hogar: 'Hogar' };
   $('tab-sincierre').textContent = 'Sin cierre de ' + E.periodoTexto(ANTERIOR, false);
@@ -262,10 +264,11 @@ details.todo summary{cursor:pointer;font-weight:600}
       '<span>Cubre</span><b>' + (c.mesesCubiertos === null ? '–' : (Math.floor(c.mesesCubiertos * 10) / 10).toLocaleString('es-AR') + ' meses') + '</b>' +
       '<span>¿Sus ahorros rinden?</span><b>' + esc(RINDE[d.ahorro_rinde] || '–') + '</b></div>';
     h += '<h2 style="margin-top:26px">Mayores gastos variables</h2><table class="det-tabla">' +
-      (a.topVariables.slice(0, 5).map(function (t) { return '<tr><td>' + esc(t.t) + '</td><td>' + D.pesos(t.v) + ' <span class="muted">· ' + D.pct(c.variables ? t.v / c.variables : 0) + '</span></td></tr>'; }).join('') || '<tr><td class="muted">Sin datos</td><td></td></tr>') + '</table>';
+      (a.topVariables.slice(0, 5).map(function (t) { return '<tr><td>' + esc(t.t) + '</td><td>' + D.pesos(t.v) + ' <span class="muted">· ' + pct1(c.ingresos ? t.v / c.ingresos : 0) + ' del ingreso</span></td></tr>'; }).join('') || '<tr><td class="muted">Sin datos</td><td></td></tr>') + '</table>';
     h += '<h2 style="margin-top:26px">Mayores gastos fijos</h2><table class="det-tabla">' +
       (a.topFijos.slice(0, 5).map(function (t) { return '<tr><td>' + esc(t.t) + '</td><td>' + D.pesos(t.v) + '</td></tr>'; }).join('') || '<tr><td class="muted">Sin datos</td><td></td></tr>') + '</table></div></div>';
 
+    if (d.estado === 'completo') h += panelPresupuesto(x);
     h += '<div class="panel"><h2>Índice CALA: cómo se calculó</h2><div id="indice" style="margin-top:14px"></div></div>';
     var de = d.deudas || {};
     h += '<div class="cols"><div class="panel"><h2>Objetivos</h2>';
@@ -303,14 +306,78 @@ details.todo summary{cursor:pointer;font-weight:600}
       '</details></div>';
 
     v.innerHTML = h;
-    if ($('resumen-mes')) E.renderResumen($('resumen-mes'), d, x.cs, ipc, { asesor: true });
+    if ($('resumen-mes')) E.renderResumen($('resumen-mes'), d, x.cs, ipc, { asesor: true, presupuesto: x.pres });
     if ($('evo')) E.render($('evo'), d, x.cs, ipc, { asesor: true });
     if ($('proy')) E.renderProyeccion($('proy'), d, x.cs, { asesor: true });
     conectarPlan(x);
     conectarSuscripciones(x);
+    conectarPresupuesto(x);
     D.render($('foto'), c, { sinTitulo: true });
     D.renderIndice($('indice'), a.indice);
     $('volver').addEventListener('click', function (e) { e.preventDefault(); history.pushState({}, '', '/panel/'); mostrar(); });
+  }
+
+  // ---------- Presupuesto: topes para los gastos variables (los ve el cliente en Mi Cala y en su resumen) ----------
+  function pct1(v) { return v == null ? '–' : (Math.round(v * 1000) / 10).toLocaleString('es-AR') + '%'; }
+  function datosActuales(x) { return E.combinar(x.d, x.cs.length ? x.cs[x.cs.length - 1] : null); }
+  function panelPresupuesto(x) {
+    var datos = datosActuales(x), pr = D.presupuestoSugerido(datos), ing = pr.ingresos;
+    var guardados = (x.pres && x.pres.topes) || {};
+    var hayGuardado = Object.keys(guardados).length > 0;
+    var filas = pr.filas.slice();
+    Object.keys(guardados).forEach(function (k) { if (!filas.some(function (f) { return f.k === k; })) { var it = null; D.VARIABLES.forEach(function (g) { g.items.forEach(function (i) { if (i.k === k) it = i; }); }); if (it) filas.push({ k: k, t: it.t, gasto: 0, pct: 0, sugerido: 0, propone: false, opcional: !!D.TOPES_REF[k] }); } });
+    // Por defecto se tildan los 4 topes que más ahorro generan: pocos topes se respetan más que muchos
+    var top4 = filas.filter(function (f) { return f.propone; }).sort(function (a, b) { return (b.gasto - b.sugerido) - (a.gasto - a.sugerido); }).slice(0, 4).map(function (f) { return f.k; });
+    var base = x.cs.length ? 'su cierre de ' + E.periodoTexto(x.cs[x.cs.length - 1].periodo, false) : 'su diagnóstico';
+    var h = '<div class="panel" id="presupuesto"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2>Presupuesto de gastos variables</h2>' +
+      (hayGuardado ? '<span class="pill ok">Lo ve el cliente · rige desde ' + E.periodoTexto(x.pres.desde, false) + '</span>' : '<span class="pill">Sin presupuesto guardado</span>') + '</div>' +
+      '<p class="muted" style="font-size:13.5px;margin-top:4px;max-width:78ch">Con los números de ' + esc(base) + '. Los topes se guardan como parte de su ingreso, así se actualizan solos si cobra más. ' +
+      'Propuesta: cada gasto opcional hasta su referencia y, si con eso no llega a ahorrar el 20%, un recorte parejo de hasta 25% en cada uno. Vienen tildados los 4 que más ahorro generan: pocos topes se respetan más que muchos. El súper no lleva tope.</p>' +
+      '<table class="det-tabla pres-t" style="margin-top:10px"><tr class="g"><td>Tope</td><td>Rubro</td><td>Hoy gasta</td><td>Referencia</td><td>Tope por mes</td></tr>' +
+      filas.map(function (f) {
+        var g = guardados[f.k], on = hayGuardado ? !!g : top4.indexOf(f.k) >= 0;
+        var val = g ? Math.round(g.pct * ing / 1000) * 1000 : (f.propone ? f.sugerido : f.gasto);
+        return '<tr data-k="' + f.k + '" data-gasto="' + f.gasto + '"><td><input type="checkbox" class="p-on"' + (on ? ' checked' : '') + ' aria-label="Poner tope a ' + esc(f.t) + '" style="width:18px;height:18px"></td>' +
+          '<td><b>' + esc(f.t) + '</b></td>' +
+          '<td>' + D.pesos(f.gasto) + ' <span class="muted">· ' + pct1(f.pct) + ' del ingreso</span></td>' +
+          '<td class="muted">' + (f.opcional ? 'hasta ' + Math.round(D.TOPES_REF[f.k] * 100) + '%' : '—') + '</td>' +
+          '<td><input type="text" class="p-monto" data-monto value="' + cala.formatear(val) + '" style="width:120px;padding:8px 10px"> <span class="muted p-pct" style="font-size:12.5px"></span></td></tr>';
+      }).join('') + '</table>' +
+      '<div class="rm-plan p-res" style="margin-top:14px;font-size:14.5px;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 16px"></div>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" class="btn p-guardar">' + (hayGuardado ? 'Guardar cambios' : 'Guardar y mostrárselo') + '</button>' +
+      (hayGuardado ? '<button type="button" class="btn ghost p-quitar">Quitar presupuesto</button>' : '') + '</div></div>';
+    return h;
+  }
+  function conectarPresupuesto(x) {
+    var cont = $('presupuesto'); if (!cont) return;
+    var datos = datosActuales(x), pr = D.presupuestoSugerido(datos), ing = pr.ingresos;
+    var leer = function () {
+      var topes = {}, extra = 0;
+      cont.querySelectorAll('tr[data-k]').forEach(function (tr) {
+        var on = tr.querySelector('.p-on').checked, m = cala.aNumero(tr.querySelector('.p-monto').value) || 0, gasto = Number(tr.dataset.gasto) || 0;
+        tr.querySelector('.p-monto').disabled = !on;
+        tr.querySelector('.p-pct').textContent = on && ing > 0 ? pct1(m / ing) + ' del ingreso' : '';
+        tr.style.opacity = on ? '1' : '.55';
+        if (on && m > 0 && ing > 0) { topes[tr.dataset.k] = { pct: Math.round(m / ing * 100000) / 100000 }; extra += Math.max(0, gasto - m); }
+      });
+      var nueva = ing > 0 ? (pr.ahorro + extra) / ing : null;
+      cont.querySelector('.p-res').innerHTML = !Object.keys(topes).length ? 'Tildá los gastos a los que quieras ponerles tope.' :
+        'Si cumple estos topes ahorra <b>' + D.pesos(extra) + ' más por mes</b>: su tasa de ahorro pasa de ' + D.pct(pr.tasa) + ' a <b>' + D.pct(nueva) + '</b>.' +
+        (nueva != null && nueva < pr.meta - 0.005 ? ' <span class="muted">Para llegar al 20% hay que mirar también los gastos fijos.</span>' : '');
+      return topes;
+    };
+    cont.addEventListener('input', leer); cont.addEventListener('change', leer); leer();
+    var guardar = async function (topes, b) {
+      b.disabled = true; var txt = b.textContent; b.textContent = 'Guardando…';
+      var r = topes ? await cala.sb.from('presupuestos').upsert({ user_id: x.p.id, topes: topes, actualizado_at: new Date().toISOString(), actualizado_por: (await cala.sb.auth.getUser()).data.user.id }).select().single()
+                    : await cala.sb.from('presupuestos').delete().eq('user_id', x.p.id);
+      if (r.error) { b.disabled = false; b.textContent = txt; alert('No pudimos guardar. Probá de nuevo.'); return; }
+      x.pres = topes ? r.data : null;
+      var y = window.scrollY; detalle(x); window.scrollTo(0, y);
+    };
+    cont.querySelector('.p-guardar').addEventListener('click', function () { var t = leer(); if (!Object.keys(t).length) { alert('Tildá al menos un gasto.'); return; } guardar(t, this); });
+    var q = cont.querySelector('.p-quitar');
+    if (q) q.addEventListener('click', function () { if (confirm('¿Quitar el presupuesto? El cliente deja de verlo.')) guardar(null, this); });
   }
 
   // ---------- Suscripciones: se confirman en la llamada (plan y medio de pago) ----------
