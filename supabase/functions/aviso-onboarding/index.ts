@@ -9,8 +9,8 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import "./shim.ts";
 // Mismo archivo que usa la web, fijado a un commit para que no cambie solo:
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@64afed559daaa9e067c09a859fce678ef8e313c0/public/assets/cala-diagnostico.js";
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@64afed559daaa9e067c09a859fce678ef8e313c0/public/assets/cala-evolucion.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@e3252d3e7dbd7b6e2dfe5aad894ca246259bbb35/public/assets/cala-diagnostico.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@e3252d3e7dbd7b6e2dfe5aad894ca246259bbb35/public/assets/cala-evolucion.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import * as PDFLib from "npm:pdf-lib@1.17.1";
 import fontkit from "npm:@pdf-lib/fontkit@1.1.1";

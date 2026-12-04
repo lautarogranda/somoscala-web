@@ -29,6 +29,19 @@
 .dolar input{width:130px;padding:8px 10px 8px 40px;font-size:14px;text-align:right}
 .subtot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--linea);margin-top:10px;padding-top:14px;font-weight:600}
 .subtot b{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 420;font-size:22px}
+.bloque{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.bloque h2{font-size:16px;font-weight:700;font-family:inherit;margin:0 0 4px}
+.bloque .ayuda{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.tildes-g{margin-top:12px}.tildes-g b{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.tildes{display:flex;flex-wrap:wrap;gap:8px}
+.tilde{font:inherit;font-size:14px;border:1px solid var(--linea);background:var(--papel);color:var(--tinta);border-radius:100px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;line-height:1.2;text-align:left}
+.tilde:before{content:'';width:15px;height:15px;border-radius:5px;border:1.5px solid #B9B2A4;background:#fff;flex:none}
+.tilde[aria-pressed="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.tilde[aria-pressed="true"]:before{background:var(--arcilla);border-color:var(--arcilla);box-shadow:inset 0 0 0 3px var(--tinta)}
+.tilde small{font-size:12px;opacity:.75;font-weight:500}
+.tilde:focus-visible{outline:2px solid var(--arcilla);outline-offset:2px}
+.montos-vacio{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.mas-ing{font:inherit;font-size:14px;font-weight:600;background:none;border:0;color:var(--tinta);text-decoration:underline;text-decoration-color:var(--arcilla);text-underline-offset:4px;cursor:pointer;padding:6px 0;margin-top:6px}
 @media(max-width:960px){
   .diag{grid-template-columns:1fr;padding-bottom:140px}
   .vivo{position:fixed;left:12px;right:12px;bottom:12px;top:auto;z-index:30;padding:14px 16px;max-height:72vh;overflow:auto;box-shadow:0 10px 40px rgba(43,49,55,.18)}
@@ -82,15 +95,22 @@
         <div class="field"><label for="vehiculo">¿Tenés auto o moto?</label>
           <select id="vehiculo"><option value="">Elegí</option><option value="auto">Auto</option><option value="moto">Moto</option><option value="ambos">Auto y moto</option><option value="no">No</option></select></div>
       </div>
+      <div class="grid2">
+        <div class="field"><label for="mascotas">¿Tenés mascotas?</label>
+          <select id="mascotas"><option value="">Elegí</option><option value="si">Sí</option><option value="no">No</option></select></div>
+      </div>
+      <p class="hint" style="margin-top:-6px">Con estas respuestas te mostramos solo los gastos que te corresponden.</p>
     </section>
 
     <section class="paso hidden" data-paso="2">
       <h1 class="step-title">Tus ingresos</h1>
-      <p class="step-intro">Lo que te entra en un mes típico, en mano. Si cobrás en dólares, elegí US$ en esa línea. Un número aproximado está perfecto.</p>
+      <p class="step-intro" id="intro-ingresos">Lo que te entra en un mes típico, en mano. Si cobrás en dólares, elegí US$ en esa línea. Un número aproximado está perfecto.</p>
       <div class="dolar"><span>Para pasar a pesos lo que está en dólares usamos un dólar de</span>
         <div class="money" style="display:inline-block"><span>$</span><input type="text" id="dolar_referencia" data-monto aria-label="Valor del dólar en pesos"></div>
         <span class="muted" id="dolar-fuente">(oficial, venta). Si usás otro, cambialo.</span></div>
       <div class="filas" id="filas-ingresos"></div>
+      <div class="filas hidden" id="filas-ingresos-otros"></div>
+      <button type="button" class="mas-ing" id="mas-ingresos">+ Tengo otros ingresos (bonos, alquileres, changas…)</button>
       <div class="field" style="margin-top:22px"><span class="label">Tus ingresos, en general, son…</span>
         <div class="options">
           <label class="opt"><input type="radio" name="ingreso_tipo" value="fijo">Fijos: entra lo mismo todos los meses</label>
@@ -102,8 +122,25 @@
 
     <section class="paso hidden" data-paso="3">
       <h1 class="step-title">Tus gastos fijos</h1>
-      <p class="step-intro">Lo que pagás todos los meses sí o sí. Abrí cada grupo y completá lo que aplique; lo que no tengas, dejalo vacío.</p>
-      <div id="grupos-fijos"></div>
+      <p class="step-intro">Lo que pagás todos los meses sí o sí. Tildá lo que pagás y completá solo esos montos.</p>
+      <div class="bloque">
+        <h2>Tu casa</h2>
+        <div class="filas" id="fijos-directos"></div>
+      </div>
+      <div class="bloque">
+        <h2>¿Qué más pagás todos los meses?</h2>
+        <p class="ayuda">Tocá lo que pagás. Te aparece abajo para que pongas el monto.</p>
+        <div id="fijos-tildes"></div>
+        <div class="filas" id="fijos-montos" style="margin-top:10px"></div>
+      </div>
+      <div class="bloque">
+        <h2>Suscripciones</h2>
+        <p class="ayuda">Solo tildá las que tenés: el precio lo calculamos nosotros con los valores de este mes. En la charla confirmamos tu plan y con qué lo pagás.</p>
+        <div class="tildes" id="subs-tildes"></div>
+        <div class="filas" id="subs-montos" style="margin-top:10px"></div>
+        <p class="montos-vacio" id="subs-total"></p>
+      </div>
+      <div class="hidden" id="pool-f"></div>
       <div class="subtot"><span>Total de gastos fijos</span><b id="tot-fijos">$ 0</b></div>
     </section>
 
@@ -184,7 +221,7 @@
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js?v=20261129e"></script>
-<script src="/assets/cala-diagnostico.js?v=20261129e"></script>
+<script src="/assets/cala-diagnostico.js?v=20261204b"></script>
 <script>
 (async function () {
   var s = await cala.exigirSesion();
@@ -218,9 +255,147 @@
       c.appendChild(det);
     });
   }
-  D.INGRESOS.forEach(function (it) { $('filas-ingresos').appendChild(fila('i', it)); });
-  grupos('f', D.FIJOS, 'grupos-fijos');
+  // ---------- Ingresos: las filas principales dependen de a qué se dedica ----------
+  var FILAS_I = {};
+  D.INGRESOS.forEach(function (it) { FILAS_I[it.k] = fila('i', it); $('filas-ingresos-otros').appendChild(FILAS_I[it.k]); });
+  var ETIQ_I = {
+    'En relación de dependencia': { k: ['sueldo'], t: { sueldo: ['Sueldo', 'lo que te depositan por mes, sin contar el aguinaldo'] } },
+    'Monotributista o independiente': { k: ['independiente'], t: { independiente: ['Lo que facturás o cobrás por mes', 'promedio de los últimos meses'] } },
+    'Empresario/a o comerciante': { k: ['independiente'], t: { independiente: ['Lo que retirás del negocio por mes', 'promedio de los últimos meses'] } },
+    'Jubilado/a': { k: ['sueldo'], t: { sueldo: ['Jubilación o pensión', 'en mano'] } }
+  };
+  function configurarIngresos() {
+    var conf = ETIQ_I[$('ocupacion').value] || { k: ['sueldo', 'independiente', 'otros'], t: {} };
+    D.INGRESOS.forEach(function (it) {
+      var lab = FILAS_I[it.k].querySelector('label'), tt = conf.t[it.k] || [it.t, it.h];
+      lab.innerHTML = tt[0] + (tt[1] ? '<small>' + tt[1] + '</small>' : '');
+      (conf.k.indexOf(it.k) >= 0 ? $('filas-ingresos') : $('filas-ingresos-otros')).appendChild(FILAS_I[it.k]);
+    });
+    var hayOtros = D.INGRESOS.some(function (it) { return conf.k.indexOf(it.k) < 0 && cala.aNumero($('i_' + it.k).value) !== null; });
+    if (hayOtros) mostrarOtrosIngresos();
+  }
+  function mostrarOtrosIngresos() { $('filas-ingresos-otros').classList.remove('hidden'); $('mas-ingresos').classList.add('hidden'); }
+  $('mas-ingresos').addEventListener('click', mostrarOtrosIngresos);
+
+  // ---------- Gastos fijos: servicios siempre a la vista; el resto se tilda ----------
+  var FILAS_F = {}, TILDADOS = {};
+  D.FIJOS.forEach(function (g) { g.items.forEach(function (it) { FILAS_F[it.k] = fila('f', it); $('pool-f').appendChild(FILAS_F[it.k]); }); });
+  function aPool(k) { $('pool-f').appendChild(FILAS_F[k]); }
+  var DIRECTOS = ['luz', 'gas', 'agua', 'internet', 'celular'];
+  var TILDES = [
+    { g: 'Vivienda', k: ['alquiler', 'expensas', 'mantenimiento', 'domestico', 'cable'] },
+    { g: 'Salud y bienestar', k: ['prepaga', 'psicologo', 'medicamentos', 'gimnasio'] },
+    { g: 'Auto o moto', k: ['cuota_auto', 'seguro_auto', 'patente', 'cochera'], si: 'vehiculo' },
+    { g: 'Educación e hijos', k: ['cuota_escolar', 'gastos_escolares', 'ninera', 'extraescolares', 'insumos_hijos'], si: 'hijos' },
+    { g: 'Mascotas', k: ['mascota_alimento', 'veterinaria'], si: 'mascotas' },
+    { g: 'Préstamos, seguros e impuestos', k: ['cuota_prestamo', 'seguro_vida', 'seguro_hogar', 'impuestos', 'comisiones'] }
+  ];
+  var NOMBRE_F = {}; D.FIJOS.forEach(function (g) { g.items.forEach(function (it) { NOMBRE_F[it.k] = it.t; }); });
+  function perfil() {
+    var veh = $('vehiculo').value, pac = $('personas_a_cargo').value, conv = $('convivencia').value, mas = $('mascotas').value;
+    return {
+      vehiculo: veh !== 'no',
+      hijos: !(pac === '0' && conv && conv !== 'En pareja con hijos'),
+      mascotas: mas !== 'no',
+      alquila: $('vivienda_tipo').value === 'alquilada',
+      propia: $('vivienda_tipo').value === 'propia'
+    };
+  }
+  function etiquetaAlquiler(pf) { return pf.alquila ? 'Alquiler' : pf.propia ? 'Hipoteca' : 'Alquiler o hipoteca'; }
+  function filaActivaF(k) {
+    var pf = perfil();
+    if (DIRECTOS.indexOf(k) >= 0) return true;
+    if (k === 'alquiler' && pf.alquila) return true;
+    if (!TILDADOS[k]) return false;
+    var grupo = TILDES.filter(function (t) { return t.k.indexOf(k) >= 0; })[0];
+    return !grupo || !grupo.si || pf[grupo.si];
+  }
+  function pintarFijos() {
+    var pf = perfil();
+    FILAS_F.alquiler.querySelector('label').textContent = etiquetaAlquiler(pf);
+    var dir = $('fijos-directos'), mon = $('fijos-montos');
+    if (pf.alquila) dir.appendChild(FILAS_F.alquiler); else if (FILAS_F.alquiler.parentNode === dir) aPool('alquiler');
+    DIRECTOS.forEach(function (k) { dir.appendChild(FILAS_F[k]); });
+    $('fijos-tildes').innerHTML = TILDES.filter(function (t) { return !t.si || pf[t.si]; }).map(function (t) {
+      var ks = t.k.filter(function (k) { return !(k === 'alquiler' && pf.alquila); });
+      return '<div class="tildes-g"><b>' + t.g + '</b><div class="tildes">' + ks.map(function (k) {
+        return '<button type="button" class="tilde" data-tf="' + k + '" aria-pressed="' + !!TILDADOS[k] + '">' + (k === 'alquiler' ? etiquetaAlquiler(pf) : NOMBRE_F[k]) + '</button>';
+      }).join('') + '</div></div>';
+    }).join('');
+    var orden = [].concat.apply([], TILDES.map(function (t) { return t.k; }));
+    var activos = orden.filter(function (k) { return !(k === 'alquiler' && pf.alquila) && filaActivaF(k); });
+    orden.forEach(function (k) { if (!(k === 'alquiler' && pf.alquila) && FILAS_F[k].parentNode === mon) aPool(k); });
+    activos.forEach(function (k) { mon.appendChild(FILAS_F[k]); });
+    if (!activos.length) mon.innerHTML = '<p class="montos-vacio">Todavía no tildaste nada.</p>';
+    else { var v = mon.querySelector('.montos-vacio'); if (v) v.remove(); }
+  }
+  $('fijos-tildes').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tf]'); if (!b) return;
+    var k = b.dataset.tf;
+    if (TILDADOS[k]) { delete TILDADOS[k]; $('f_' + k).value = ''; } else TILDADOS[k] = true;
+    pintarFijos(); programar();
+    if (TILDADOS[k]) setTimeout(function () { $('f_' + k).focus(); }, 30);
+  });
+
+  // ---------- Suscripciones: se tildan; el precio sale del catálogo ----------
+  var CATALOGO = [], SUBS = {}; // SUBS[k] = valor guardado ({ m, c, sub }) para las del catálogo
+  var NOMBRE_S = {}; D.FIJOS.filter(function (g) { return g.g === 'Suscripciones'; })[0].items.forEach(function (it) { NOMBRE_S[it.k] = it.t; });
+  function enCatalogo(k) { return CATALOGO.some(function (x) { return x.servicio === k; }); }
+  function pintarSubs() {
+    var dl = dolar();
+    $('subs-tildes').innerHTML = D.SUSCRIPCIONES.map(function (k) {
+      var on = enCatalogo(k) ? !!SUBS[k] : !!TILDADOS[k], est = '';
+      if (enCatalogo(k)) { var v = SUBS[k] || D.suscripcionTildada(CATALOGO, k, dl); if (v) est = ' <small>≈ ' + (v.c === 'USD' ? 'US$ ' + v.m : cala.pesos(v.m)) + '</small>'; }
+      return '<button type="button" class="tilde" data-ts="' + k + '" aria-pressed="' + on + '">' + NOMBRE_S[k] + est + '</button>';
+    }).join('');
+    var mon = $('subs-montos');
+    D.SUSCRIPCIONES.forEach(function (k) {
+      if (enCatalogo(k)) return;
+      if (TILDADOS[k]) mon.appendChild(FILAS_F[k]); else if (FILAS_F[k].parentNode === mon) aPool(k);
+    });
+    var tot = Object.keys(SUBS).reduce(function (t, k) { return t + (SUBS[k].c === 'USD' ? SUBS[k].m * dl : SUBS[k].m); }, 0);
+    $('subs-total').textContent = Object.keys(SUBS).length ? 'Estimamos ' + cala.pesos(tot) + ' por mes por las que calculamos nosotros (plan más común, pagado con tarjeta en pesos con impuestos).' : '';
+  }
+  $('subs-tildes').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ts]'); if (!b) return;
+    var k = b.dataset.ts;
+    if (enCatalogo(k)) { if (SUBS[k]) delete SUBS[k]; else { var v = D.suscripcionTildada(CATALOGO, k, dolar()); if (v) SUBS[k] = v; } }
+    else { if (TILDADOS[k]) { delete TILDADOS[k]; $('f_' + k).value = ''; } else TILDADOS[k] = true; }
+    pintarSubs(); programar();
+    if (!enCatalogo(k) && TILDADOS[k]) setTimeout(function () { $('f_' + k).focus(); }, 30);
+  });
+  // Si cambia el dólar, se recalculan las suscripciones estimadas (las que el asesor ya confirmó no se tocan)
+  function recalcularSubs() {
+    Object.keys(SUBS).forEach(function (k) {
+      var x = SUBS[k]; if (!x.sub || x.sub.confirmado) return;
+      var p = CATALOGO.filter(function (c) { return c.servicio === k && c.plan === x.sub.plan; })[0];
+      if (p) { var v = D.precioSuscripcion(p, x.sub.pago, dolar()); x.m = v.m; x.c = v.c; }
+    });
+  }
+  function leerFijos() {
+    var o = {};
+    Object.keys(FILAS_F).forEach(function (k) {
+      if (enCatalogo(k)) { if (SUBS[k]) o[k] = SUBS[k]; return; }
+      var activa = D.SUSCRIPCIONES.indexOf(k) >= 0 ? !!TILDADOS[k] : filaActivaF(k);
+      if (!activa) return;
+      var n = cala.aNumero($('f_' + k).value);
+      if (n !== null) o[k] = { m: n, c: $('f_' + k + '_c').value };
+    });
+    return o;
+  }
+
+  // ---------- Gastos variables: lo del auto solo si tiene ----------
   grupos('v', D.VARIABLES, 'grupos-variables');
+  var DE_AUTO_V = ['nafta', 'peajes', 'service_auto'];
+  function pintarVariables() {
+    var conAuto = perfil().vehiculo;
+    DE_AUTO_V.forEach(function (k) { var f = $('v_' + k).closest('.fila'); f.classList.toggle('hidden', !conAuto); if (!conAuto) $('v_' + k).value = ''; });
+  }
+  function leerVariables() {
+    var o = leerMontos('v', ITEMS_V);
+    if (!perfil().vehiculo) DE_AUTO_V.forEach(function (k) { delete o[k]; });
+    return o;
+  }
   fila('d', { k: 'tarjeta_saldo', t: 'Saldo de tarjeta que venís arrastrando' }, $('fila-tarjeta_saldo'));
   fila('d', { k: 'cuotas_tarjeta', t: 'Cuotas de compras con tarjeta', h: 'lo que pagás por mes' }, $('fila-cuotas_tarjeta'));
   fila('d', { k: 'prestamo_saldo', t: 'Total que debés de préstamos', h: 'el saldo, no la cuota' }, $('fila-prestamo_saldo'));
@@ -272,6 +447,7 @@
     var tarjeta = radio('tarjeta');
     var deudas = Object.assign({ tarjeta: tarjeta }, leerMontos('d', ITEMS_D));
     if (tarjeta !== 'pago_parcial') delete deudas.tarjeta_saldo;
+    if (tarjeta === 'no_uso') delete deudas.cuotas_tarjeta;
     var objetivos = [];
     for (var i = 0; i < 3; i++) {
       var que = $('o' + i + '_que').value.trim();
@@ -283,10 +459,11 @@
       user_id: uid,
       edad_rango: val('edad_rango'), ocupacion: val('ocupacion'), convivencia: val('convivencia'),
       vivienda_tipo: val('vivienda_tipo'), vehiculo: val('vehiculo'),
+      mascotas: $('mascotas').value === '' ? null : $('mascotas').value === 'si',
       personas_a_cargo: pac === '' ? null : Number(pac),
       dolar_referencia: dolar(),
       ingresos: leerMontos('i', D.INGRESOS), ingreso_tipo: radio('ingreso_tipo'),
-      gastos_fijos: leerMontos('f', ITEMS_F), gastos_variables: leerMontos('v', ITEMS_V),
+      gastos_fijos: leerFijos(), gastos_variables: leerVariables(),
       deudas: deudas,
       ahorro_ars: cala.aNumero($('ahorro_ars').value), ahorro_usd: cala.aNumero($('ahorro_usd').value), ahorro_rinde: radio('ahorro_rinde'),
       fondo_meses_objetivo: fm === '' ? null : Number(fm),
@@ -304,17 +481,20 @@
         return t + ($(prefijo + '_' + it.k + '_c').value === 'USD' ? n * dl : n);
       }, 0);
     };
-    [['f', D.FIJOS], ['v', D.VARIABLES]].forEach(function (par) {
+    [['v', D.VARIABLES]].forEach(function (par) {
       par[1].forEach(function (g, i) {
         var t = suma(par[0], g.items), el = document.querySelector('[data-sub="' + par[0] + i + '"]');
         el.textContent = t > 0 ? cala.pesos(t) : 'Tocá para completar'; el.classList.toggle('lleno', t > 0);
       });
     });
     $('tot-ingresos').textContent = cala.pesos(suma('i', D.INGRESOS));
-    $('tot-fijos').textContent = cala.pesos(suma('f', ITEMS_F));
-    $('tot-variables').textContent = cala.pesos(suma('v', ITEMS_V));
+    var fx = leerFijos(), vx = leerVariables();
+    var tot = function (o) { return Object.keys(o).reduce(function (t, k) { return t + (o[k].c === 'USD' ? o[k].m * dl : o[k].m); }, 0); };
+    $('tot-fijos').textContent = cala.pesos(tot(fx));
+    $('tot-variables').textContent = cala.pesos(tot(vx));
   }
   function actualizar() {
+    recalcularSubs();
     subtotales();
     var c = D.calcular(datosDelForm());
     D.render($('panel'), c, { mostrarFondo: paso >= 6, sinTitulo: window.innerWidth <= 960 });
@@ -329,22 +509,33 @@
     var v = $('vivo'); v.classList.toggle('abierto');
     $('vivo-flecha').textContent = v.classList.contains('abierto') ? 'Ocultar ▾' : 'Ver ▴';
   });
-  function toggleSaldo() { $('fila-tarjeta_saldo').classList.toggle('hidden', radio('tarjeta') !== 'pago_parcial'); }
+  function toggleSaldo() {
+    $('fila-tarjeta_saldo').classList.toggle('hidden', radio('tarjeta') !== 'pago_parcial');
+    $('fila-cuotas_tarjeta').classList.toggle('hidden', radio('tarjeta') === 'no_uso');
+  }
   document.querySelectorAll('input[name="tarjeta"]').forEach(function (r) { r.addEventListener('change', toggleSaldo); });
 
   // ---------- Cargar lo guardado ----------
   var res = await Promise.all([
     cala.sb.from('diagnosticos').select('*').eq('user_id', uid).maybeSingle(),
-    cala.sb.from('perfiles').select('telefono').eq('id', uid).maybeSingle()
+    cala.sb.from('perfiles').select('telefono').eq('id', uid).maybeSingle(),
+    cala.sb.from('precios_suscripciones').select('*').order('orden')
   ]);
   var d = res[0].data;
+  CATALOGO = res[2].data || [];
   if (res[1].data && res[1].data.telefono) $('telefono').value = res[1].data.telefono;
   if (d) {
     ['edad_rango', 'ocupacion', 'convivencia', 'como_nos_conociste', 'vivienda_tipo', 'vehiculo'].forEach(function (k) { if (d[k]) $(k).value = d[k]; });
     if (d.personas_a_cargo !== null && d.personas_a_cargo !== undefined) $('personas_a_cargo').value = String(Math.min(d.personas_a_cargo, 4));
     if (d.fondo_meses_objetivo !== null && d.fondo_meses_objetivo !== undefined) $('fondo_meses_objetivo').value = String(d.fondo_meses_objetivo);
+    if (d.mascotas === true || d.mascotas === false) $('mascotas').value = d.mascotas ? 'si' : 'no';
     escribirMontos('i', D.INGRESOS, d.ingresos); setRadio('ingreso_tipo', d.ingreso_tipo);
     escribirMontos('f', ITEMS_F, d.gastos_fijos); escribirMontos('v', ITEMS_V, d.gastos_variables);
+    Object.keys(d.gastos_fijos || {}).forEach(function (k) {
+      var x = d.gastos_fijos[k]; if (!x || !(Number(x.m) > 0)) return;
+      if (enCatalogo(k)) SUBS[k] = x.sub ? x : Object.assign({}, x, { sub: null });
+      else if (DIRECTOS.indexOf(k) < 0) TILDADOS[k] = true;
+    });
     var de = d.deudas || {}; setRadio('tarjeta', de.tarjeta); escribirMontos('d', ITEMS_D, de);
     setMonto('ahorro_ars', d.ahorro_ars); setMonto('ahorro_usd', d.ahorro_usd); setRadio('ahorro_rinde', d.ahorro_rinde);
     (d.objetivos || []).slice(0, 3).forEach(function (o, i) {
@@ -360,6 +551,10 @@
   if (d && d.dolar_referencia) { setMonto('dolar_referencia', d.dolar_referencia); $('dolar-fuente').textContent = '(el que usaste la última vez). Podés cambiarlo.'; }
   else { setMonto('dolar_referencia', D.DOLAR_POR_DEFECTO); D.dolarHoy().then(function (v) { setMonto('dolar_referencia', v); programar(); }); }
   toggleSaldo();
+  configurarIngresos(); pintarFijos(); pintarSubs(); pintarVariables();
+  ['ocupacion'].forEach(function (id) { $(id).addEventListener('change', configurarIngresos); });
+  ['vehiculo', 'personas_a_cargo', 'convivencia', 'mascotas', 'vivienda_tipo'].forEach(function (id) { $(id).addEventListener('change', function () { pintarFijos(); pintarVariables(); }); });
+  $('dolar_referencia').addEventListener('monto', function () { recalcularSubs(); pintarSubs(); });
 
   // ---------- Guardado y navegación ----------
   async function guardar(extra) {

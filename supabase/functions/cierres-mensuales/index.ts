@@ -10,9 +10,9 @@
 // Secrets: RESEND_API_KEY, AVISO_EMAIL, AVISO_FROM (opcional).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import "./shim.ts";
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@90b417f8e1204835cd9a0c5300aac58186207334/public/assets/cala-diagnostico.js";
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@90b417f8e1204835cd9a0c5300aac58186207334/public/assets/cala-evolucion.js";
-import { mailResumen, asuntoResumen } from "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@90b417f8e1204835cd9a0c5300aac58186207334/supabase/functions/cierres-mensuales/resumen.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@e3252d3e7dbd7b6e2dfe5aad894ca246259bbb35/public/assets/cala-diagnostico.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@e3252d3e7dbd7b6e2dfe5aad894ca246259bbb35/public/assets/cala-evolucion.js";
+import { mailResumen, asuntoResumen } from "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@e3252d3e7dbd7b6e2dfe5aad894ca246259bbb35/supabase/functions/cierres-mensuales/resumen.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const WEB = "https://somoscala.lat";

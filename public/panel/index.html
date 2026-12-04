@@ -86,8 +86,8 @@ details.todo summary{cursor:pointer;font-weight:600}
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js?v=20261129e"></script>
-<script src="/assets/cala-diagnostico.js?v=20261129e"></script>
-<script src="/assets/cala-evolucion.js?v=20261204a"></script>
+<script src="/assets/cala-diagnostico.js?v=20261204b"></script>
+<script src="/assets/cala-evolucion.js?v=20261204b"></script>
 <script>
 (async function () {
   var s = await cala.exigirSesion();
@@ -105,11 +105,12 @@ details.todo summary{cursor:pointer;font-weight:600}
     cala.sb.from('perfiles').select('*').order('creado_at', { ascending: false }),
     cala.sb.from('diagnosticos').select('*'),
     cala.sb.from('cierres').select('*').order('periodo', { ascending: true }),
-    cala.sb.from('ipc').select('periodo, indice')
+    cala.sb.from('ipc').select('periodo, indice'),
+    cala.sb.from('precios_suscripciones').select('*').order('orden')
   ]);
   if (res[0].error || res[1].error || res[2].error) { $('vacio').textContent = 'No pudimos cargar los datos. Recargá la página.'; $('vista-lista').classList.remove('hidden'); return; }
   var diags = {}; (res[1].data || []).forEach(function (d) { diags[d.user_id] = d; });
-  var E = window.calaEvo, ipc = res[3].data || [];
+  var E = window.calaEvo, ipc = res[3].data || [], CATALOGO = res[4].data || [];
   var cierresDe = {}; (res[2].data || []).forEach(function (c) { (cierresDe[c.user_id] = cierresDe[c.user_id] || []).push(c); });
   var personas = (res[0].data || []).map(function (p) { return { p: p, d: diags[p.id] || null, cs: cierresDe[p.id] || [] }; });
   var ANTERIOR = E.mesAnterior(new Date()), HOY = E.periodoDe(new Date());
@@ -295,6 +296,7 @@ details.todo summary{cursor:pointer;font-weight:600}
       (d.preocupacion ? '<h2 style="margin-top:26px">Lo que más le preocupa</h2><p style="margin-top:8px;font-size:15px">' + esc(d.preocupacion) + '</p>' : '') +
       '</div></div>';
 
+    h += panelSuscripciones(d);
     var ING = [{ g: 'Ingresos', items: D.INGRESOS }];
     h += '<div class="panel"><details class="todo"><summary>Ver todo lo que cargó (montos en la moneda original)</summary>' +
       tablaDetalle('Ingresos', ING, d.ingresos) + tablaDetalle('Gastos fijos', D.FIJOS, d.gastos_fijos) + tablaDetalle('Gastos variables', D.VARIABLES, d.gastos_variables) +
@@ -305,9 +307,66 @@ details.todo summary{cursor:pointer;font-weight:600}
     if ($('evo')) E.render($('evo'), d, x.cs, ipc, { asesor: true });
     if ($('proy')) E.renderProyeccion($('proy'), d, x.cs, { asesor: true });
     conectarPlan(x);
+    conectarSuscripciones(x);
     D.render($('foto'), c, { sinTitulo: true });
     D.renderIndice($('indice'), a.indice);
     $('volver').addEventListener('click', function (e) { e.preventDefault(); history.pushState({}, '', '/panel/'); mostrar(); });
+  }
+
+  // ---------- Suscripciones: se confirman en la llamada (plan y medio de pago) ----------
+  var NOMBRE_SUB = {}; D.FIJOS.forEach(function (g) { g.items.forEach(function (it) { NOMBRE_SUB[it.k] = it.t; }); });
+  function montoSub(v) { return v.c === 'USD' ? 'US$ ' + (Math.round(Number(v.m) * 100) / 100).toLocaleString('es-AR') : D.pesos(v.m); }
+  function panelSuscripciones(d) {
+    var gf = d.gastos_fijos || {};
+    var ks = D.SUSCRIPCIONES.filter(function (k) { return gf[k] && Number(gf[k].m) > 0; });
+    if (!ks.length) return '';
+    var pend = ks.filter(function (k) { return !(gf[k].sub && gf[k].sub.confirmado); }).length;
+    return '<div class="panel"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2>Suscripciones</h2>' +
+      (pend ? '<span class="pill">' + pend + ' a confirmar en la llamada</span>' : '<span class="muted" style="font-size:13.5px">Todas confirmadas</span>') + '</div>' +
+      '<p class="muted" style="font-size:13.5px;margin-top:4px">Preguntá siempre el plan (individual o familiar) y con qué las paga. Pagadas con tarjeta en pesos llevan IVA, la percepción del 30% e Ingresos Brutos; con dólares propios no hay percepción.</p>' +
+      '<table class="det-tabla subs-t" style="margin-top:10px"><tr class="g"><td>Servicio</td><td>Plan</td><td>Cómo la paga</td><td>Por mes</td><td></td></tr>' +
+      ks.map(function (k) {
+        var x = gf[k], sub = x.sub || {}, planes = CATALOGO.filter(function (c) { return c.servicio === k; });
+        var manual = !planes.length || sub.manual || !sub.plan;
+        var opts = planes.map(function (pl) { return '<option' + (!manual && sub.plan === pl.plan ? ' selected' : '') + '>' + esc(pl.plan) + '</option>'; }).join('') +
+          '<option value="__otro"' + (manual ? ' selected' : '') + '>' + (planes.length ? 'Otro monto' : 'Monto que cargó') + '</option>';
+        return '<tr data-sub="' + k + '"><td><b>' + esc(NOMBRE_SUB[k] || k) + '</b><div style="font-size:12px" class="' + (sub.confirmado ? 'muted' : '') + '">' + (sub.confirmado ? 'Confirmada' : '<span style="color:var(--error)">A confirmar</span>') + '</div></td>' +
+          '<td><select class="s-plan">' + opts + '</select></td>' +
+          '<td><select class="s-pago"><option value="pesos"' + (sub.pago !== 'dolares' && x.c !== 'USD' ? ' selected' : '') + '>Tarjeta en pesos</option><option value="dolares"' + (sub.pago === 'dolares' || (!sub.pago && x.c === 'USD') ? ' selected' : '') + '>Dólares propios</option></select></td>' +
+          '<td><span class="s-monto">' + montoSub(x) + '</span><input type="text" class="s-manual' + (manual ? '' : ' hidden') + '" data-monto value="' + cala.formatear(x.m) + '" style="width:110px;padding:8px 10px;margin-top:4px"></td>' +
+          '<td><button type="button" class="btn ghost s-ok" style="padding:8px 14px;font-size:13.5px">' + (sub.confirmado ? 'Guardar' : 'Confirmar') + '</button></td></tr>';
+      }).join('') + '</table></div>';
+  }
+  function valorSub(tr, d) {
+    var k = tr.dataset.sub, plan = tr.querySelector('.s-plan').value, pago = tr.querySelector('.s-pago').value;
+    var p = CATALOGO.filter(function (c) { return c.servicio === k && c.plan === plan; })[0];
+    if (p && plan !== '__otro') {
+      var v = D.precioSuscripcion(p, pago, d.dolar_referencia);
+      v.sub = { plan: p.plan, pago: pago, imp: p.impuestos, auto: true, confirmado: true };
+      return v;
+    }
+    var m = cala.aNumero(tr.querySelector('.s-manual').value) || 0;
+    return { m: m, c: pago === 'dolares' ? 'USD' : 'ARS', sub: { plan: 'Otro', pago: pago, imp: 'exterior', manual: true, confirmado: true } };
+  }
+  function conectarSuscripciones(x) {
+    document.querySelectorAll('.subs-t tr[data-sub]').forEach(function (tr) {
+      var refrescar = function () {
+        var manual = tr.querySelector('.s-plan').value === '__otro';
+        tr.querySelector('.s-manual').classList.toggle('hidden', !manual);
+        tr.querySelector('.s-monto').textContent = montoSub(valorSub(tr, x.d));
+      };
+      tr.querySelector('.s-plan').addEventListener('change', refrescar);
+      tr.querySelector('.s-pago').addEventListener('change', refrescar);
+      tr.querySelector('.s-manual').addEventListener('input', refrescar);
+      tr.querySelector('.s-ok').addEventListener('click', async function () {
+        var b = this; b.disabled = true; b.textContent = 'Guardando…';
+        var r = await cala.sb.rpc('asesor_ajustar_suscripcion', { p_user: x.p.id, p_servicio: tr.dataset.sub, p_valor: valorSub(tr, x.d) });
+        if (r.error) { b.disabled = false; b.textContent = 'Reintentar'; alert('No pudimos guardar. Probá de nuevo.'); return; }
+        x.d.gastos_fijos = r.data;
+        var y = window.scrollY; detalle(x); window.scrollTo(0, y);
+      });
+    });
+    cala.activarMontos();
   }
 
   function conectarPlan(x) {

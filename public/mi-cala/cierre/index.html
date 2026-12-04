@@ -139,8 +139,8 @@ details.fijos .cuerpo{padding:10px 18px 14px}
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js?v=20261129e"></script>
-<script src="/assets/cala-diagnostico.js?v=20261129e"></script>
-<script src="/assets/cala-evolucion.js?v=20261204a"></script>
+<script src="/assets/cala-diagnostico.js?v=20261204b"></script>
+<script src="/assets/cala-evolucion.js?v=20261204b"></script>
 <script>
 (async function () {
   var s = await cala.exigirSesion();
@@ -151,9 +151,10 @@ details.fijos .cuerpo{padding:10px 18px 14px}
 
   var res = await Promise.all([
     cala.sb.from('diagnosticos').select('*').eq('user_id', uid).maybeSingle(),
-    cala.sb.from('cierres').select('*').eq('user_id', uid).order('periodo', { ascending: true })
+    cala.sb.from('cierres').select('*').eq('user_id', uid).order('periodo', { ascending: true }),
+    cala.sb.from('precios_suscripciones').select('*')
   ]);
-  var diag = res[0].data, cierres = res[1].data || [];
+  var diag = res[0].data, cierres = res[1].data || [], catalogo = res[2].data || [];
   if (!diag || diag.estado !== 'completo') { location.replace('/mi-cala/'); return; }
   cala.acceso().then(function (a) { if (!a.completo) $('r-ix').classList.add('hidden'); });
 
@@ -196,6 +197,20 @@ details.fijos .cuerpo{padding:10px 18px 14px}
   function setM(id, v) { $(id).value = v ? cala.formatear(v) : ''; }
   function getM(id) { return cala.aNumero($(id).value); }
   function radio(n) { var r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : null; }
+  // Suscripciones: si las tildó en el diagnóstico, en cada cierre nuevo se recalculan con los precios del mes
+  // (mismo plan y medio de pago; los que el asesor confirmó también). Las que no están en el catálogo quedan como las cargó.
+  function subsAlDia(dl) {
+    var gf = diag.gastos_fijos || {};
+    var ks = D.SUSCRIPCIONES.filter(function (k) { return gf[k] && Number(gf[k].m) > 0; });
+    if (!ks.some(function (k) { return gf[k].sub; })) return;
+    var ars = 0, usd = 0;
+    ks.forEach(function (k) {
+      var x = gf[k], p = x.sub && catalogo.filter(function (c) { return c.servicio === k && c.plan === x.sub.plan; })[0];
+      var v = p && !x.sub.manual ? D.precioSuscripcion(p, x.sub.pago, dl) : x;
+      if (v.c === 'USD') usd += Number(v.m) || 0; else ars += Number(v.m) || 0;
+    });
+    setM('f_suscripciones_ars', Math.round(ars)); setM('f_suscripciones_usd', Math.round(usd * 100) / 100);
+  }
   function cargar() {
     var existente = cerrados[periodo];
     var previo = null;
@@ -212,7 +227,7 @@ details.fijos .cuerpo{padding:10px 18px 14px}
     objetivos.forEach(function (o) { var a = existente && (existente.aportes || {})[String(o.i)]; setM('ap_' + o.i, a ? a.m : null); });
     $('nota').value = existente && existente.nota || '';
     setM('dolar_referencia', existente ? existente.dolar_referencia : (pre.dolar_referencia || D.DOLAR_POR_DEFECTO));
-    if (!existente) D.dolarHoy().then(function (v) { if (v) { setM('dolar_referencia', v); actualizar(); } });
+    if (!existente) { subsAlDia(pre.dolar_referencia || D.DOLAR_POR_DEFECTO); D.dolarHoy().then(function (v) { if (v) { setM('dolar_referencia', v); subsAlDia(v); actualizar(); } }); }
     var nombreMes = E.periodoTexto(periodo, false);
     $('titulo').textContent = (existente ? 'Tu cierre de ' : 'Cerrá ') + nombreMes;
     $('bajada').textContent = existente ? 'Ya cargaste este mes. Podés corregir lo que quieras y volver a guardar.'

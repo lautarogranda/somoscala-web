@@ -349,6 +349,32 @@
   // - Celular: planes de 15 a 30 GB de las principales compañías, precios de lista (agosto 2026).
   // - Dólar tarjeta: percepción del 30% a cuenta de Ganancias; pagando con dólares propios se ahorra 30/130 ≈ 23%.
   var REF = { periodo: 'noviembre 2026', agua: 27000, celularMin: 25000, celularMax: 35000, ahorroDolaresPropios: 0.23 };
+  // ---------- Suscripciones: el cliente solo tilda; el monto sale del catálogo (tabla precios_suscripciones) ----------
+  // Servicios del exterior: IVA 21% + percepción del 30% a cuenta de Ganancias si se paga en pesos + IIBB (~2%, varía por provincia).
+  // Pagando con dólares propios (tarjeta o cuenta en dólares) no hay percepción.
+  var IMP = { iva: 0.21, percepcion: 0.30, iibb: 0.02 };
+  var SUSCRIPCIONES = ['netflix', 'disney', 'hbo', 'prime', 'paramount', 'appletv', 'spotify', 'youtube', 'chatgpt', 'claude', 'nube', 'linkedin', 'diarios', 'delivery_plus', 'otras_suscripciones'];
+  // p: fila del catálogo. pago: 'pesos' | 'dolares'. Devuelve el gasto mensual como { m, c }.
+  function precioSuscripcion(p, pago, dolar) {
+    dolar = Number(dolar) || DOLAR_POR_DEFECTO;
+    var precio = Number(p.precio) || 0;
+    if (p.impuestos === 'incluidos') return { m: Math.round(p.moneda === 'USD' ? precio * dolar : precio), c: 'ARS' };
+    if (pago === 'dolares') {
+      var usd = (p.moneda === 'USD' ? precio : precio / dolar) * (1 + IMP.iva + IMP.iibb);
+      return { m: Math.round(usd * 100) / 100, c: 'USD' };
+    }
+    var ars = (p.moneda === 'USD' ? precio * dolar : precio) * (1 + IMP.iva + IMP.percepcion + IMP.iibb);
+    return { m: Math.round(ars), c: 'ARS' };
+  }
+  // Valor a guardar en gastos_fijos[servicio] cuando el cliente tilda (plan por defecto, pago en pesos)
+  function suscripcionTildada(catalogo, servicio, dolar) {
+    var planes = (catalogo || []).filter(function (x) { return x.servicio === servicio; });
+    var p = planes.filter(function (x) { return x.por_defecto; })[0] || planes[0];
+    if (!p) return null;
+    var v = precioSuscripcion(p, 'pesos', dolar);
+    v.sub = { plan: p.plan, pago: 'pesos', imp: p.impuestos, auto: true, confirmado: false };
+    return v;
+  }
   function nombreDe(catalogo, k) {
     for (var i = 0; i < catalogo.length; i++) for (var j = 0; j < catalogo[i].items.length; j++) if (catalogo[i].items[j].k === k) return catalogo[i].items[j].t;
     return k;
@@ -441,6 +467,9 @@
       var v = g(F, x[0]);
       if (v > 0) revisar.push(x[1] + ': ' + pesos(v) + ' por mes' + (c.ingresos > 0 ? ' (' + pct(v / c.ingresos) + ' de sus ingresos)' : '') + '. ¿Hasta cuándo la paga' + (!g(deudas, 'prestamo_saldo') ? ' y cuánto debe en total' : '') + '? Cuando termine, libera esa plata: conviene decidir desde ahora a qué objetivo la destina.');
     });
+    var aConfirmar = ['netflix', 'disney', 'hbo', 'prime', 'spotify', 'youtube', 'chatgpt', 'claude', 'nube'].filter(function (k) { return F[k] && F[k].sub && !F[k].sub.confirmado; });
+    if (aConfirmar.length) revisar.push('Suscripciones a confirmar en la llamada (las calculamos con el plan más común, pagado con tarjeta en pesos): ' +
+      aConfirmar.map(function (k) { return nombreDe(FIJOS, k) + ' (' + F[k].sub.plan + ')'; }).join(', ') + '. Preguntar siempre el plan (individual o familiar) y con qué las paga (tarjeta en pesos o dólares propios). Se ajusta en el panel.');
     if (g(F, 'psicologo') === 0) revisar.push('No cargó psicólogo ni terapia. ¿No hace, o lo paga y no lo cargó?');
     objetivos.forEach(function (o) {
       if (o.meses !== null && o.meses <= 0) revisar.push('El objetivo "' + o.que + '" tiene una fecha que ya pasó.');
@@ -474,13 +503,19 @@
     var subs = subsKeys.filter(function (k) { return g(F, k) > 0; });
     var subsTotal = sumaK(F, subsKeys);
     if (subs.length >= 4 || (c.ingresos > 0 && subsTotal / c.ingresos > 0.03)) mejoras.push('Paga ' + subs.length + ' suscripciones por ' + pesos(subsTotal) + ' al mes (' + pesos(subsTotal * 12) + ' al año): revisar cuáles usa de verdad.');
-    // Servicios que se cobran en dólares: pagados con tarjeta en pesos llevan la percepción del 30%; con dólares propios no.
-    var subsUSD = ['netflix', 'youtube', 'appletv', 'chatgpt', 'claude', 'nube', 'linkedin'].filter(function (k) { return g(F, k) > 0; });
-    var subsUSDTotal = sumaK(F, subsUSD);
-    if (subsUSDTotal > 0) {
-      var ahorroSubs = subsUSDTotal * REF.ahorroDolaresPropios;
-      mejoras.push('Suscripciones que se cobran en dólares (' + subsUSD.map(function (k) { return nombreDe(FIJOS, k); }).join(', ') + '): ' + pesos(subsUSDTotal) + ' por mes. Preguntar con qué tarjeta las paga: si es en pesos, llevan la percepción del 30% a cuenta de Ganancias. Pagándolas con dólares propios (cuenta o tarjeta en dólares) ahorraría cerca de ' + pesos(ahorroSubs) + ' por mes (' + pesos(ahorroSubs * 12) + ' al año).');
+    // Servicios del exterior pagados en pesos: llevan la percepción del 30%; con dólares propios no.
+    // Con el catálogo (sub.imp) se sabe cuáles son del exterior; para diagnósticos viejos se usa la lista fija.
+    var conSub = subsKeys.filter(function (k) { return F[k] && F[k].sub; });
+    var subsExt = conSub.length
+      ? conSub.filter(function (k) { return F[k].sub.imp === 'exterior' && F[k].sub.pago !== 'dolares' && g(F, k) > 0; })
+      : ['netflix', 'youtube', 'appletv', 'chatgpt', 'claude', 'nube', 'linkedin'].filter(function (k) { return g(F, k) > 0; });
+    var subsExtTotal = sumaK(F, subsExt);
+    if (subsExtTotal > 0) {
+      var ahorroSubs = subsExtTotal * (conSub.length ? IMP.percepcion / (1 + IMP.iva + IMP.percepcion + IMP.iibb) : REF.ahorroDolaresPropios);
+      mejoras.push('Suscripciones de servicios del exterior pagadas en pesos (' + subsExt.map(function (k) { return nombreDe(FIJOS, k); }).join(', ') + '): ' + pesos(subsExtTotal) + ' por mes. Llevan la percepción del 30% a cuenta de Ganancias. Pagándolas con dólares propios (cuenta o tarjeta en dólares) ahorraría cerca de ' + pesos(ahorroSubs) + ' por mes (' + pesos(ahorroSubs * 12) + ' al año). Si ya pagó percepciones, puede pedir la devolución en ARCA.');
     }
+    // Tarjeta de crédito bien usada: todo queda registrado y la plata del mes puede rendir hasta el vencimiento.
+    if (deudas.tarjeta === 'no_uso') mejoras.push('No usa tarjeta de crédito. Bien usada (pagando siempre el total) le da entre 20 y 50 días sin costo, deja todos sus gastos registrados en el resumen y le permite tener la plata del mes en una cuenta remunerada o un fondo money market hasta el vencimiento. Explicarle cómo usarla sin endeudarse.');
     var impulso = sumaK(V, ['compras_impulsivas', 'hormiga']);
     if (!hayNucleo && c.variables > 0 && impulso / c.variables > 0.10) mejoras.push('Compras impulsivas y gastos hormiga: ' + pesos(impulso) + ' por mes (' + pct(impulso / c.variables) + ' de los variables).');
     if (c.ahorros > 0 && (d.ahorro_rinde === 'no' || d.ahorro_rinde === 'no_se')) mejoras.push('Tiene ' + pesos(c.ahorros) + ' ahorrados que ' + (d.ahorro_rinde === 'no' ? 'no generan rendimiento' : 'no sabe si rinden') + ': buen tema para el módulo educativo de primeros pasos.');
@@ -557,6 +592,7 @@
     calcular: calcular, render: render, dolarHoy: dolarHoy, pesos: pesos, pct: pct,
     analizar: analizar, fechaTexto: fechaTexto, mesesHasta: mesesHasta, MESES: MESES,
     indiceCala: indiceCala, renderIndice: renderIndice, CBA_ADULTO: CBA_ADULTO, CBA_PERIODO: CBA_PERIODO, REF: REF,
-    planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, PLAN: { MAX_MESES: MAX_MESES, TASA_ANUAL: TASA_ANUAL }
+    planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, PLAN: { MAX_MESES: MAX_MESES, TASA_ANUAL: TASA_ANUAL },
+    IMP: IMP, SUSCRIPCIONES: SUSCRIPCIONES, precioSuscripcion: precioSuscripcion, suscripcionTildada: suscripcionTildada
   };
 })();
