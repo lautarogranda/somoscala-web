@@ -51,7 +51,8 @@
     if (!fuente) return null;
     var de = fuente.deudas || {};
     return {
-      ingresos: totalesMoneda(fuente.ingresos),
+      // El aguinaldo prorrateado del diagnóstico no se precarga: en el cierre va lo que entró ese mes
+      ingresos: totalesMoneda(Object.assign({}, fuente.ingresos, { aguinaldo: null })),
       fijos: porGrupo(fuente.gastos_fijos, GRUPOS_FIJOS),
       variables: porGrupo(fuente.gastos_variables, GRUPOS_VARIABLES),
       tarjeta: de.tarjeta || null,
@@ -484,7 +485,7 @@
     var base = baseProyeccion(diag, cierres);
     if (!objs.length) {
       cont.innerHTML = '<p class="muted" style="max-width:60ch">' + (as ? 'No cargó objetivos con monto.' : 'Cargá un objetivo con su monto (por ejemplo, un auto o un viaje) y te mostramos cuándo llegás con lo que ahorrás hoy.') + '</p>' +
-        (as ? '' : '<a href="/mi-cala/diagnostico/" class="textlink" style="font-size:14px">Agregar un objetivo</a>');
+        (as ? '' : '<a href="/mi-cala/diagnostico/?paso=7" class="textlink" style="font-size:14px">Agregar un objetivo</a>');
       return;
     }
     var idEsc = 'pr-esc-' + Math.random().toString(36).slice(2, 7), multi = objs.length > 1;

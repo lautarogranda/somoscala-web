@@ -41,6 +41,16 @@
 .tilde small{font-size:12px;opacity:.75;font-weight:500}
 .tilde:focus-visible{outline:2px solid var(--arcilla);outline-offset:2px}
 .montos-vacio{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.diag main{min-width:0}.pasos-nav{max-width:100%;display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px;margin:6px 0 4px;scrollbar-width:none}.pasos-nav::-webkit-scrollbar{display:none}
+.pasos-nav button{flex:none;font:inherit;font-size:13px;font-weight:600;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:100px;padding:7px 12px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.pasos-nav button i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--bruma);display:grid;place-items:center;font-size:11px}
+.pasos-nav button[aria-current="step"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.pasos-nav button[aria-current="step"] i{background:var(--arcilla);color:#fff}
+.pasos-nav button:disabled{opacity:.45;cursor:default}
+.pasos-nav button:not(:disabled):not([aria-current]):hover{border-color:var(--arcilla)}
+.nav-der{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.ag-auto{font-size:13.5px;line-height:1.5;background:#fff;border:1px solid var(--linea);border-left:3px solid var(--arcilla);border-radius:12px;padding:10px 14px;margin:10px 0 4px}
+@media (max-width:560px){.form-nav{flex-wrap:wrap}.nav-der{width:100%}.nav-der .btn{flex:1}}
 .mas-ing{font:inherit;font-size:14px;font-weight:600;background:none;border:0;color:var(--tinta);text-decoration:underline;text-decoration-color:var(--arcilla);text-underline-offset:4px;cursor:pointer;padding:6px 0;margin-top:6px}
 @media(max-width:960px){
   .diag{grid-template-columns:1fr;padding-bottom:140px}
@@ -66,8 +76,9 @@
 
 <div class="diag hidden" id="app">
 <main>
-  <div class="steps-head"><span>Diagnóstico inicial</span><span id="contador">Paso 1 de 7</span></div>
+  <div class="steps-head"><span id="titulo-diag">Diagnóstico inicial</span><span id="contador">Paso 1 de 7</span></div>
   <div class="progress"><i id="barra" style="width:0%"></i></div>
+  <nav class="pasos-nav" id="pasos-nav" aria-label="Secciones del diagnóstico"></nav>
   <div id="msg" class="msg hidden" role="alert" style="margin-top:18px"></div>
 
   <form id="form" novalidate>
@@ -109,6 +120,7 @@
         <div class="money" style="display:inline-block"><span>$</span><input type="text" id="dolar_referencia" data-monto aria-label="Valor del dólar en pesos"></div>
         <span class="muted" id="dolar-fuente">(oficial, venta). Si usás otro, cambialo.</span></div>
       <div class="filas" id="filas-ingresos"></div>
+      <p class="ag-auto hidden" id="aguinaldo-auto"></p>
       <div class="filas hidden" id="filas-ingresos-otros"></div>
       <button type="button" class="mas-ing" id="mas-ingresos">+ Tengo otros ingresos (bonos, alquileres, changas…)</button>
       <div class="field" style="margin-top:22px"><span class="label">Tus ingresos, en general, son…</span>
@@ -206,7 +218,8 @@
 
     <div class="form-nav">
       <button type="button" class="btn ghost" id="atras">Atrás</button>
-      <button type="submit" class="btn" id="siguiente">Siguiente</button>
+      <span class="nav-der"><button type="button" class="btn ghost hidden" id="guardar-salir">Guardar y volver a Mi Cala</button>
+      <button type="submit" class="btn" id="siguiente">Siguiente</button></span>
     </div>
     <div class="saved" id="guardado"></div>
   </form>
@@ -220,7 +233,7 @@
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js?v=20261129e"></script>
-<script src="/assets/cala-diagnostico.js?v=20261204c"></script>
+<script src="/assets/cala-diagnostico.js?v=20261204d"></script>
 <script>
 (async function () {
   var s = await cala.exigirSesion();
@@ -256,21 +269,22 @@
   }
   // ---------- Ingresos: las filas principales dependen de a qué se dedica ----------
   var FILAS_I = {};
-  D.INGRESOS.forEach(function (it) { FILAS_I[it.k] = fila('i', it); $('filas-ingresos-otros').appendChild(FILAS_I[it.k]); });
+  var ITEMS_I = D.INGRESOS.filter(function (it) { return !it.auto; }); // el aguinaldo no se carga: se calcula
+  ITEMS_I.forEach(function (it) { FILAS_I[it.k] = fila('i', it); $('filas-ingresos-otros').appendChild(FILAS_I[it.k]); });
   var ETIQ_I = {
-    'En relación de dependencia': { k: ['sueldo'], t: { sueldo: ['Sueldo', 'lo que te depositan por mes, sin contar el aguinaldo'] } },
+    'En relación de dependencia': { k: ['sueldo'], t: { sueldo: ['Sueldo', 'lo que te depositan por mes, sin contar el aguinaldo: ese lo calculamos nosotros'] } },
     'Monotributista o independiente': { k: ['independiente'], t: { independiente: ['Lo que facturás o cobrás por mes', 'promedio de los últimos meses'] } },
     'Empresario/a o comerciante': { k: ['independiente'], t: { independiente: ['Lo que retirás del negocio por mes', 'promedio de los últimos meses'] } },
     'Jubilado/a': { k: ['sueldo'], t: { sueldo: ['Jubilación o pensión', 'en mano'] } }
   };
   function configurarIngresos() {
     var conf = ETIQ_I[$('ocupacion').value] || { k: ['sueldo', 'independiente', 'otros'], t: {} };
-    D.INGRESOS.forEach(function (it) {
-      var lab = FILAS_I[it.k].querySelector('label'), tt = conf.t[it.k] || [it.t, it.h];
+    ITEMS_I.forEach(function (it) {
+      var lab = FILAS_I[it.k].querySelector('label'), tt = conf.t[it.k] || (it.k === 'bono' ? ['Bonos y extras', 'lo que cobrás en todo el año; lo dividimos por 12'] : [it.t, it.h]);
       lab.innerHTML = tt[0] + (tt[1] ? '<small>' + tt[1] + '</small>' : '');
       (conf.k.indexOf(it.k) >= 0 ? $('filas-ingresos') : $('filas-ingresos-otros')).appendChild(FILAS_I[it.k]);
     });
-    var hayOtros = D.INGRESOS.some(function (it) { return conf.k.indexOf(it.k) < 0 && cala.aNumero($('i_' + it.k).value) !== null; });
+    var hayOtros = ITEMS_I.some(function (it) { return conf.k.indexOf(it.k) < 0 && cala.aNumero($('i_' + it.k).value) !== null; });
     if (hayOtros) mostrarOtrosIngresos();
   }
   function mostrarOtrosIngresos() { $('filas-ingresos-otros').classList.remove('hidden'); $('mas-ingresos').classList.add('hidden'); }
@@ -443,6 +457,15 @@
   var ITEMS_D = [{ k: 'tarjeta_saldo' }, { k: 'cuotas_tarjeta' }, { k: 'prestamo_saldo' }];
   function dolar() { return cala.aNumero($('dolar_referencia').value) || D.DOLAR_POR_DEFECTO; }
 
+  // Ingresos: los bonos se cargan por año y se guardan por mes; el aguinaldo se calcula solo (relación de dependencia)
+  function redondear(v, c) { return c === 'USD' ? Math.round(v * 100) / 100 : Math.round(v); }
+  function leerIngresos() {
+    var o = leerMontos('i', ITEMS_I);
+    if (o.bono) o.bono = { m: redondear(o.bono.m / 12, o.bono.c), c: o.bono.c, anual: o.bono.m };
+    if ($('ocupacion').value === 'En relación de dependencia' && o.sueldo && o.sueldo.m > 0)
+      o.aguinaldo = { m: redondear(o.sueldo.m / 12, o.sueldo.c), c: o.sueldo.c, auto: true };
+    return o;
+  }
   function datosDelForm() {
     var tarjeta = radio('tarjeta');
     var deudas = Object.assign({ tarjeta: tarjeta }, leerMontos('d', ITEMS_D));
@@ -462,7 +485,7 @@
       mascotas: $('mascotas').value === '' ? null : $('mascotas').value === 'si',
       personas_a_cargo: pac === '' ? null : Number(pac),
       dolar_referencia: dolar(),
-      ingresos: leerMontos('i', D.INGRESOS), ingreso_tipo: radio('ingreso_tipo'),
+      ingresos: leerIngresos(), ingreso_tipo: radio('ingreso_tipo'),
       gastos_fijos: leerFijos(), gastos_variables: leerVariables(),
       deudas: deudas,
       ahorro_ars: cala.aNumero($('ahorro_ars').value), ahorro_usd: cala.aNumero($('ahorro_usd').value), ahorro_rinde: radio('ahorro_rinde'),
@@ -487,7 +510,11 @@
         el.textContent = t > 0 ? cala.pesos(t) : 'Tocá para completar'; el.classList.toggle('lleno', t > 0);
       });
     });
-    $('tot-ingresos').textContent = cala.pesos(suma('i', D.INGRESOS));
+    var ix = leerIngresos(), ag = ix.aguinaldo;
+    $('tot-ingresos').textContent = cala.pesos(Object.keys(ix).reduce(function (t, k) { return t + (ix[k].c === 'USD' ? ix[k].m * dl : ix[k].m); }, 0));
+    var mon = function (v, c) { return '<span style="white-space:nowrap">' + (c === 'USD' ? 'US$ ' + v.toLocaleString('es-AR') : cala.pesos(v)) + '</span>'; };
+    $('aguinaldo-auto').classList.toggle('hidden', !ag);
+    if (ag) $('aguinaldo-auto').innerHTML = '<b>Aguinaldo: lo sumamos nosotros.</b> Son dos medios sueldos al año (junio y diciembre): ' + mon(ix.sueldo.m, ag.c) + ' en total, que en tu mes cuentan como <b>' + mon(ag.m, ag.c) + '</b>.';
     var fx = leerFijos(), vx = leerVariables();
     var tot = function (o) { return Object.keys(o).reduce(function (t, k) { return t + (o[k].c === 'USD' ? o[k].m * dl : o[k].m); }, 0); };
     $('tot-fijos').textContent = cala.pesos(tot(fx));
@@ -529,7 +556,9 @@
     if (d.personas_a_cargo !== null && d.personas_a_cargo !== undefined) $('personas_a_cargo').value = String(Math.min(d.personas_a_cargo, 4));
     if (d.fondo_meses_objetivo !== null && d.fondo_meses_objetivo !== undefined) $('fondo_meses_objetivo').value = String(d.fondo_meses_objetivo);
     if (d.mascotas === true || d.mascotas === false) $('mascotas').value = d.mascotas ? 'si' : 'no';
-    escribirMontos('i', D.INGRESOS, d.ingresos); setRadio('ingreso_tipo', d.ingreso_tipo);
+    escribirMontos('i', ITEMS_I, d.ingresos);
+    var bono = (d.ingresos || {}).bono; if (bono && bono.m > 0) setMonto('i_bono', bono.anual != null ? bono.anual : redondear(bono.m * 12, bono.c));
+    setRadio('ingreso_tipo', d.ingreso_tipo);
     escribirMontos('f', ITEMS_F, d.gastos_fijos); escribirMontos('v', ITEMS_V, d.gastos_variables);
     Object.keys(d.gastos_fijos || {}).forEach(function (k) {
       var x = d.gastos_fijos[k]; if (!x || !(Number(x.m) > 0)) return;
@@ -548,6 +577,14 @@
     $('preocupacion').value = d.preocupacion || '';
     if (d.estado !== 'completo' && d.paso_actual) paso = Math.min(Math.max(d.paso_actual, 1), TOTAL);
   }
+  // Navegación por secciones: si ya lo completó, puede saltar a cualquiera (?paso=N abre esa directo);
+  // si lo está haciendo, a las que ya pasó.
+  var completo = !!(d && d.estado === 'completo');
+  var pedido = Number(new URLSearchParams(location.search).get('paso'));
+  if (completo && pedido >= 1 && pedido <= TOTAL) paso = pedido;
+  var maxPaso = completo ? TOTAL : Math.max(paso, (d && d.paso_actual) || 1);
+  var TITULOS = Array.prototype.map.call(document.querySelectorAll('.paso .step-title'), function (h) { return h.textContent.replace(/^Tus? /, '').replace(/^Sobre vos$/, 'Sobre vos'); });
+  if (completo) { $('titulo-diag').textContent = 'Editar mis respuestas'; $('guardar-salir').classList.remove('hidden'); }
   if (d && d.dolar_referencia) { setMonto('dolar_referencia', d.dolar_referencia); $('dolar-fuente').textContent = '(el que usaste la última vez). Podés cambiarlo.'; }
   else { setMonto('dolar_referencia', D.DOLAR_POR_DEFECTO); D.dolarHoy().then(function (v) { setMonto('dolar_referencia', v); programar(); }); }
   toggleSaldo();
@@ -568,19 +605,48 @@
     return null;
   }
   function validar() {
-    if (paso === 2 && !Object.keys(leerMontos('i', D.INGRESOS)).length) return 'Cargá al menos un ingreso aproximado (si hoy no tenés ingresos, poné 0 en Sueldo).';
+    if (paso === 2 && !Object.keys(leerMontos('i', ITEMS_I)).length) return 'Cargá al menos un ingreso aproximado (si hoy no tenés ingresos, poné 0 en Sueldo).';
     if (paso === 7 && !$('o0_que').value.trim()) return 'Contanos al menos un objetivo.';
     if (paso === 7) for (var j = 0; j < 3; j++) {
       if ($('o' + j + '_que').value.trim() && (!$('o' + j + '_mes').value || !$('o' + j + '_anio').value)) return 'Elegí el mes y el año de cada objetivo.';
     }
     return null;
   }
+  function pintarPasos() {
+    $('pasos-nav').innerHTML = TITULOS.map(function (t, i) {
+      var n = i + 1;
+      return '<button type="button" data-ir="' + n + '"' + (n === paso ? ' aria-current="step"' : '') + (n > maxPaso ? ' disabled' : '') + '><i>' + n + '</i>' + t.charAt(0).toUpperCase() + t.slice(1) + '</button>';
+    }).join('');
+    var act = $('pasos-nav').querySelector('[aria-current]');
+    var nav = $('pasos-nav');
+    if (act && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, act.offsetLeft - nav.offsetLeft - 24);
+  }
+  async function irA(n) {
+    if (n === paso || n < 1 || n > maxPaso) return;
+    var error = validar();
+    if (error && (completo || n > paso)) { cala.mostrar(msg, 'error', error); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    var err = await guardar(completo ? {} : { paso_actual: maxPaso });
+    if (err) { cala.mostrar(msg, 'error', cala.traducirError(err)); return; }
+    paso = n; mostrarPaso();
+  }
+  $('pasos-nav').addEventListener('click', function (e) { var b = e.target.closest('[data-ir]'); if (b && !b.disabled) irA(Number(b.dataset.ir)); });
+  $('guardar-salir').addEventListener('click', async function () {
+    var error = validar();
+    if (error) { cala.mostrar(msg, 'error', error); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    cala.ocupado(this, true, 'Guardando…');
+    var err = await guardar({});
+    cala.ocupado(this, false);
+    if (err) { cala.mostrar(msg, 'error', cala.traducirError(err)); return; }
+    window.location.href = '/mi-cala/';
+  });
   function mostrarPaso() {
     document.querySelectorAll('.paso').forEach(function (el) { el.classList.toggle('hidden', Number(el.dataset.paso) !== paso); });
     $('contador').textContent = 'Paso ' + paso + ' de ' + TOTAL;
-    $('barra').style.width = Math.round((paso - 1) / TOTAL * 100) + '%';
+    $('barra').style.width = Math.round((completo ? 1 : (paso - 1) / TOTAL) * 100) + '%';
     $('atras').style.visibility = paso === 1 ? 'hidden' : 'visible';
-    $('siguiente').textContent = paso === TOTAL ? 'Terminar mi diagnóstico' : 'Siguiente';
+    $('siguiente').textContent = paso === TOTAL ? (completo ? 'Guardar cambios' : 'Terminar mi diagnóstico') : 'Siguiente';
+    $('guardar-salir').classList.toggle('hidden', !completo || paso === TOTAL);
+    pintarPasos();
     cala.ocultar(msg);
     actualizar();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -598,7 +664,7 @@
     cala.ocupado(btn, false);
     if (err) { cala.mostrar(msg, 'error', cala.traducirError(err)); return; }
     if (fin) { window.location.href = '/mi-cala/'; return; }
-    paso++; mostrarPaso();
+    paso++; maxPaso = Math.max(maxPaso, paso); mostrarPaso();
   });
 
   mostrarPaso();

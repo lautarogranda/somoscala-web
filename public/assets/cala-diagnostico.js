@@ -4,6 +4,8 @@
   // ---------- Categorías ----------
   var INGRESOS = [
     { k: 'sueldo', t: 'Sueldo (en mano)' },
+    // Lo calcula el formulario (relación de dependencia): un sueldo por año, repartido en los 12 meses
+    { k: 'aguinaldo', t: 'Aguinaldo', h: 'proporcional por mes', auto: true },
     { k: 'independiente', t: 'Trabajos independientes u honorarios' },
     { k: 'bono', t: 'Bonos y extras', h: 'promedio por mes' },
     { k: 'rentas', t: 'Alquileres que cobrás' },
