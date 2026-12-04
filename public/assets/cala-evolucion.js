@@ -561,6 +561,30 @@
   var OPCIONALES = { afuera: 'comidas afuera y delivery', personales: 'ropa y cuidado personal', ocio: 'salidas, ocio y viajes', hormiga: 'otros gastos y gastos hormiga' };
   function enPesos(par, dl) { return par ? (par.ars || 0) + (par.usd || 0) * dl : 0; }
   function mesesEntre(m) { return m === 1 ? '1 mes' : m + ' meses'; }
+  // Racha de ahorro: cuántos meses seguidos (sin saltear meses) crecieron sus ahorros.
+  // Se compara con el dólar del mes que se mide, así una suba del dólar no le corta la racha a quien ahorra en pesos.
+  function rachaAhorro(diag, cierres) {
+    var cs = (cierres || []).slice().sort(function (a, b) { return a.periodo < b.periodo ? -1 : 1; });
+    var meses = [], actual = 0, mejor = 0, prev = diag, prevPer = null;
+    cs.forEach(function (c) {
+      var dl = Number(c.dolar_referencia) || Number(diag.dolar_referencia) || D.DOLAR_POR_DEFECTO;
+      var valor = function (x) { return (Number(x && x.ahorro_ars) || 0) + (Number(x && x.ahorro_usd) || 0) * dl; };
+      var seguido = !prevPer || sumarMeses(prevPer, 1) === c.periodo;
+      var sumo = valor(c) > valor(prev) + 1;
+      actual = sumo ? (seguido ? actual + 1 : 1) : 0;
+      if (actual > mejor) mejor = actual;
+      meses.push({ periodo: c.periodo, sumo: sumo });
+      prev = c; prevPer = c.periodo;
+    });
+    return { meses: actual, mejor: mejor, historia: meses.slice(-6) };
+  }
+  function rachaTexto(r) {
+    if (!r) return '';
+    if (r.meses >= 2) return r.meses + ' meses seguidos sumando a tu colchón' + (r.mejor > r.meses ? ' (tu récord es ' + r.mejor + ')' : r.meses >= 3 ? ': es tu récord' : '') + '.';
+    if (r.meses === 1) return 'Este mes sumaste a tu colchón. Si el mes que viene también sumás, arrancás una racha.';
+    return r.mejor ? 'Este mes no sumaste a tu colchón y se cortó tu racha de ' + r.mejor + (r.mejor === 1 ? ' mes' : ' meses') + '. Con lo que sea que separes el mes que viene, arranca de nuevo.' : 'Todavía no arrancaste tu racha: el mes que tus ahorros crezcan, aunque sea un poco, empieza a contar.';
+  }
+
   function resumenMes(diag, cierres, ipc, periodo) {
     var cs = (cierres || []).slice().sort(function (a, b) { return a.periodo < b.periodo ? -1 : 1; });
     if (!diag || !cs.length) return null;
@@ -668,6 +692,7 @@
 
     // Logros de este mes
     r.logros = logros(diag, ps).hechos.filter(function (l) { return l.cuando === cierre.periodo; }).map(function (l) { return l.t; });
+    r.racha = rachaAhorro(diag, hasta); r.racha.txt = rachaTexto(r.racha);
     return r;
   }
   function flecha(d, bien, fmt) {
@@ -687,6 +712,8 @@
         '.rm-sec li.ok:before{background:#119B7F}.rm-sec li.mal:before{background:#C46E36}.rm-plan{font-size:15px;line-height:1.55;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--linea)}' +
         '.rm-accion{margin-top:24px;background:var(--tinta2,#383F45);color:var(--papel,#F4F1EA);border-radius:18px;padding:20px 22px}.rm-accion .e{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#DCC9BA}.rm-accion h3{font-family:Fraunces,serif;font-weight:400;font-size:24px;margin:6px 0 6px;color:inherit}.rm-accion p{opacity:.9;max-width:62ch;margin:0}' +
         '.rm-logros{display:flex;flex-wrap:wrap;gap:8px}' +
+        '.rm-racha{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 16px}.rm-r-n{text-align:center;min-width:54px}.rm-r-n b{display:block;font-family:Fraunces,serif;font-variation-settings:"opsz" 144,"wght" 420;font-size:34px;line-height:1}.rm-r-n span{font-size:12px;color:var(--muted)}' +
+        '.rm-dots{display:flex;gap:6px;margin-bottom:6px}.rm-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--linea);display:block}.rm-dots i.on{background:var(--arcilla);border-color:var(--arcilla)}.rm-racha p{margin:0;font-size:14.5px;line-height:1.5}' +
         '@media(max-width:720px){.rm-top{grid-template-columns:1fr;gap:14px}.rm-ix{text-align:left;display:flex;align-items:baseline;gap:12px}.rm-ix .n{font-size:52px}.rm-kpis{grid-template-columns:1fr 1fr}}';
       document.head.appendChild(st);
     }
@@ -710,6 +737,8 @@
     if (r.cambios.length) h += '<div class="rm-sec"><h3>Qué se movió</h3><ul>' + r.cambios.map(function (c) {
       return '<li><b>' + ESC(c.t) + ':</b> ' + D.pesos(c.v) + ' <span class="muted">(' + (c.d > 0 ? '+' : '−') + D.pesos(Math.abs(c.d)) + (c.pct != null ? ', ' + (c.d > 0 ? '+' : '−') + Math.round(Math.abs(c.pct) * 100) + '%' : '') + ')</span></li>';
     }).join('') + '</ul></div>';
+    if (r.racha) h += '<div class="rm-sec"><h3>Tu racha de ahorro</h3><div class="rm-racha"><div class="rm-r-n"><b>' + r.racha.meses + '</b><span>' + (r.racha.meses === 1 ? 'mes' : 'meses') + '</span></div><div><div class="rm-dots" aria-hidden="true">' +
+      r.racha.historia.map(function (m) { return '<i class="' + (m.sumo ? 'on' : '') + '" title="' + periodoTexto(m.periodo, false) + '"></i>'; }).join('') + '</div><p>' + ESC(opciones.asesor ? r.racha.txt.replace('tu colchón', 'su colchón').replace('tu récord', 'su récord') : r.racha.txt) + '</p></div></div></div>';
     if (r.logros.length) h += '<div class="rm-sec"><h3>Logros de este mes</h3><div class="rm-logros">' + r.logros.map(function (l) { return '<span class="evo-logro"><b aria-hidden="true">✓</b>' + ESC(l) + '</span>'; }).join('') + '</div></div>';
     h += '<div class="rm-accion"><div class="e">' + (opciones.asesor ? 'Su acción para ' : 'Tu acción para ') + ESC(r.siguiente) + '</div><h3>' + ESC(r.accion.t) + '</h3><p>' + ESC(r.accion.b) + '</p></div>';
     cont.innerHTML = h;
@@ -770,6 +799,6 @@
     VERSION_INDICE: VERSION_INDICE, GRUPOS_FIJOS: GRUPOS_FIJOS, GRUPOS_VARIABLES: GRUPOS_VARIABLES,
     periodoDe: periodoDe, sumarMeses: sumarMeses, mesAnterior: mesAnterior, periodoTexto: periodoTexto, periodoCorto: periodoCorto,
     precarga: precarga, aCierre: aCierre, combinar: combinar, fotoIndice: fotoIndice, serie: serie, logros: logros,
-    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, baseProyeccion: baseProyeccion, renderProyeccion: renderProyeccion, consejoDelMes: consejoDelMes, renderConsejo: renderConsejo, resumenMes: resumenMes, renderResumen: renderResumen, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
+    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, baseProyeccion: baseProyeccion, renderProyeccion: renderProyeccion, consejoDelMes: consejoDelMes, renderConsejo: renderConsejo, resumenMes: resumenMes, rachaAhorro: rachaAhorro, renderResumen: renderResumen, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
   };
 })();

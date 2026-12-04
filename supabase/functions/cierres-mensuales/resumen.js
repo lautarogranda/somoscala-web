@@ -34,6 +34,7 @@ export function mailResumen(nombre, r) {
     `<li style="margin-bottom:6px;font-size:14.5px"><b>${esc(o.que)}</b>${o.fecha ? ` <span style="color:#8A8576">(meta: ${esc(o.fecha)})</span>` : ""}: ${esc(o.txt)}</li>`).join("")}</ul>` : "";
   const cambios = r.cambios.length ? titulo("Qué se movió") + `<ul style="margin:0;padding-left:18px">${r.cambios.map((c) =>
     `<li style="margin-bottom:6px;font-size:14.5px"><b>${esc(c.t)}:</b> ${pesos(c.v)} <span style="color:#8A8576">(${c.d > 0 ? "+" : "−"}${pesos(Math.abs(c.d))}${c.pct != null ? ", " + (c.d > 0 ? "+" : "−") + Math.round(Math.abs(c.pct) * 100) + "%" : ""})</span></li>`).join("")}</ul>` : "";
+  const racha = r.racha ? titulo("Tu racha de ahorro") + `<div style="background:#FFFFFF;border:1px solid #D8D1C4;border-radius:12px;padding:12px 14px"><span style="font-family:Georgia,serif;font-size:30px;vertical-align:middle">${r.racha.meses}</span> <span style="font-size:13px;color:#8A8576;vertical-align:middle;margin-right:10px">${r.racha.meses === 1 ? "mes" : "meses"}</span>${r.racha.historia.map((m) => `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:middle;${m.sumo ? "background:#B58B73;border:2px solid #B58B73" : "border:2px solid #D8D1C4"}"></span>`).join("")}<div style="font-size:14.5px;margin-top:6px">${esc(r.racha.txt)}</div></div>` : "";
   const logros = r.logros.length ? titulo("Logros de este mes") + `<p style="margin:0;font-size:14.5px">${r.logros.map((l) => "✓ " + esc(l)).join("<br>")}</p>` : "";
   return `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:28px 22px;background:#F4F1EA;color:#383F45;line-height:1.55">
   <p style="font-family:Georgia,serif;font-size:28px;margin:0 0 18px">cala<span style="color:#B58B73">.</span></p>
@@ -43,7 +44,7 @@ export function mailResumen(nombre, r) {
   ${ix}
   <table style="width:100%;border-collapse:collapse;margin:4px -6px 0">${filasKpi}</table>
   ${r.plan ? titulo("Respecto de tu plan") + `<p style="margin:0;font-size:14.5px;background:#FFFFFF;border:1px solid #D8D1C4;border-radius:12px;padding:12px 14px">${esc(r.plan.txt)}</p>` : ""}
-  ${objetivos}${cambios}${logros}
+  ${objetivos}${cambios}${racha}${logros}
   <div style="background:#383F45;color:#F4F1EA;border-radius:16px;padding:18px 20px;margin-top:24px">
     <div style="font-size:11.5px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:#DCC9BA">Tu acción para ${esc(r.siguiente)}</div>
     <div style="font-family:Georgia,serif;font-size:22px;margin:6px 0">${esc(r.accion.t)}</div>
