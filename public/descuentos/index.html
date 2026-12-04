@@ -328,7 +328,7 @@
     if (!mis.length || !diag) { $('estim').innerHTML = ''; return; }
     var gasto = X.gastoRubroDe(diag, r);
     if (!gasto) {
-      $('estim').innerHTML = '<div class="estim suave"><p>Para calcular cuánto podés recuperar por mes ' + T.falta + ', contanos cuánto gastás en tu diagnóstico. <a href="/mi-cala/diagnostico/">Editar mis respuestas</a></p></div>';
+      $('estim').innerHTML = '<div class="estim suave"><p>Para calcular cuánto podés recuperar por mes ' + T.falta + ', contanos cuánto gastás en tu diagnóstico. <a href="/mi-cala/diagnostico/?paso=4">Editar mis gastos</a></p></div>';
       return;
     }
     var e = X.estimarRubro(promos, mis, gasto, r);
