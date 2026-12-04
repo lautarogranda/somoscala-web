@@ -10,9 +10,9 @@
 // Secrets: RESEND_API_KEY, AVISO_EMAIL, AVISO_FROM (opcional).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import "./shim.ts";
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@e3252d3e7dbd7b6e2dfe5aad894ca246259bbb35/public/assets/cala-diagnostico.js";
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@e3252d3e7dbd7b6e2dfe5aad894ca246259bbb35/public/assets/cala-evolucion.js";
-import { mailResumen, asuntoResumen } from "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@e3252d3e7dbd7b6e2dfe5aad894ca246259bbb35/supabase/functions/cierres-mensuales/resumen.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@639ed926c2ecb94d4d373d16eec7d373dace355f/public/assets/cala-diagnostico.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@639ed926c2ecb94d4d373d16eec7d373dace355f/public/assets/cala-evolucion.js";
+import { mailResumen, asuntoResumen } from "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@639ed926c2ecb94d4d373d16eec7d373dace355f/supabase/functions/cierres-mensuales/resumen.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const WEB = "https://somoscala.lat";
@@ -120,6 +120,8 @@ Deno.serve(async (req: Request) => {
       return r ? { p, r } : null;
     };
     if (accion === "vista_resumen") {
+      // Muestra datos de una persona: solo con la clave de servicio (nunca con la clave pública de la web)
+      if (req.headers.get("Authorization") !== "Bearer " + Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) return Response.json({ error: "no autorizado" }, { status: 403 });
       const x = await resumenDe(String(body.user_id), body.periodo || null);
       if (!x) return Response.json({ omitido: "sin cierres" });
       return new Response(mailResumen(x.p?.nombre || "", x.r), { headers: { "Content-Type": "text/html; charset=utf-8" } });
