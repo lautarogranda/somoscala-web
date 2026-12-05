@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-12-04",
-  "notas": "Revisión diaria 2026-12-04: 246 promos",
+  "fecha": "2026-12-05",
+  "notas": "Revisión diaria 2026-12-05: 249 promos",
   "promos": [
     {
       "rubro": "super",
@@ -1947,7 +1947,7 @@
     {
       "rubro": "super",
       "comercio": "Día",
-      "medio": "Banco Columbia (jubilados)",
+      "medio": "Banco Columbia",
       "medios": [
         "columbia"
       ],
@@ -1963,10 +1963,10 @@
       "tope_por": null,
       "minimo": null,
       "canal": "presencial",
-      "publico": "jubilados",
+      "publico": null,
       "desde": "2026-10-01",
       "hasta": "2027-03-31",
-      "detalle": "Legales: del 01/10/2026 al 31/03/2027 en tiendas Día. Calcular Sueldo la informa solo para beneficiarios (jubilados que cobran en Columbia); Cuida el Mango no menciona esa restricción.",
+      "detalle": "Crédito Visa o Mastercard Columbia en un pago, solo en tiendas físicas; tope $10.000 por compra. Vigente del 01/10/2026 al 31/03/2027. Calcular Sueldo, Cuida el Mango y Convi (4-5/12) la informan para todos los clientes; antes figuraba solo para jubilados: confirmá en la app.",
       "fuente": "convi.ar",
       "fuente_url": "https://www.convi.ar/promos-bancarias/dia"
     },
@@ -4317,7 +4317,7 @@
       "comercio": "Jumbo, Disco y Vea",
       "medio": "Tarjeta CencoPay (crédito)",
       "medios": [],
-      "como_pagar": "Con tarjeta de crédito CencoPay (QR o plástico) en la compra online",
+      "como_pagar": "Con tarjeta de crédito CencoPay (QR, plástico o compra online)",
       "dias": [
         3
       ],
@@ -4327,11 +4327,11 @@
       "tope_periodo": null,
       "tope_por": null,
       "minimo": null,
-      "canal": "online",
+      "canal": "ambos",
       "publico": null,
       "desde": "2026-12-01",
       "hasta": "2026-12-31",
-      "detalle": "20% más 3 cuotas sin interés sobre toda la compra online los miércoles. CencoPay la publica para Vea; Cuida el Mango la lista también en Jumbo y Disco (QR y tarjeta física CencoPay Internacional, del 01/12 al 31/12/2026). No confundir con la promo de jubilados de los miércoles.",
+      "detalle": "20% más 3 cuotas sin interés los miércoles. Cuida el Mango (4/12) y Convi la informan en sucursal y online en Jumbo, Disco y Vea (CencoPay Internacional; Black 25% en Vea). No confundir con la promo de jubilados de los miércoles.",
       "fuente": "cencopay.ar",
       "fuente_url": "https://cencopay.ar/promociones/"
     },
@@ -5921,32 +5921,6 @@
     },
     {
       "rubro": "nafta",
-      "comercio": "Estaciones de servicio adheridas",
-      "medio": "Galicia",
-      "medios": [
-        "galicia",
-        "modo"
-      ],
-      "como_pagar": "Mastercard Galicia con QR desde la App Galicia o MODO",
-      "dias": [
-        5
-      ],
-      "porcentaje": 10,
-      "tipo": "reintegro",
-      "tope": 10000,
-      "tope_periodo": "promo",
-      "tope_por": null,
-      "minimo": null,
-      "canal": "presencial",
-      "publico": null,
-      "desde": "2026-12-04",
-      "hasta": "2026-12-04",
-      "detalle": "Solo el viernes 4 de diciembre; el tope es total de la promo e incluye adicionales. Galicia Éminent: 15% con tope de $15.000.",
-      "fuente": "cuidaelmango.com",
-      "fuente_url": "https://www.cuidaelmango.com/promociones/combustible/viernes"
-    },
-    {
-      "rubro": "nafta",
       "comercio": "YPF",
       "medio": "ACA (socios)",
       "medios": [],
@@ -6231,6 +6205,110 @@
       "detalle": "Para jubilados clientes de Supervielle. Tope $25.000 pagando con débito y $15.000 pagando con QR; la nota no aclara el período del tope (en ChangoMás, Convi lo informa mensual). Misma promo que la de ChangoMás ya cargada.",
       "fuente": "iprofesional.com",
       "fuente_url": "https://www.iprofesional.com/actualidad/470789-jubilados-los-supermercados-con-descuentos-de-hasta-35-en-diciembre"
+    },
+    {
+      "rubro": "super",
+      "comercio": "Coto",
+      "medio": "Supervielle (MODO)",
+      "medios": [
+        "supervielle",
+        "modo"
+      ],
+      "como_pagar": "QR de MODO desde la app Supervielle, con tarjeta de crédito Supervielle",
+      "dias": [
+        6,
+        0
+      ],
+      "porcentaje": 20,
+      "tipo": "reintegro",
+      "tope": 10000,
+      "tope_periodo": "compra",
+      "tope_por": null,
+      "minimo": null,
+      "canal": "presencial",
+      "publico": null,
+      "desde": null,
+      "hasta": "2026-12-31",
+      "detalle": "Solo en sucursal y no aplica a todos los productos. Clientes Identité: 25% con tope de $15.000 por compra.",
+      "fuente": "convi.ar",
+      "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+    },
+    {
+      "rubro": "super",
+      "comercio": "ChangoMás",
+      "medio": "Banco Nación",
+      "medios": [
+        "nacion"
+      ],
+      "como_pagar": "Con tarjeta de crédito Visa o Mastercard del Banco Nación",
+      "dias": [
+        3
+      ],
+      "porcentaje": 35,
+      "tipo": "descuento",
+      "tope": 15000,
+      "tope_periodo": "semana",
+      "tope_por": null,
+      "minimo": null,
+      "canal": "presencial",
+      "publico": null,
+      "desde": null,
+      "hasta": "2026-12-31",
+      "detalle": "Solo en sucursal, no acumulable y con exclusiones. Cuida el Mango también lista los miércoles 20% con BNA+ (QR MODO) con tope $12.000 por miércoles: confirmá en BNA+ cuál te aplica.",
+      "fuente": "convi.ar",
+      "fuente_url": "https://www.convi.ar/promos-bancarias/miercoles"
+    },
+    {
+      "rubro": "super",
+      "comercio": "ChangoMás",
+      "medio": "Supervielle (MODO)",
+      "medios": [
+        "supervielle",
+        "modo"
+      ],
+      "como_pagar": "QR desde la app Supervielle o MODO, con Visa débito o Visa/Mastercard crédito Supervielle",
+      "dias": [
+        1
+      ],
+      "porcentaje": 20,
+      "tipo": "reintegro",
+      "tope": 25000,
+      "tope_periodo": null,
+      "tope_por": null,
+      "minimo": null,
+      "canal": "presencial",
+      "publico": null,
+      "desde": "2026-12-01",
+      "hasta": "2026-12-31",
+      "detalle": "Pagando con QR en tiendas ChangoMás. La fuente no aclara el período del tope de $25.000.",
+      "fuente": "cuidaelmango.com",
+      "fuente_url": "https://www.cuidaelmango.com/promociones/changomas"
+    },
+    {
+      "rubro": "super",
+      "comercio": "Vea",
+      "medio": "Santander",
+      "medios": [
+        "santander",
+        "modo"
+      ],
+      "como_pagar": "QR desde la app Santander o MODO, con débito o crédito Santander",
+      "dias": [
+        1
+      ],
+      "porcentaje": 25,
+      "tipo": "reintegro",
+      "tope": 25000,
+      "tope_periodo": "promo",
+      "tope_por": null,
+      "minimo": 60000,
+      "canal": "presencial",
+      "publico": null,
+      "desde": "2026-12-07",
+      "hasta": "2026-12-07",
+      "detalle": "Solo el lunes 7 de diciembre, en sucursales Vea, con compra mínima de $60.000.",
+      "fuente": "cuidaelmango.com",
+      "fuente_url": "https://www.cuidaelmango.com/promociones/vea"
     }
   ]
 }
