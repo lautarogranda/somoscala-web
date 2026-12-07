@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-06",
- "notas": "Revisión diaria 2026-12-06: 272 promos",
+ "fecha": "2026-12-07",
+ "notas": "Revisión diaria 2026-12-07: 279 promos",
  "promos": [
   {
    "rubro": "super",
@@ -73,7 +73,7 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Solo si cobrás el sueldo en ICBC. Con exclusiones (electro). La ficha menciona topes de $ 20.000 y $ 15.000 por compra; se toma el menor. Confirmá en la app.",
+   "detalle": "Solo si cobrás el sueldo en ICBC. Con exclusiones (electro). Convi y Cuida el Mango (6/12) informan tope de $ 20.000 por compra, pero una ficha de Cuida el Mango menciona también $ 15.000: se toma el menor. Convi la informa para compras online. Confirmá en la app.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/coto/lunes"
   },
@@ -98,9 +98,9 @@
    "publico": null,
    "desde": null,
    "hasta": "2027-02-28",
-   "detalle": "Solo en sucursal y en productos sin oferta, con exclusiones. Bancos: BBVA, Ciudad, Columbia, Nación, Comafi, Credicoop, Galicia, Hipotecario, ICBC, Macro, Santander, Supervielle y otros. El Destape (2/12) y Sitio Andino (1/12) la confirman para diciembre, sin tope.",
-   "fuente": "modo.com.ar",
-   "fuente_url": "https://www.modo.com.ar/promos/coto-noviembre26"
+   "detalle": "Solo en sucursal y en productos sin oferta, con exclusiones; no aplica con AMEX. Bancos: BBVA, Ciudad, Columbia, Nación, Comafi, Credicoop, Galicia, Hipotecario, ICBC, Macro, Santander, Supervielle, YOY y otros. Cuida el Mango (6/12), Sitio Andino (1/12, Nación y Macro) y Mercado (25/11) la informan sin tope. La fecha de fin (28/2/2027) no se pudo reconfirmar hoy.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/martes"
   },
   {
    "rubro": "super",
@@ -126,7 +126,7 @@
    "hasta": "2026-12-31",
    "detalle": "Solo en sucursal, en productos sin oferta. No se suma al 25% de MODO de los martes.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/martes"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
   },
   {
    "rubro": "super",
@@ -177,7 +177,7 @@
    "hasta": "2026-12-31",
    "detalle": "Solo en sucursal, en productos sin oferta. No se suma al 25% de MODO de los martes.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/martes"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
   },
   {
    "rubro": "super",
@@ -202,7 +202,7 @@
    "hasta": "2026-12-31",
    "detalle": "Con exclusiones.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/martes"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
   },
   {
    "rubro": "super",
@@ -229,7 +229,7 @@
    "hasta": "2026-12-20",
    "detalle": "Solo el sábado 19 y el domingo 20 de diciembre, en sucursales. La ficha no informa tope.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/sabado"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/domingo"
   },
   {
    "rubro": "super",
@@ -252,7 +252,7 @@
    "hasta": "2026-12-31",
    "detalle": "Todos los días, con hasta 3 cuotas sin interés. No se suma a las promos del 30%.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/cabal"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/miercoles"
   },
   {
    "rubro": "super",
@@ -276,7 +276,7 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Solo en sucursal, en productos sin oferta. No se suma al 25% de MODO. Ojo: Convi (6/12) y Cuida el Mango (4-5/12) ya no la listan; solo apareció en Cuida el Mango el 2/12. Confirmá en la app antes de pagar.",
+   "detalle": "Solo en sucursal, en productos sin oferta. No se suma al 25% de MODO. Ojo: no figura en Convi (Coto y Supervielle, 6-7/12) ni en Cuida el Mango (Coto y martes, 6/12); solo apareció en Cuida el Mango el 2/12. Confirmá en la app antes de pagar.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/coto"
   },
@@ -303,7 +303,7 @@
    "hasta": "2026-12-31",
    "detalle": "Clientes Identité (Platinum y Black, crédito): 25%. Con exclusiones. Convi la informa solo para compras online.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/martes"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/banco-supervielle"
   },
   {
    "rubro": "super",
@@ -328,7 +328,7 @@
    "hasta": "2026-12-31",
    "detalle": "Según tu plan: Inicial 20% (tope $ 3.000 por semana), Turbo 25% (tope $ 9.500) y Épico 30% (tope $ 12.000). Reintegro en la cuenta Naranja X.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/martes"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
   },
   {
    "rubro": "super",
@@ -347,11 +347,11 @@
    "tope_periodo": null,
    "tope_por": "sin_tope",
    "minimo": null,
-   "canal": "ambos",
+   "canal": null,
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Con exclusiones. Una de las fichas la menciona para compras online.",
+   "detalle": "Con exclusiones. Una ficha de Cuida el Mango (6/12) la informa solo para compras online; otra no indica canal. Convi no la lista: confirmá antes de usarla en sucursal.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/coto/martes"
   },
@@ -378,7 +378,7 @@
    "hasta": "2026-12-31",
    "detalle": "Con exclusiones. Convi la informa solo para compras online en Coto: confirmá antes de usarla en sucursal.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/martes"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
   },
   {
    "rubro": "super",
@@ -404,7 +404,7 @@
    "hasta": "2026-12-31",
    "detalle": "Descuento en caja, solo en sucursal. Con exclusiones.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
   },
   {
    "rubro": "super",
@@ -429,7 +429,7 @@
    "hasta": "2026-12-31",
    "detalle": "Descuento en caja, en un pago y con cualquier medio. Convi (2/12) la informa los miércoles en sucursal y online. Con exclusiones. No confundir con el 25% de SuperApp Coto de diciembre (ver promo aparte).",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/miercoles"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
   },
   {
    "rubro": "super",
@@ -529,7 +529,7 @@
    "hasta": "2026-12-31",
    "detalle": "Con exclusiones. Convi (1/12) la informa en sucursal y online.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
   },
   {
    "rubro": "super",
@@ -577,7 +577,7 @@
    "publico": null,
    "desde": "2026-12-03",
    "hasta": "2026-12-17",
-   "detalle": "Solo los jueves 3 y 17 de diciembre, si cobrás el sueldo en ICBC. No acumulable con otras promos. La ficha no informa tope.",
+   "detalle": "Solo los jueves 3 y 17 de diciembre, si cobrás el sueldo en ICBC. No acumulable con otras promos. La ficha no informa tope. No figura en la página de jueves de Cuida el Mango del 6/12: confirmá en la app.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/coto/jueves"
   },
@@ -627,9 +627,9 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Solo en sucursales, con cualquier medio dentro de la app. Con exclusiones. Convi y Cuida el Mango (1/12) la informan los viernes.",
-   "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/mercado-pago"
+   "detalle": "Solo en sucursales, con cualquier medio dentro de la app. Con exclusiones. Convi (6/12) y Cuida el Mango (6/12) la informan los viernes.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/mercado-pago"
   },
   {
    "rubro": "super",
@@ -681,7 +681,7 @@
    "publico": "jubilados",
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Descuento en caja, solo en sucursal. Con exclusiones (carnes, electro y marcas seleccionadas). No acumulable.",
+   "detalle": "Descuento en caja, solo en sucursal, de lunes a jueves. Con exclusiones (carnes, electro y marcas seleccionadas). No acumulable. Cuida el Mango a veces la muestra 'todos los días'; Convi (6/12) la lista solo de lunes a jueves: se toman esos días.",
    "fuente": "convi.ar",
    "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
   },
@@ -708,7 +708,7 @@
    "hasta": "2026-12-31",
    "detalle": "Descuento en caja, solo en sucursal, en un pago. Con exclusiones. Es distinto del 10% de ANSES.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/jubilados-y-pensionados/coto"
   },
   {
    "rubro": "super",
@@ -910,8 +910,8 @@
    "desde": "2026-10-01",
    "hasta": "2026-12-31",
    "detalle": "Solo con tarjetas Visa crédito habilitadas en Cuenta DNI y celulares compatibles con NFC (Android). Válido en locales Día adheridos. Calcular Sueldo también la informa los sábados, pero Convi (5/12) y Cuida el Mango la dan solo los lunes: confirmá en la app.",
-   "fuente": "calcularsueldo.com.ar",
-   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16751/cuenta-dni-supermercados-diciembre-2026.html"
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/dia"
   },
   {
    "rubro": "super",
@@ -1112,9 +1112,9 @@
    "publico": null,
    "desde": "2026-11-01",
    "hasta": "2026-12-31",
-   "detalle": "Compra mínima $75.000; tope $25.000 por banco por mes; acumulable con otras promos MODO. Bancos: Nación, Galicia, Santander, BBVA, Macro, ICBC, Ciudad, Supervielle, Credicoop, Comafi, Columbia, Hipotecario, YOY y otros. Vigente hasta el 31/12/2026 o hasta agotar el cupo total.",
-   "fuente": "promoya.com.ar",
-   "fuente_url": "https://promoya.com.ar/promo/changomas-modo-50bc02f6"
+   "detalle": "Compra mínima $75.000; tope $25.000 por banco por mes; acumulable con otras promos MODO. Bancos: Nación, Galicia, Santander, BBVA, Macro, ICBC, Ciudad, Supervielle, Credicoop, Comafi, Columbia, Hipotecario, YOY y otros. Vigente hasta el 31/12/2026 o hasta agotar el cupo. Cuida el Mango (MasOnline, 6/12) informa para Galicia mínimo $30.000 y tope $25.000/mes: confirmá en la app.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/lunes"
   },
   {
    "rubro": "super",
@@ -1139,8 +1139,8 @@
    "desde": "2026-10-01",
    "hasta": "2026-12-31",
    "detalle": "10% adicional a la promo MODO de los lunes. Solo Mastercard BNA; no vale con saldo en cuenta ni otras billeteras. Incluye ChangoMás, MásGO y MasOnline.",
-   "fuente": "promoya.com.ar",
-   "fuente_url": "https://promoya.com.ar/promo/changomas-modo-dd3fbdbe"
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/lunes"
   },
   {
    "rubro": "super",
@@ -1163,9 +1163,9 @@
    "publico": null,
    "desde": "2026-08-27",
    "hasta": "2026-12-31",
-   "detalle": "Reintegro dentro de los 15 días hábiles. Solo en locales físicos.",
-   "fuente": "promoya.com.ar",
-   "fuente_url": "https://promoya.com.ar/promo/changomas-modo-c02e47b9"
+   "detalle": "Reintegro dentro de los 15 días hábiles. Solo en locales físicos (ChangoMás y MásGO).",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
   },
   {
    "rubro": "super",
@@ -1190,8 +1190,8 @@
    "desde": null,
    "hasta": "2026-12-31",
    "detalle": "Excluye AgroCabal, Cabal Mayorista y Cabal Empresa. Reintegro dentro de los 30 días.",
-   "fuente": "promoya.com.ar",
-   "fuente_url": "https://promoya.com.ar/promo/changomas-modo-db971343"
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
   },
   {
    "rubro": "super",
@@ -1215,9 +1215,9 @@
    "publico": null,
    "desde": "2026-12-26",
    "hasta": "2026-12-26",
-   "detalle": "Solo el sábado 26/12. Cobrando el sueldo en Credicoop, 40% (tope $18.000 por sábado, según el mismo programa en otras cadenas). Con plan sueldo en Credicoop, en otras cadenas sube a 40% (tope $18.000): confirmá en la app.",
+   "detalle": "Solo el sábado 26/12. Cobrando el sueldo en Credicoop: 40% con tope $18.000 por sábado (excluye cobro de jubilaciones y pensiones).",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/changomas"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/masonline"
   },
   {
    "rubro": "super",
@@ -1242,8 +1242,8 @@
    "desde": "2026-10-01",
    "hasta": "2026-12-31",
    "detalle": "Con sueldo en ICBC: 30%, tope $15.000/semana. Con la billetera YOY (ICBC), 20% con tope de $10.000/semana en productos seleccionados. Excluye electro, celulares y compras mayoristas.",
-   "fuente": "promoya.com.ar",
-   "fuente_url": "https://promoya.com.ar/promo/changomas-icbc-26c54de5"
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
   },
   {
    "rubro": "super",
@@ -1294,9 +1294,9 @@
    "publico": null,
    "desde": "2026-10-01",
    "hasta": "2027-03-31",
-   "detalle": "El legal no aclara el período del tope; Convi lo informa semanal. No acumulable. Incluye Autocenter y Farmacia ChangoMás.",
-   "fuente": "promoya.com.ar",
-   "fuente_url": "https://promoya.com.ar/promo/changomas-569a14c9"
+   "detalle": "Martes y sábados. El legal no aclara el período del tope; Convi (7/12) lo informa semanal. No acumulable. Incluye Autocenter y Farmacia ChangoMás.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/martes"
   },
   {
    "rubro": "super",
@@ -1319,9 +1319,9 @@
    "publico": null,
    "desde": "2026-06-01",
    "hasta": "2026-12-31",
-   "detalle": "Escala general (Clásica) 15%, tope $10.000/mes. Plus 20% (tope $10.000/mes) y Singular 30% (tope $15.000/mes), según Convi y Cuida el Mango de diciembre. No acumulable. Escalas: Clásica 15% (tope $10.000/mes), Plus 20% (tope $10.000/mes), Singular 30% (tope $15.000/mes).",
-   "fuente": "promoya.com.ar",
-   "fuente_url": "https://promoya.com.ar/promo/changomas-modo-3fac2934"
+   "detalle": "Escala general (Clásica) 15%, tope $10.000/mes. Plus 20% (tope $10.000/mes) y Singular 30% (tope $15.000/mes). No acumulable.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/sabado"
   },
   {
    "rubro": "super",
@@ -1344,9 +1344,9 @@
    "publico": null,
    "desde": "2026-11-01",
    "hasta": "2026-12-31",
-   "detalle": "Plan Inicial 20% (tope $3.000/semana), Turbo 25% ($9.500), Épico 30% ($12.000). Martes de noviembre y diciembre o hasta agotar 80.000 reintegros. Excluye Naranja Visa/Mastercard/Amex. Escalas: Plan Inicial 20% (tope $3.000/semana), Plan Turbo 25% (tope $9.500/semana), Plan Épico 30% (tope $12.000/semana).",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/changomas"
+   "detalle": "Escalas: Plan Inicial 20% (tope $3.000/semana), Turbo 25% ($9.500), Épico 30% ($12.000). Martes de noviembre y diciembre o hasta agotar 80.000 reintegros. Excluye Naranja Visa/Mastercard/Amex.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/martes"
   },
   {
    "rubro": "super",
@@ -1371,8 +1371,8 @@
    "desde": "2026-04-01",
    "hasta": "2026-12-31",
    "detalle": "En tiendas MásGO, 20%. Sin tope. Excluye carnes, frutas y verduras, lácteos, aceites, bebidas, cajas navideñas, electro y otros; no acumulable.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/changomas"
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
   },
   {
    "rubro": "super",
@@ -1395,9 +1395,9 @@
    "publico": null,
    "desde": "2026-10-01",
    "hasta": "2026-12-31",
-   "detalle": "Solo tiendas MásGO, compra mínima $30.000. Tope $20.000 por usuario por banco (mensual según Convi y Cuida el Mango). Acumulable con otras promos MODO. Misma promo con Galicia, Santander y BBVA (QR desde la app del banco o MODO).",
+   "detalle": "Solo tiendas MásGO, compra mínima $30.000. Tope $20.000 por cliente por mes y por banco. Acumulable con otras promos MODO. Misma promo con Galicia, Santander y BBVA (QR desde la app del banco o MODO).",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/changomas"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/mas-go"
   },
   {
    "rubro": "super",
@@ -1420,9 +1420,9 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Sin tope; con dinero en cuenta el reintegro es en el momento. También 20% sin tope pagando con Visa crédito por NFC desde la app. Incluye MásGO. Jubilados que cobran en Provincia: 25% con dinero en cuenta (no con NFC). Con dinero en cuenta incluye MásGO; también 20% pagando con NFC con crédito Visa Provincia. Jubilados que cobran en Provincia: +5% con dinero en cuenta.",
+   "detalle": "Sin tope; con dinero en cuenta el reintegro es en el momento. También 20% sin tope pagando con Visa crédito por NFC desde la app. Incluye MásGO. Jubilados que cobran en Provincia: 25% con dinero en cuenta (no con NFC).",
    "fuente": "calcularsueldo.com.ar",
-   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16751/cuenta-dni-supermercados-diciembre-2026.html"
+   "fuente_url": "https://calcularsueldo.com.ar/?p=16751"
   },
   {
    "rubro": "super",
@@ -1443,9 +1443,9 @@
    "publico": "jubilados",
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Todos los días, en tienda y online, con cualquier medio de pago. Solo en categorías seleccionadas (conservas de tomate, pastas secas y frescas, arroz, aderezos, salchichas, leche UAT, café y té). Tope $12.000 por compra (Clarín informa además $50.000 por mes). Algunas fuentes informan además un tope mensual de $50.000.",
+   "detalle": "Todos los días, en tienda y online, con cualquier medio de pago. Solo en categorías seleccionadas (conservas de tomate, pastas secas y frescas, arroz, aderezos, salchichas, leche UAT, café y té). Tope $12.000 por compra; Derecha Diario (1/12) informa además $50.000 por mes.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/masonline"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/martes"
   },
   {
    "rubro": "super",
@@ -1468,7 +1468,7 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Solo en tiendas físicas (no online ni autopagos). Tope $20.000 por usuario, por promoción, por mes según el legal de Makro. Acumulable con otras promos MODO. Bancos: Nación, Galicia, Santander (solo Visa), BBVA, Macro, ICBC, YOY, Supervielle, Credicoop, Ciudad, Buepp, Comafi, Columbia y otros. Bancos vía MODO: Nación (BNA+), Galicia, Hipotecario, Macro, Santander, Columbia y otros; Galicia, BNA e Hipotecario informan el mismo tope de $20.000 por mes.",
+   "detalle": "Solo en tiendas físicas (no online ni autopagos). Tope $20.000 por usuario, por promoción, por mes. Acumulable con otras promos MODO. Bancos: Nación (BNA+), Galicia, Santander, BBVA, Macro, ICBC, YOY, Supervielle, Credicoop, Ciudad, Hipotecario, Comafi, Columbia y otros; Cuida el Mango (7/12) confirma Galicia, BBVA, BNA e Hipotecario con tope $20.000/mes.",
    "fuente": "makro.com.ar",
    "fuente_url": "https://makro.com.ar/beneficios-bancarios/"
   },
@@ -1494,9 +1494,9 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Requiere caja de ahorro en pesos en Comafi. Excluye Credial, Business y Corporativas; no válido con Mercado Pago; no acumulable. Makro (oficial) informa tope $15.000 por cuenta por mes, vigencia 01/12 al 31/12; el legal de Comafi (vía Promo Ya) dice $20.000/mes hasta el 31/01/2027: confirmá en la app.",
-   "fuente": "makro.com.ar",
-   "fuente_url": "https://makro.com.ar/beneficios-bancarios/"
+   "detalle": "Requiere caja de ahorro en pesos en Comafi. Excluye Credial, Business y Corporativas; no válido con Mercado Pago; no acumulable. Makro y Cuida el Mango (7/12) informan tope $15.000 por cuenta por mes, 01/12 al 31/12; el legal de Comafi mencionaba $20.000/mes: se toma el menor.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/makro"
   },
   {
    "rubro": "super",
@@ -1522,8 +1522,8 @@
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
    "detalle": "Solo Diarco Barrio y Diarco Pilar (y sucursales del interior). Mínimo $35.000 por usuario; sin tope de descuento; descuento en caja. Excluye embutidos, cortes vacunos/cerdo/cordero, kosher y pollo; no acumulable. Cuidaelmango lo informa con Santander (crédito o débito, QR app Santander o MODO, sin tope, mín. $35.000) y para Diarco Pueblo/Barrio con otros bancos.",
-   "fuente": "diarco.com.ar",
-   "fuente_url": "https://www.diarco.com.ar/promociones/"
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/diarco"
   },
   {
    "rubro": "super",
@@ -1548,7 +1548,7 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "En sucursales mayoristas seleccionadas (32 localidades; en AMBA, entre otras, Martínez y Mercado Central). Sin tope y sin compra mínima. Excluye embutidos, cortes vacunos/cerdo/cordero, kosher y pollo; no acumulable. Cuidaelmango lo informa como 15% para Diarco Mayorista con bancos adheridos (ICBC, Galicia, BBVA, etc.).",
+   "detalle": "En sucursales mayoristas seleccionadas (en AMBA, entre otras, Martínez y Mercado Central). Sin tope y sin compra mínima según diarco.com.ar. Excluye embutidos, cortes vacunos/cerdo/cordero, kosher y pollo; no acumulable. Cuida el Mango (6/12) lo informa con Santander con compra mínima de $100.000: confirmá en caja.",
    "fuente": "diarco.com.ar",
    "fuente_url": "https://www.diarco.com.ar/promociones/"
   },
@@ -1575,8 +1575,8 @@
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
    "detalle": "Todos los jueves, en Diarco Barrio y Mayorista. Cobrando el sueldo en Credicoop: 30%, tope $10.500 por semana. Un solo pago con QR de MODO (Banca Credicoop o MODO) y Cabal Credicoop. Con plan sueldo en Credicoop: 30% con tope $10.500 por jueves.",
-   "fuente": "diarco.com.ar",
-   "fuente_url": "https://www.diarco.com.ar/promociones/"
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/diarco"
   },
   {
    "rubro": "super",
@@ -1601,8 +1601,8 @@
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
    "detalle": "Requiere cuenta en Comafi. Tope $20.000 por mes según el legal (el banner dice por semana; se toma el menor). Excluye Mercado Pago, otras billeteras y apps de delivery.",
-   "fuente": "diarco.com.ar",
-   "fuente_url": "https://www.diarco.com.ar/promociones/"
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/diarco"
   },
   {
    "rubro": "super",
@@ -1626,7 +1626,7 @@
    "publico": null,
    "desde": "2026-01-01",
    "hasta": "2026-12-31",
-   "detalle": "Cobrando el sueldo en Credicoop: 30%, tope $10.500 por jueves. Es la promo de Credicoop en mayoristas adheridos, con legal vigente hasta el 31/12/2026. Con plan sueldo en Credicoop: 30% con tope $10.500 por jueves.",
+   "detalle": "Jueves del 01/01 al 31/12/2026. Cobrando el sueldo en Credicoop: 30%, tope $10.500 por jueves. Excluye dinero en cuenta, transferencias, Cuota Simple, Agrocabal, Cabal Mayorista y Cabal Empresa.",
    "fuente": "maxiconsumo.com",
    "fuente_url": "https://www.maxiconsumo.com/promociones"
   },
@@ -1652,9 +1652,9 @@
    "publico": null,
    "desde": "2026-12-26",
    "hasta": "2026-12-26",
-   "detalle": "Solo el sábado 26/12. Cobrando el sueldo en Credicoop: 40%, tope $18.000. Con plan sueldo en Credicoop: 40% con tope $18.000 por sábado.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/supermercados"
+   "detalle": "Solo el sábado 26/12. Cobrando el sueldo en Credicoop: 40%, tope $18.000 por sábado. Reintegro dentro de los 30 días; excluye billeteras (salvo MODO) y pagos online.",
+   "fuente": "maxiconsumo.com",
+   "fuente_url": "https://www.maxiconsumo.com/promociones"
   },
   {
    "rubro": "super",
@@ -1677,9 +1677,9 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Tope $20.000 por martes y por persona. Excluye bebidas alcohólicas y electrodomésticos.",
-   "fuente": "lanacion.com.ar",
-   "fuente_url": "https://www.lanacion.com.ar/economia/promociones-y-ofertas-de-cuenta-dni-en-diciembre-2026-todos-los-beneficios-para-hacer-compras-con-nid01122026/"
+   "detalle": "Tope $20.000 por martes y por persona. Excluye bebidas alcohólicas, electrodomésticos, QR de otras billeteras, tarjetas y transferencias. Jubilados que cobran en Provincia: 5% adicional (tope $5.000 por semana).",
+   "fuente": "nini.com.ar",
+   "fuente_url": "https://www.nini.com.ar/promociones"
   },
   {
    "rubro": "super",
@@ -1704,8 +1704,8 @@
    "desde": "2026-12-26",
    "hasta": "2026-12-26",
    "detalle": "Solo el sábado 26/12. Cobrando el sueldo en Credicoop: 40% (tope $18.000). Tope informado por Cuida el Mango para el mismo programa.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/supermercados"
+   "fuente": "nini.com.ar",
+   "fuente_url": "https://www.nini.com.ar/promociones"
   },
   {
    "rubro": "super",
@@ -1728,9 +1728,9 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Con dinero en cuenta de Cuenta DNI. Tope $6.000 por miércoles y por persona (La Nación); Calcular Sueldo lo informa por semana.",
-   "fuente": "calcularsueldo.com.ar",
-   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16751/cuenta-dni-supermercados-diciembre-2026.html"
+   "detalle": "Con dinero en cuenta de Cuenta DNI. Tope $6.000 por semana (miércoles) y por persona. Figura en la página oficial de beneficios Cuenta DNI.",
+   "fuente": "iproup.com",
+   "fuente_url": "https://www.iproup.com/economia-digital/73658-como-ahorrar-con-cuenta-dni-sin-tope-de-descuento-en-diciembre"
   },
   {
    "rubro": "super",
@@ -1753,7 +1753,7 @@
    "publico": "jubilados",
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Programa de descuentos para jubilados de ANSES los martes, sin tope, pagando con la tarjeta de débito de la cuenta donde cobrás. El Destape (2/12) informa 10%; A24, Clarín y La Derecha Diario informan 15%: confirmá en caja. Algunas fuentes informan 15%: confirmá en la app.",
+   "detalle": "Programa de descuentos para jubilados de ANSES los martes, sin tope, pagando con la tarjeta de débito de la cuenta donde cobrás. El Destape informa 10%; Derecha Diario (1/12), A24 y Clarín informan 15%: se toma el menor, confirmá en caja.",
    "fuente": "eldestapeweb.com",
    "fuente_url": "https://www.eldestapeweb.com/sociedad/descuentos-anses-jubilados-pensionados-supermercados-comercios-obtenerlos-diciembre-2026-202612291442"
   },
@@ -1859,7 +1859,7 @@
    "hasta": "2026-12-31",
    "detalle": "Tope de $15.000 en total por mes según Cuida el Mango (6/12); la ficha no trae texto legal: confirmá en la app Galicia.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market/galicia"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
   },
   {
    "rubro": "super",
@@ -1882,9 +1882,9 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Plan Plus: 30% de viernes a domingo; Plan Ultra: 30% todos los días (tope $6.000; otra parte de la fuente dice $5.000). Tope del 20% general no informado.",
+   "detalle": "Plan Plus: 30% de viernes a domingo; Plan Ultra: 30% todos los días (tope $6.000). Tope del 20% general no informado. La ficha de Brubank en Cuida el Mango (7/12) solo muestra las escalas Plus y Ultra; el 20% general de los viernes figura en la página de The Food Market (5/12): confirmá en la app.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market/brubank"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
   },
   {
    "rubro": "super",
@@ -1966,7 +1966,7 @@
    "publico": null,
    "desde": "2026-10-01",
    "hasta": "2027-03-31",
-   "detalle": "Crédito Visa o Mastercard Columbia en un pago, solo en tiendas físicas; tope $10.000 por compra. Vigente del 01/10/2026 al 31/03/2027. Calcular Sueldo, Cuida el Mango y Convi (4-5/12) la informan para todos los clientes; antes figuraba solo para jubilados: confirmá en la app.",
+   "detalle": "Crédito Visa o Mastercard Columbia en un pago, solo en tiendas físicas; tope $10.000 por compra. Vigente del 01/10/2026 al 31/03/2027. Convi (7/12), Calcular Sueldo (3/12) y Derecha Diario (4/12) la informan para todos los clientes.",
    "fuente": "convi.ar",
    "fuente_url": "https://www.convi.ar/promos-bancarias/dia"
   },
@@ -1994,7 +1994,7 @@
    "hasta": "2026-12-31",
    "detalle": "Tope de $25.000 por banco por mes (con dos bancos distintos, hasta $50.000), compra mínima $100.000. Acumulable con otras promos MODO; no vale con transferencias. Bancos: Nación, Galicia, Santander, BBVA, Macro, ICBC, Ciudad, Supervielle, Credicoop, Comafi, Columbia, Hipotecario y otros. Cuida el Mango (revisado el 3/12) la sigue listando con vigencia 01/06 al 31/12/2026, también en las fichas de Banco Nación (QR MODO BNA+) y Santander. Re-verificado el 6/12: BNA, BBVA, Santander, Galicia y Supervielle la publican con el mismo tope ($25.000/mes) y mínimo ($100.000).",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo/modo"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo/martes"
   },
   {
    "rubro": "super",
@@ -2045,7 +2045,7 @@
    "hasta": "2026-12-31",
    "detalle": "Tope y mínimo según la versión Santander de la misma promo (tope $25.000 mensual, compra mínima $100.000; excluye transferencias, billeteras y Cuota a Cuota). Galicia también la ofrece pagando con QR desde su app o MODO. Acumulable con otras promos MODO. Re-verificado el 6/12: también Supervielle, Hipotecario, Banco Nación, Credicoop, Macro y Columbia.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/disco/modo"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/disco"
   },
   {
    "rubro": "super",
@@ -2068,7 +2068,7 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Desde la app MODO o la app de tu banco adherido (Nación, BBVA, Ciudad, Columbia, Comafi, Credicoop, Galicia, Hipotecario, ICBC, Macro, Santander, Supervielle, YOY y otros). Con BNA+ (local y online): tope $6.000 por semana por cliente, hasta el 31/12/2026 (Calcular Sueldo, 1/12). Tope del resto de los bancos no informado. Bancos vía MODO: Nación (BNA+), BBVA, Ciudad, Columbia, Comafi, Credicoop, Galicia, Hipotecario, ICBC, Macro, Santander, Supervielle, YOY y otros. Local y online.",
+   "detalle": "Desde la app MODO o la app de tu banco adherido (Nación, BBVA, Ciudad, Columbia, Comafi, Credicoop, Galicia, Hipotecario, ICBC, Macro, Santander, Supervielle, YOY y otros). Con BNA+ (local y online): tope $6.000 por semana por cliente, hasta el 31/12/2026 (Calcular Sueldo y Derecha Diario, 1-2/12). Tope del resto de los bancos no informado.",
    "fuente": "calcularsueldo.com.ar",
    "fuente_url": "https://calcularsueldo.com.ar/finanzas/16779/descuentos-supermercados-banco-nacion-diciembre-2026.html"
   },
@@ -2118,7 +2118,7 @@
    "hasta": null,
    "detalle": "Solo en la tienda online (jumbomas.com.ar) y en productos a precio regular. No acumulable.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo/miercoles"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo"
   },
   {
    "rubro": "super",
@@ -2164,7 +2164,7 @@
    "hasta": null,
    "detalle": "En thefoodmarket.com.ar. Acumulable con reintegros bancarios, no con otros cupones.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://cuidaelmango.com/promociones/supermercados/uala"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
   },
   {
    "rubro": "super",
@@ -2245,9 +2245,9 @@
    "publico": "jubilados",
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "10% general y 20% en perfumería y limpieza; el 10% no aplica a electro. No acumulable. Fuente: Clarín (30/11), \"Descuentos para jubilados y pensionados en supermercados para diciembre 2026\".",
+   "detalle": "10% general (salvo electro) y 20% en perfumería y limpieza, sin tope de reintegro. No acumulable con otras ofertas del supermercado. Fuente: nota del 2-3/12/2026 (Mdzol/Examedia) que la da como vigente en diciembre 2026; sin fechas exactas.",
    "fuente": "examedia.com.ar",
-   "fuente_url": "https://www.examedia.com.ar/portada/post/88331566"
+   "fuente_url": "https://www.examedia.com.ar/portada/post/88352698"
   },
   {
    "rubro": "super",
@@ -2297,7 +2297,7 @@
    "hasta": null,
    "detalle": "En sucursales de Buenos Aires y por teléfono (0810-777-8888); solo consumidor final. No acumulable. Pagando con tarjeta de crédito CencoPay sube a 20% (ver promo aparte).",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo/modo"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo"
   },
   {
    "rubro": "nafta",
@@ -2347,7 +2347,7 @@
    "hasta": "2026-12-31",
    "detalle": "Para titulares y adicionales. La ficha también lo presenta como descuento en el punto de venta.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/ypf/naranja-x"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/ypf"
   },
   {
    "rubro": "nafta",
@@ -2452,7 +2452,7 @@
    "hasta": "2027-01-03",
    "detalle": "Para socios BONDA y ServiClub: hay que completar un formulario web y el cupón se habilita a los 10 días hábiles. No vale con efectivo, tarjeta ni Precompra; acumulable con el 3% de autodespacho y el 6% de carga inteligente.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible/uala"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/ypf"
   },
   {
    "rubro": "nafta",
@@ -2473,9 +2473,9 @@
    "publico": null,
    "desde": null,
    "hasta": null,
-   "detalle": "Beneficio propio de la App YPF sin fecha de fin publicada; las bases de diciembre 2026 (promo Ualá/BONDA) lo citan como vigente y acumulable con el 3% de autodespacho. Confirmá la franja horaria en la app.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible/uala"
+   "detalle": "Beneficio propio de la App YPF: 6% todos los días pagando con la app entre las 0 y las 6 hs, sin tope informado; suma 3% extra en estaciones con autodespacho (iProfesional, 2/12). Sin fecha de fin publicada.",
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre.amp"
   },
   {
    "rubro": "nafta",
@@ -2497,8 +2497,8 @@
    "desde": null,
    "hasta": null,
    "detalle": "Beneficio propio de la App YPF sin fecha de fin publicada; las bases de diciembre 2026 (promo Ualá/BONDA) lo citan como vigente y acumulable con el 6% de carga inteligente.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible/uala"
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre.amp"
   },
   {
    "rubro": "farmacia",
@@ -2521,9 +2521,9 @@
    "publico": "jubilados",
    "desde": "2026-01-12",
    "hasta": "2026-12-31",
-   "detalle": "Para jubilados y pensionados de ANSES que cobran en el Ciudad. No vale con billeteras virtuales; el reintegro llega el mes siguiente.",
-   "fuente": "canal26.com",
-   "fuente_url": "https://www.canal26.com/general/2026/01/17/buenas-noticias-para-los-jubilados-anuncian-un-30-de-descuento-en-farmacias-durante-todo-2026/"
+   "detalle": "Para jubilados y pensionados que cobran en el Ciudad. No vale con billeteras virtuales; el reintegro llega el mes siguiente. Ficha del Ciudad (7/12): 30% los lunes con débito, tope $10.000 mensual por cuenta.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias/banco-ciudad"
   },
   {
    "rubro": "farmacia",
@@ -2547,9 +2547,9 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Calendario de diciembre de Cuenta DNI: sin tope de reintegro. No hace falta ser cliente del Provincia.",
-   "fuente": "calcularsueldo.com.ar",
-   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16755/cuenta-dni-diciembre-2026-promociones.html"
+   "detalle": "Calendario de diciembre de Cuenta DNI: 10% sin tope de reintegro, miércoles y jueves. No hace falta ser cliente del Provincia.",
+   "fuente": "infozona.com.ar",
+   "fuente_url": "https://www.infozona.com.ar/?p=411311"
   },
   {
    "rubro": "farmacia",
@@ -2558,7 +2558,7 @@
    "medios": [
     "provincia"
    ],
-   "como_pagar": "Con Banco Provincia, hasta 6 cuotas sin interés (confirmá el medio en la app)",
+   "como_pagar": "Tarjetas de crédito del Banco Provincia, hasta 6 cuotas sin interés",
    "dias": [],
    "porcentaje": 25,
    "tipo": "descuento",
@@ -2570,9 +2570,9 @@
    "publico": null,
    "desde": "2026-12-19",
    "hasta": "2026-12-23",
-   "detalle": "Promo especial de Navidad con tarjetas del Provincia (no con saldo de Cuenta DNI). Quienes cobran el sueldo en el Provincia tienen 35%. 0221 incluye farmacias, pero Infozona (3/12) solo nombra indumentaria, jugueterías y librerías: confirmá que tu farmacia esté adherida. Las fuentes no informan tope.",
-   "fuente": "0221.com.ar",
-   "fuente_url": "https://www.0221.com.ar/provincia/el-banco-provincia-confirmo-los-descuentos-cuenta-dni-diciembre-y-adelanto-beneficios-las-fiestas-n138283"
+   "detalle": "Especial Navidad del 19 al 23 de diciembre con tarjetas de crédito del Provincia (no con saldo de Cuenta DNI). Quienes cobran el sueldo en el Provincia tienen 35%. Rubros: farmacias y perfumerías, jugueterías, librerías, bazares, ópticas, indumentaria, deportes y bicicleterías. Solo comercios adheridos. Las fuentes no informan tope.",
+   "fuente": "infozona.com.ar",
+   "fuente_url": "https://www.infozona.com.ar/?p=411311"
   },
   {
    "rubro": "farmacia",
@@ -2622,7 +2622,7 @@
    "hasta": "2026-12-31",
    "detalle": "Solo en la tienda online.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacity"
   },
   {
    "rubro": "farmacia",
@@ -2672,7 +2672,7 @@
    "hasta": "2026-12-31",
    "detalle": "Beneficio \"Farmacia Jubilados\" de Macro, vigente del 01/10 al 31/12/2026. Tope de devolución de $7.000 por cuenta por mes.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias/banco-macro"
   },
   {
    "rubro": "farmacia",
@@ -2696,7 +2696,7 @@
    "hasta": "2026-12-31",
    "detalle": "Comercios vecinos adheridos (también Dian Perfumería y Perfumería Rocío).",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias/banco-ciudad"
   },
   {
    "rubro": "farmacia",
@@ -2722,7 +2722,7 @@
    "hasta": "2026-12-31",
    "detalle": "Tope de $ 9.000 por usuario cada martes.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmaonline"
   },
   {
    "rubro": "transporte",
@@ -2744,8 +2744,8 @@
    "desde": null,
    "hasta": "2026-12-31",
    "detalle": "Subte de CABA y colectivos con terminal SUBE. No hace falta inscribirse; otros medios vinculados a la billetera no suman.",
-   "fuente": "cronista.com",
-   "fuente_url": "https://www.cronista.com/informacion-gral/ultimo-mes-confirman-un-premio-para-quienes-paguen-el-subte-y-el-colectivo-con-qr-devolveran-hasta-8000-a-los-que-utilicen-esta-aplicacion/"
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/economia/470816-colectivos-y-subtes-como-recuperar-el-100-del-boleto-en-diciembre.amp"
   },
   {
    "rubro": "transporte",
@@ -2764,11 +2764,11 @@
    "minimo": null,
    "canal": "presencial",
    "publico": null,
-   "desde": null,
+   "desde": "2026-07-01",
    "hasta": "2026-12-31",
-   "detalle": "Subte de CABA y colectivos adheridos. Hay un tope de $10.000 por mes en cada modalidad: QR (por usuario, con saldo mínimo de $1.200) y NFC (por tarjeta). El reintegro llega dentro de los 30 días.",
-   "fuente": "iprofesional.com",
-   "fuente_url": "https://www.iprofesional.com/economia/468097-colectivos-y-subtes-como-recuperar-hasta-100-por-ciento-del-boleto-en-noviembre"
+   "detalle": "Subte de CABA y colectivos adheridos. QR (MODO, dinero en cuenta Macro, saldo mínimo $1.200): tope $10.000 por usuario por mes. NFC (Visa Débito Macro en Apple Pay, Google Pay o MODO; no tarjeta física): tope $10.000 por tarjeta por mes. Bases oficiales del 01/07 al 31/12/2026; reintegro dentro de los 30 días.",
+   "fuente": "macro.com.ar",
+   "fuente_url": "https://www.macro.com.ar/transporte"
   },
   {
    "rubro": "transporte",
@@ -2854,17 +2854,17 @@
    ],
    "porcentaje": 10,
    "tipo": "descuento",
-   "tope": 5000,
-   "tope_periodo": "semana",
+   "tope": null,
+   "tope_periodo": null,
    "tope_por": null,
    "minimo": null,
    "canal": "ambos",
    "publico": "jubilados",
    "desde": null,
    "hasta": null,
-   "detalle": "En sucursal, vea.com.ar y por teléfono (0810-999-9832); no se acumula. El tope de $5.000 por semana figura solo en convi.ar. Pagando con tarjeta de crédito CencoPay sube a 15% (Internacional) o 20% (Black) (ver promo aparte).",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/vea"
+   "detalle": "En sucursal, vea.com.ar y por teléfono (0810-999-9832); no se acumula. Convi (7/12) la informa los martes, todos los medios, \"sin tope\"; el tope de $5.000/semana que informaba antes ya no figura: confirmá en caja. Pagando con tarjeta de crédito CencoPay sube a 15% (Internacional) o 20% (Black) (ver promo aparte).",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/vea"
   },
   {
    "rubro": "super",
@@ -2887,9 +2887,9 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Miércoles de diciembre, en sucursales de CABA y Buenos Aires (entre otras). No acumulable con otras promos; con exclusiones (el texto legal visible está cortado). La ficha no informa tope.",
+   "detalle": "Miércoles de diciembre (1 al 31/12), en sucursales, pagando con la SuperApp de Coto con cualquier medio. No acumulable con otras promos; con exclusiones. La ficha no informa tope. Cuida el Mango la lista en su página general de Coto (6/12), no en la de miércoles.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/miercoles"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto"
   },
   {
    "rubro": "super",
@@ -2941,7 +2941,7 @@
    "hasta": "2026-12-27",
    "detalle": "Solo el sábado 26 y el domingo 27 de diciembre, en sucursales. No acumulable con otras promos. La ficha no informa tope.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/sabado"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/domingo"
   },
   {
    "rubro": "super",
@@ -3022,7 +3022,7 @@
    "hasta": "2027-01-31",
    "detalle": "Crédito Visa/Mastercard o Visa débito Comafi. Tope $12.000 por semana ($15.000 con Comafi Único Black).",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/masonline"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/martes"
   },
   {
    "rubro": "super",
@@ -3076,7 +3076,7 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Viernes a domingo, sin tope. En mayoristas seleccionados sin mínimo; en Pilar y Diarco Barrio, mínimo $35.000 por usuario. Excluye embutidos, carnes, pollo y kosher; no acumulable.",
+   "detalle": "Viernes a domingo, sin tope. En mayoristas seleccionados sin mínimo; en Pilar y Diarco Barrio, mínimo $35.000 por usuario. Excluye embutidos, carnes, pollo y kosher; no acumulable. Cuida el Mango (6/12) confirma 15% sábados y domingos con cualquier QR desde Personal Pay en Diarco Mayorista.",
    "fuente": "diarco.com.ar",
    "fuente_url": "https://www.diarco.com.ar/promociones/"
   },
@@ -3123,8 +3123,8 @@
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
    "detalle": "Sobre toda la compra, sin mínimo. Tope diario de $15.000 según el legal (el resumen de la web dice \"por mes\"). Excluye Vea Express y Disco Express; no acumulable.",
-   "fuente": "cencopay.ar",
-   "fuente_url": "https://cencopay.ar/promocion/?id=87"
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/jumbo"
   },
   {
    "rubro": "super",
@@ -3147,9 +3147,9 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Solo en galletitas, chocolates, golosinas, cervezas, conservas de verduras, legumbres y frutas seleccionadas. Sin mínimo. Excluye Vea Express y Disco Express; no acumulable. El título dice viernes y sábado y el legal suma el domingo (Convi solo informa viernes y sábado): confirmá el domingo en la app.",
+   "detalle": "Solo en galletitas, chocolates, golosinas, cervezas, conservas de frutas y verduras y legumbres seleccionadas. Sin mínimo. Excluye Vea Express y Disco Express; no acumulable. La ficha oficial de CencoPay confirma viernes, sábado y domingo con tope $15.000 por día (se publica por fin de semana; la del 4-6/12 vigente, Cuida el Mango la da para todo diciembre).",
    "fuente": "cencopay.ar",
-   "fuente_url": "https://cencopay.ar/promocion/?id=86"
+   "fuente_url": "https://cencopay.ar/promocion/?id=273"
   },
   {
    "rubro": "super",
@@ -3171,8 +3171,8 @@
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
    "detalle": "En locales de Jumbo y Disco de Buenos Aires (no Disco Express) y online. Menores de 65 deben mostrar recibo de haberes. Excluye electro, carnes, leches, marcas propias y algunas bodegas; no acumulable.",
-   "fuente": "cencopay.ar",
-   "fuente_url": "https://cencopay.ar/promocion/?id=13"
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo"
   },
   {
    "rubro": "super",
@@ -3195,8 +3195,8 @@
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
    "detalle": "15% con credencial 365 o 365 Plus, y 20% en total pagando con CencoPay crédito (QR o tarjeta). Excluye electro, carnes, librería y algunas bodegas; no válido en cajas de autoservicio ni acumulable. La web de CencoPay dice lunes a jueves en el resumen y lunes y jueves en el legal: tomamos lunes y jueves.",
-   "fuente": "cencopay.ar",
-   "fuente_url": "https://cencopay.ar/promocion/?id=5"
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo"
   },
   {
    "rubro": "super",
@@ -3221,7 +3221,7 @@
    "hasta": null,
    "detalle": "20% con tope de reintegro de $6.000, más 10% adicional (tope $3.000) pagando con la app Banca Credicoop (el encabezado dice QR de MODO). La fuente no informa vigencia ni período del tope: confirmá con el banco.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo/viernes"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo"
   },
   {
    "rubro": "super",
@@ -3244,7 +3244,7 @@
    "hasta": null,
    "detalle": "10% de ahorro sin tope de reintegro todos los días, con hasta 3 cuotas sin interés. La fuente no informa vigencia: confirmá con el banco.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/disco/modo"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/disco"
   },
   {
    "rubro": "super",
@@ -3295,7 +3295,7 @@
    "hasta": "2026-12-31",
    "detalle": "Martes y miércoles, 25% con tope de reintegro de $10.000 (la fuente no aclara el período ni el medio de pago). Dato de agregador revisado el 6/12.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market/banco-hipotecario"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
   },
   {
    "rubro": "super",
@@ -3320,7 +3320,7 @@
    "hasta": "2026-12-31",
    "detalle": "Lunes, 10% con tarjetas Macro, tope $15.000 por mes. La fuente no informa vigencia. Macro Selecta tiene 30% los miércoles en supermercados con MODO (segmento premium, no incluido).",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market/banco-macro"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
   },
   {
    "rubro": "super",
@@ -3343,9 +3343,9 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Jueves, para clientes con cuenta sueldo en ICBC. Resto de clientes: 20% con tope $ 10.000 por semana. Requiere cobrar el sueldo en ICBC; sin plan sueldo es 20% con tope $10.000 semanal.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/supermercados/icbc"
+   "detalle": "Jueves, para clientes con cuenta sueldo en ICBC (online y sucursal). Sin plan sueldo: 20% con tope $10.000 semanal.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
   },
   {
    "rubro": "super",
@@ -3394,7 +3394,7 @@
    "hasta": "2026-12-31",
    "detalle": "Viernes, para paquetes Clásica, Plus y Singular. Cuida el Mango (6/12) menciona un tope de $20.000 para la promo de mayor descuento sin aclarar si aplica a esta: confirmá con el banco.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market/banco-patagonia"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
   },
   {
    "rubro": "super",
@@ -3447,8 +3447,8 @@
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
    "detalle": "Lunes a viernes en comercios de cercanía adheridos (el tope se alcanza con $30.000 de compras). De 13 a 17 años: 30% con tope $9.000 por semana. Reintegro dentro de los 10 días hábiles.",
-   "fuente": "lanacion.com.ar",
-   "fuente_url": "https://www.lanacion.com.ar/economia/promociones-y-ofertas-de-cuenta-dni-en-diciembre-2026-todos-los-beneficios-para-hacer-compras-con-nid01122026/"
+   "fuente": "derechadiario.com.ar",
+   "fuente_url": "https://derechadiario.com.ar/negocios-finanzas/cuenta-dni-en-diciembre-2026-descuentos-dias-topes-reintegro"
   },
   {
    "rubro": "nafta",
@@ -3471,7 +3471,7 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Máximo 1 compra por semana y 4 en la vigencia; hay que tocar \"Jugá y Participá\" en la app el mismo martes. No vale con QR y saldo en cuenta. Plan Plus: 20% viernes a domingo (tope $5.000 por compra); Plan Ultra: 30% todos los días.",
+   "detalle": "Máximo 1 compra por semana y 4 en la vigencia; hay que tocar \"Jugá y Participá\" en la app el mismo martes. No vale con QR y saldo en cuenta ni con Extracash. Plan Plus: 20% viernes a domingo; Plan Ultra: 30% todos los días (tope $6.000 por compra, hasta 5 compras). Hasta agotar $12.000.000 de fondo.",
    "fuente": "help.brubank.com",
    "fuente_url": "https://help.brubank.com/es/articles/9010023-todos-los-martes-10-off-en-la-carga-de-combustible-en-axion-energy-compra-con-tu-tarjeta-de-debito-y-credito-visa-brubank-y-gira-la-ruedita"
   },
@@ -3495,11 +3495,11 @@
    "minimo": null,
    "canal": "presencial",
    "publico": null,
-   "desde": null,
+   "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Pagando desde la App YPF con Visa débito o crédito Brubank. iProfesional (2/12) informa topes de $4.000 a $6.000 por compra según el plan: $6.000 corresponde al Plan Ultra (hasta 5 compras).",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
+   "detalle": "Cartera general: 10% con tope de $4.000 por compra, 1 compra por semana y hasta 4 en el mes; hay que tocar \"Jugá y Participá\" en la app el mismo lunes (compras de más de $200). Plan Plus: tope $5.000 por compra (4 compras); Plan Ultra: tope $6.000 por compra (hasta 5 compras, 1 por día). Hasta agotar $12.000.000 de fondo.",
+   "fuente": "help.brubank.com",
+   "fuente_url": "https://help.brubank.com/es/articles/10215239-los-lunes-10-off-a-traves-de-la-app-ypf-compra-con-tu-tarjeta-de-debito-y-credito-visa-brubank-y-gira-la-ruedita"
   },
   {
    "rubro": "nafta",
@@ -3532,9 +3532,10 @@
    "comercio": "Shell",
    "medio": "Comafi",
    "medios": [
-    "comafi"
+    "comafi",
+    "modo"
    ],
-   "como_pagar": "Con tarjetas Comafi",
+   "como_pagar": "Con débito o crédito Comafi vía MODO",
    "dias": [
     0
    ],
@@ -3548,9 +3549,9 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Listado de diciembre de cuidaelmango. Medio exacto no informado: confirmá en la app.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/shell"
+   "detalle": "Domingos. Tope general $6.000 por semana; Comafi Único: $10.000 (iProfesional, 2/12).",
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre.amp"
   },
   {
    "rubro": "nafta",
@@ -3675,7 +3676,7 @@
    "hasta": "2026-12-31",
    "detalle": "Solo carga de Infinia. La fuente no informa vigencia.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/ypf/miercoles"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/ypf"
   },
   {
    "rubro": "farmacia",
@@ -3697,9 +3698,9 @@
    "minimo": null,
    "canal": "ambos",
    "publico": null,
-   "desde": null,
+   "desde": "2026-11-01",
    "hasta": "2026-12-31",
-   "detalle": "Listado de Farmacity de cuidaelmango (2/12).",
+   "detalle": "Con débito Visa o tarjeta Visa Galicia por MODO o QR de la app Galicia; incluye tarjetas adicionales. También en Simplicity y Get the Look.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/farmacity"
   },
@@ -3978,11 +3979,11 @@
    "minimo": null,
    "canal": null,
    "publico": null,
-   "desde": null,
+   "desde": "2026-11-05",
    "hasta": "2026-12-31",
-   "detalle": "Promo de MODO los jueves en Mayorista Nini (la listan Nación, Galicia, Santander, BBVA, ICBC, Supervielle, Hipotecario, Comafi, Credicoop, Ciudad y Columbia). Semana Nación informa tope $20.000 sin mínimo; el legal de Nini (edición noviembre) fija $20.000 por banco por mes.",
-   "fuente": "0221.com.ar",
-   "fuente_url": "https://www.0221.com.ar/nacional/descuentos-cuotas-y-mas-los-beneficios-banco-nacion-el-ultimo-mes-del-ano-n138334"
+   "detalle": "Promo de MODO los jueves del 05/11 al 31/12/2026 en Mayorista Nini (Nación, Galicia, Santander, BBVA, ICBC, Supervielle, Hipotecario, Comafi, Credicoop, Ciudad, Columbia y otros). Tope $20.000 por banco por mes; solo titulares de cuenta en el banco emisor; acumulable con otras promos MODO.",
+   "fuente": "nini.com.ar",
+   "fuente_url": "https://www.nini.com.ar/promociones"
   },
   {
    "rubro": "super",
@@ -4060,7 +4061,7 @@
    "hasta": "2026-12-31",
    "detalle": "Con la tarjeta física (distinto del 30% pagando por NFC con Visa débito). Convi (2/12) la informa solo para compras online; Cuida el Mango no indica canal. Con exclusiones.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
   },
   {
    "rubro": "super",
@@ -4208,9 +4209,9 @@
    "publico": "jubilados",
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Exclusivo jubilados clientes de Supervielle, en tienda y online (MasOnline).",
+   "detalle": "Exclusivo jubilados clientes de Supervielle, en tienda y online (MasOnline). Pagando con QR (app Supervielle o MODO) el tope sería $15.000 según iProfesional (3/12): confirmá en la app.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/masonline"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/martes"
   },
   {
    "rubro": "super",
@@ -4235,7 +4236,7 @@
    "hasta": "2026-12-31",
    "detalle": "Martes, en ChangoMás y MasOnline. Sin tope; no acumulable y con exclusiones (no aplica a todos los productos).",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/mercado-pago"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/martes"
   },
   {
    "rubro": "super",
@@ -4281,8 +4282,8 @@
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
    "detalle": "20% más 3 cuotas sin interés los miércoles. Cuida el Mango (4/12) y Convi la informan en sucursal y online en Jumbo, Disco y Vea (CencoPay Internacional; Black 25% en Vea). No confundir con la promo de jubilados de los miércoles.",
-   "fuente": "cencopay.ar",
-   "fuente_url": "https://cencopay.ar/promociones/"
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/vea"
   },
   {
    "rubro": "super",
@@ -4304,8 +4305,8 @@
    "desde": "2026-10-01",
    "hasta": "2026-12-31",
    "detalle": "25% más 3 cuotas sin interés solo en productos seleccionados de galletitas, bebidas sin alcohol, perfumería y limpieza, en locales y online. Tope no informado; Cuida el Mango indica vigencia del 01/10 al 31/12/2026.",
-   "fuente": "cencopay.ar",
-   "fuente_url": "https://cencopay.ar/promociones/"
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo"
   },
   {
    "rubro": "super",
@@ -4329,9 +4330,9 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Viernes y sábados, sin tope según La Nación. Figura en la página oficial de beneficios Cuenta DNI ('Supermercados cooperativos': Supercoop y La Coope).",
-   "fuente": "lanacion.com.ar",
-   "fuente_url": "https://www.lanacion.com.ar/economia/promociones-y-ofertas-de-cuenta-dni-en-diciembre-2026-todos-los-beneficios-para-hacer-compras-con-nid01122026/"
+   "detalle": "Viernes y sábados, sin tope según La Nación. Figura en la página oficial de beneficios Cuenta DNI ('Al super con Supercoop').",
+   "fuente": "bancoprovincia.com.ar",
+   "fuente_url": "https://www.bancoprovincia.com.ar/cuentadni/contenidos/cdniBeneficios/"
   },
   {
    "rubro": "super",
@@ -4379,8 +4380,8 @@
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
    "detalle": "Jueves y viernes, solo Diarco Barrio y solo con la tarjeta física prepaga. Excluye embutidos, cortes vacunos/cerdo/cordero y kosher.",
-   "fuente": "diarco.com.ar",
-   "fuente_url": "https://www.diarco.com.ar/promociones/"
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/diarco"
   },
   {
    "rubro": "super",
@@ -4401,9 +4402,9 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Todos los días en ferias y mercados bonaerenses adheridos. El tope de $6.000 por semana y por persona lo informa Cuida el Mango (3/12); la web oficial muestra el 40% todos los días sin detallar tope.",
-   "fuente": "bancoprovincia.com.ar",
-   "fuente_url": "https://www.bancoprovincia.com.ar/cuentadni/contenidos/cdniBeneficios/detalle/feriasymercados"
+   "detalle": "Todos los días en ferias y mercados bonaerenses adheridos. Tope $6.000 por semana y por persona (se alcanza con $15.000 de compras).",
+   "fuente": "derechadiario.com.ar",
+   "fuente_url": "https://derechadiario.com.ar/negocios-finanzas/cuenta-dni-en-diciembre-2026-descuentos-dias-topes-reintegro"
   },
   {
    "rubro": "super",
@@ -4508,7 +4509,7 @@
    "hasta": "2026-12-26",
    "detalle": "Solo el sábado 26/12. Cobrando el sueldo en Credicoop: 40% (tope $18.000 por sábado). Es la misma promo que ya figura para ChangoMás, Maxiconsumo y Nini.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/supermercados/credicoop"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/credicoop"
   },
   {
    "rubro": "nafta",
@@ -4836,14 +4837,14 @@
    "porcentaje": 20,
    "tipo": "reintegro",
    "tope": 8000,
-   "tope_periodo": null,
+   "tope_periodo": "mes",
    "tope_por": null,
    "minimo": null,
    "canal": "presencial",
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Selecta: 30% con tope de $20.000. La fuente no informa el período del tope.",
+   "detalle": "Miércoles, cartera general 20% con tope de $8.000 por mes; Selecta: 30% con tope de $20.000 por mes (iProfesional y Elonce, 2/12).",
    "fuente": "iprofesional.com",
    "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre"
   },
@@ -4938,14 +4939,14 @@
    "porcentaje": 10,
    "tipo": "descuento",
    "tope": 6000,
-   "tope_periodo": "mes",
+   "tope_periodo": null,
    "tope_por": null,
    "minimo": 60000,
    "canal": "presencial",
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Cargas desde $60.000. Elonce (2/12) informa el tope como mensual.",
+   "detalle": "Cargas desde $60.000. Tope de $6.000; ni iProfesional ni Elonce (2/12) informan el período del tope: confirmá en la app.",
    "fuente": "iprofesional.com",
    "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre"
   },
@@ -5095,7 +5096,7 @@
    "hasta": "2026-12-31",
    "detalle": "La ficha de Farmaplus Online (QR desde la app Galicia o MODO) informa tope de $15.000 por semana, incluye adicionales; para sucursales no se informa tope: confirmá en la app.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias/galicia"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmaplus"
   },
   {
    "rubro": "farmacia",
@@ -5151,7 +5152,7 @@
    "hasta": "2026-12-31",
    "detalle": "Solo compras online; la ficha indica sin tope.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias/icbc"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmaplus"
   },
   {
    "rubro": "farmacia",
@@ -5252,7 +5253,7 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-30",
-   "detalle": "Sin tope. No vale el 23/12. Suscriptos a Sorpresa: 15% en Farmaplus.",
+   "detalle": "Sin tope. Vigencia 02/09 al 30/12/2026, no vale el 23/12. Suscriptos a Sorpresa: 15% en Farmaplus.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/farmaplus"
   },
@@ -5341,8 +5342,7 @@
     "supervielle",
     "patagonia",
     "hipotecario",
-    "credicoop",
-    "comafi"
+    "credicoop"
    ],
    "como_pagar": "Con tarjetas de los bancos adheridos (confirmá el medio en la app de tu banco)",
    "dias": [
@@ -5358,7 +5358,7 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Bancos: Nación, Ciudad, BBVA, Comafi, Credicoop, Galicia, Hipotecario, ICBC, Macro, Patagonia, Santander, Supervielle, YOY y otros. Tope no informado. Algunas fichas viejas muestran otros días (lunes o L, J, V, S y D): confirmá.",
+   "detalle": "Bancos (ficha 7/12): Nación, Ciudad, BBVA, Credicoop, Galicia, Hipotecario, ICBC, Macro, Patagonia, Santander, Supervielle, YOY y bancos del interior. Comafi ya no figura. Tope no informado. La ficha de Credicoop (1/12) todavía muestra otros días (lunes y jueves a domingo): confirmá.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/openfarma"
   },
@@ -5492,22 +5492,11 @@
   {
    "rubro": "farmacia",
    "comercio": "Farmaonline",
-   "medio": "Bancos adheridos",
+   "medio": "Banco Ciudad",
    "medios": [
-    "nacion",
-    "ciudad",
-    "galicia",
-    "santander",
-    "bbva",
-    "macro",
-    "icbc",
-    "supervielle",
-    "patagonia",
-    "hipotecario",
-    "credicoop",
-    "comafi"
+    "ciudad"
    ],
-   "como_pagar": "Con tarjetas de los bancos adheridos (confirmá el medio en la app de tu banco)",
+   "como_pagar": "Con tarjetas del Banco Ciudad, hasta 6 cuotas sin interés",
    "dias": [],
    "porcentaje": 10,
    "tipo": "reintegro",
@@ -5519,9 +5508,9 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Bancos según fichas de cada banco: Nación, Ciudad, BBVA, Comafi, Credicoop, Galicia, Hipotecario, ICBC, Macro, Patagonia, Santander, Supervielle, YOY y otros. Pero el listado de Farmaonline (4/12) solo muestra el 10% con Banco Ciudad (más 6 cuotas) y bancos del interior: confirmá en la app de tu banco. Tope no informado.",
+   "detalle": "El listado de Farmaonline (4/12) muestra el 10% todos los días solo con Banco Ciudad (más 6 cuotas) y bancos del interior; la ficha de Credicoop (1/12) también lo menciona. Tope no informado.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/farmaonline"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias/banco-ciudad"
   },
   {
    "rubro": "farmacia",
@@ -5789,11 +5778,11 @@
    "tope_periodo": "semana",
    "tope_por": "persona",
    "minimo": null,
-   "canal": null,
+   "canal": "presencial",
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Miércoles, rubro minimercados (tope $12.000 por semana por cliente para todo el rubro, no por marca). Solo crédito; no vale con saldo en cuenta. Se acredita como ajuste en la tarjeta.",
+   "detalle": "Miércoles, rubro minimercados (tope $12.000 por semana por cliente para todo el rubro, no por marca). Solo crédito; no vale con saldo en cuenta. Se acredita como ajuste en la tarjeta. La guía de diciembre de Banco Nación (Calcular Sueldo) no nombra a The Food Market: confirmá en BNA+.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
   },
@@ -5909,7 +5898,7 @@
    "hasta": "2026-12-31",
    "detalle": "Solo tarjetas de crédito Mastercard del BNA. Dato informado por iProfesional (03/12): confirmá en BNA+.",
    "fuente": "iprofesional.com",
-   "fuente_url": "https://www.iprofesional.com/economia/470816-colectivos-y-subtes-como-recuperar-el-100-del-boleto-en-diciembre"
+   "fuente_url": "https://www.iprofesional.com/economia/470816-colectivos-y-subtes-como-recuperar-el-100-del-boleto-en-diciembre.amp"
   },
   {
    "rubro": "transporte",
@@ -5933,7 +5922,7 @@
    "hasta": "2026-12-31",
    "detalle": "Para generar el QR desde la app del banco hace falta saldo de al menos $1.200. Suscriptos a Sorpresa Santander: 100% con tope de $16.000 por mes. Fecha de fin no informada.",
    "fuente": "iprofesional.com",
-   "fuente_url": "https://www.iprofesional.com/economia/470816-colectivos-y-subtes-como-recuperar-el-100-del-boleto-en-diciembre"
+   "fuente_url": "https://www.iprofesional.com/economia/470816-colectivos-y-subtes-como-recuperar-el-100-del-boleto-en-diciembre.amp"
   },
   {
    "rubro": "transporte",
@@ -6052,7 +6041,7 @@
    "publico": null,
    "desde": "2026-12-19",
    "hasta": "2026-12-24",
-   "detalle": "Clientes Éminent: 25% con tope de $40.000 en toda la promo. Solo farmacias adheridas.",
+   "detalle": "Del 19 al 24/12. Clientes Éminent: 25% con tope de $40.000 en toda la promo. Solo farmacias adheridas (la mayoría del listado son del interior, p. ej. Farmacia Roma, del Águila, Colón, Palkin): confirmá que tu farmacia esté adherida.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias/galicia"
   },
@@ -6102,7 +6091,7 @@
    "hasta": "2026-12-31",
    "detalle": "30% todos los días pagando con QR MODO desde Buepp (débito, crédito o dinero en cuenta), tope $15.000 por mes por cliente en total. Ojo: el texto legal es del rubro \"Comercios Vecinos\" y no menciona a Disco de forma explícita: confirmá en Buepp antes de pagar.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/disco/banco-ciudad"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/disco"
   },
   {
    "rubro": "super",
@@ -6128,7 +6117,7 @@
    "hasta": "2027-03-31",
    "detalle": "Para jubilados que cobran en Supervielle, con Visa débito del paquete previsional o QR desde la app Supervielle o MODO. Tope $25.000 pagando con débito y $15.000 con QR (período no aclarado). Misma promo que la de ChangoMás.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/vea"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/vea/modo"
   },
   {
    "rubro": "super",
@@ -6178,7 +6167,7 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Solo en sucursal, no acumulable y con exclusiones. Cuida el Mango también lista los miércoles 20% con BNA+ (QR MODO) con tope $12.000 por miércoles: confirmá en BNA+ cuál te aplica.",
+   "detalle": "Solo en sucursal, no acumulable y con exclusiones (Convi, 7/12). Cuida el Mango también listaba los miércoles 20% con BNA+ (QR MODO) con tope $12.000 por miércoles: confirmá en BNA+ cuál te aplica.",
    "fuente": "convi.ar",
    "fuente_url": "https://www.convi.ar/promos-bancarias/miercoles"
   },
@@ -6204,9 +6193,9 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Pagando con QR en tiendas ChangoMás. La fuente no aclara el período del tope de $25.000.",
+   "detalle": "Pagando con QR (app Supervielle o MODO) con Visa débito o Visa/Mastercard crédito Supervielle, en ChangoMás y MásGO, del 1 al 31/12. La fuente no aclara el período del tope de $25.000.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/changomas"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/mas-go"
   },
   {
    "rubro": "super",
@@ -6231,7 +6220,7 @@
    "hasta": "2026-12-07",
    "detalle": "Solo el lunes 7 de diciembre, en Vea, con compra mínima de $60.000 y tope de $25.000 por banco durante la promo. Solo titulares de cuenta en el banco emisor de la tarjeta; Santander la publica con las mismas condiciones.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/vea"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/vea/modo"
   },
   {
    "rubro": "super",
@@ -6257,7 +6246,7 @@
    "hasta": "2026-12-31",
    "detalle": "Sábados y domingos, solo en sucursales (no vale en Coto Digital). Con exclusiones. Convi (5/12) y Cuida el Mango (5/12) la informan; los viernes es 25% (promo aparte).",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/mercado-pago"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
   },
   {
    "rubro": "super",
@@ -6289,7 +6278,7 @@
    "medios": [
     "mercadopago"
    ],
-   "como_pagar": "Pagando con Mercado Pago",
+   "como_pagar": "Pagando con Mercado Pago en carrefour.com.ar o la app (exclusivo online)",
    "dias": [
     1
    ],
@@ -6299,13 +6288,13 @@
    "tope_periodo": "promo",
    "tope_por": null,
    "minimo": null,
-   "canal": null,
+   "canal": "online",
    "publico": null,
    "desde": "2026-12-07",
    "hasta": "2026-12-07",
-   "detalle": "Solo el lunes 7 de diciembre, tope de devolución $15.000. Dato de agregador (Cuida el Mango, 5-6/12) sin legal completo: confirmá medio de pago y formato en la sección Beneficios de Mercado Pago.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/carrefour/mercado-pago"
+   "detalle": "Solo hoy lunes 7/12 y exclusivo online según el banner oficial de carrefour.com.ar (\"EXCLUSIVO ONLINE · SOLO POR HOY · 20% de descuento con Mercado Pago\"). El tope de $15.000 es dato de Cuida el Mango (5-6/12); el banner no lo indica.",
+   "fuente": "carrefour.com.ar",
+   "fuente_url": "https://www.carrefour.com.ar/descuentos-bancarios"
   },
   {
    "rubro": "super",
@@ -6328,33 +6317,7 @@
    "hasta": "2026-12-31",
    "detalle": "10% con CencoPay Clásica o Black, tope de descuento $5.000 (la fuente no aclara el período). No acumulable con otras promos (p. ej. el 25% de los jueves en productos seleccionados).",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo/jueves"
-  },
-  {
-   "rubro": "super",
-   "comercio": "The Food Market",
-   "medio": "Banco Nación",
-   "medios": [
-    "nacion",
-    "modo"
-   ],
-   "como_pagar": "Con QR MODO desde BNA+ y tarjeta de crédito Visa o Mastercard del BNA",
-   "dias": [
-    3
-   ],
-   "porcentaje": 30,
-   "tipo": "reintegro",
-   "tope": 12000,
-   "tope_periodo": "semana",
-   "tope_por": "persona",
-   "minimo": null,
-   "canal": "presencial",
-   "publico": null,
-   "desde": null,
-   "hasta": "2026-12-31",
-   "detalle": "Rubro minimercados; no vale con saldo en cuenta. Se acredita como ajuste en el resumen de la tarjeta. Dato de agregador (6/12): la guía de diciembre de Banco Nación no nombra a The Food Market, confirmá en BNA+.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market/banco-nacion"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo"
   },
   {
    "rubro": "super",
@@ -6385,12 +6348,6 @@
   },
   {
    "rubro": "super",
-   "publico": null,
-   "minimo": null,
-   "canal": "presencial",
-   "desde": "2026-12-01",
-   "hasta": "2026-12-31",
-   "detalle": "Sobre toda la compra. Algunos fines de semana sube a 20% (4 al 6/12 y 18 al 20/12).",
    "comercio": "Makro",
    "medio": "Tarjeta Cencopay",
    "medios": [],
@@ -6405,17 +6362,17 @@
    "tope": null,
    "tope_periodo": null,
    "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "detalle": "Sobre toda la compra. Del 18 al 20/12 sube a 20% (ver promo aparte).",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/makro"
   },
   {
    "rubro": "super",
-   "publico": null,
-   "minimo": null,
-   "canal": "presencial",
-   "desde": "2026-12-18",
-   "hasta": "2026-12-20",
-   "detalle": "Fin de semana especial sobre toda la compra; no acumulable.",
    "comercio": "Makro",
    "medio": "Tarjeta Cencopay",
    "medios": [],
@@ -6430,17 +6387,17 @@
    "tope": null,
    "tope_periodo": null,
    "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-12-18",
+   "hasta": "2026-12-20",
+   "detalle": "Fin de semana especial sobre toda la compra; no acumulable.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/makro"
   },
   {
    "rubro": "super",
-   "publico": null,
-   "minimo": null,
-   "canal": "ambos",
-   "desde": "2026-12-01",
-   "hasta": "2026-12-31",
-   "detalle": "Válido en sucursal y online.",
    "comercio": "ChangoMás",
    "medio": "YOY",
    "medios": [
@@ -6455,17 +6412,17 @@
    "tope": 10000,
    "tope_periodo": "semana",
    "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "detalle": "Válido en sucursal y online.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/masonline"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
   },
   {
    "rubro": "super",
-   "publico": null,
-   "minimo": null,
-   "canal": "presencial",
-   "desde": null,
-   "hasta": "2026-12-31",
-   "detalle": "Exclusivo tiendas MásGO, con cualquier medio de pago; no aplica a todos los productos y no es acumulable. En ChangoMás el beneficio MásClub es 15%.",
    "comercio": "ChangoMás (tiendas MásGO)",
    "medio": "MásClub",
    "medios": [
@@ -6481,17 +6438,17 @@
    "tope": null,
    "tope_periodo": null,
    "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Exclusivo tiendas MásGO, con cualquier medio de pago; no aplica a todos los productos y no es acumulable. En ChangoMás el beneficio MásClub es 15%.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/masonline"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
   },
   {
    "rubro": "super",
-   "publico": null,
-   "minimo": 30000,
-   "canal": null,
-   "desde": "2026-12-01",
-   "hasta": "2026-12-31",
-   "detalle": "0221 e infozona la informan para ChangoMás online (Semana Nación) y cuidaelmango para ChangoMás con BBVA; otras fuentes la informan solo para tiendas MásGO: confirmá en la app.",
    "comercio": "ChangoMás",
    "medio": "MODO (bancos adheridos)",
    "medios": [
@@ -6508,8 +6465,14 @@
    "tope": 20000,
    "tope_periodo": "mes",
    "tope_por": "persona",
-   "fuente": "0221.com.ar",
-   "fuente_url": "https://www.0221.com.ar/promociones-y-descuentos/todos-los-descuentos-que-ofrece-banco-nacion-ahorrar-supermercados-el-mes-las-fiestas-n138536"
+   "minimo": 30000,
+   "canal": null,
+   "publico": null,
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "detalle": "Convi (MasOnline, 6/12) la informa solo en sucursal; 0221 y El Destape la informan para ChangoMás online; Cuida el Mango, para MásGO: confirmá en la app.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/domingo"
   },
   {
    "rubro": "nafta",
@@ -6610,7 +6573,7 @@
    "hasta": "2026-12-31",
    "detalle": "Sobre el total de la compra, excepto medicamentos. No acumulable. Tope no informado.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacity"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacity/viernes"
   },
   {
    "rubro": "farmacia",
@@ -6879,7 +6842,209 @@
    "hasta": "2026-12-26",
    "detalle": "Solo el sábado 26/12, en más de 100 supermercados adheridos (en AMBA, entre otros: Supercoop, Nini, Maxiconsumo, Lácteos Luz Azul, LeMarket y Merken). Cobrando el sueldo en Credicoop: 40%, tope $18.000 por sábado.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/supermercados/credicoop"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/credicoop"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Diarco",
+   "medio": "ACA (socios)",
+   "medios": [],
+   "como_pagar": "Presentando la credencial de socio del Automóvil Club Argentino",
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Dato de agregador (Cuida el Mango, 6/12): la etiqueta dice todos los días pero el texto indica lunes a viernes. No informa tope, sucursales ni vigencia: confirmá en caja.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/diarco"
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "Axion",
+   "medio": "Galicia",
+   "medios": [
+    "galicia",
+    "modo"
+   ],
+   "como_pagar": "Con Visa o Cabal Galicia vía MODO",
+   "dias": [
+    5
+   ],
+   "porcentaje": 15,
+   "tipo": "reintegro",
+   "tope": 4500,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Viernes en Axion. Con cuenta sueldo en Galicia: 20% con tope de $6.000 por semana (iProfesional y La Derecha Diario, diciembre 2026). Distinta de la promo del día 10 con Mastercard Galicia. Sin bases oficiales encontradas: confirmá en la app.",
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre.amp"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacity, Simplicity y Get the Look",
+   "medio": "Galicia (especial Navidad)",
+   "medios": [
+    "galicia",
+    "modo"
+   ],
+   "como_pagar": "QR de la app Galicia o MODO con Galicia Débito, Visa, Mastercard o American Express, hasta 3 cuotas sin interés",
+   "dias": [
+    2,
+    3
+   ],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": 20000,
+   "tope_periodo": "promo",
+   "tope_por": null,
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": "2026-12-22",
+   "hasta": "2026-12-31",
+   "detalle": "Martes y miércoles desde el 22/12 (fecha de fin no informada). Tope de $20.000 que incluye adicionales. Clientes Éminent: 25% con tope de $30.000.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias/galicia"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacity",
+   "medio": "Banco Nación (jubilados)",
+   "medios": [
+    "nacion",
+    "modo"
+   ],
+   "como_pagar": "MODO desde BNA+ con crédito Visa o Mastercard del Nación o débito de jubilados, hasta 3 cuotas sin interés",
+   "dias": [
+    1
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": "cuenta",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": "jubilados",
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Para jubilados que cobran en el Nación (débito BIN 551792). Tope único de $10.000 por cuenta por mes (por CUIT). Ficha revisada el 1/12.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacity/lunes"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Openfarma",
+   "medio": "ACA (Automóvil Club Argentino)",
+   "medios": [],
+   "como_pagar": "Beneficio para socios del ACA",
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "10% en perfumería y farmacia particular, de lunes a viernes (la etiqueta dice todos los días). Tope no informado.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/openfarma"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmaonline",
+   "medio": "OSDE",
+   "medios": [],
+   "como_pagar": "E-cupón de la app OSDE, cargado antes de finalizar la compra",
+   "dias": [],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": 10000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Para socios de OSDE. 10% sobre precio de lista, hasta 10 usos por mes. No aplica a medicamentos de venta libre; acumulable con promos bancarias, no con otros cupones.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmaonline"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacias TKL",
+   "medio": "Club La Nación",
+   "medios": [
+    "clublanacion"
+   ],
+   "como_pagar": "Presentando la credencial Club LA NACION y el DNI",
+   "dias": [],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "20% en medicamentos (10% en perfumería), en locales adheridos. Tope no informado.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias/club-la-nacion"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacia Maschwitz",
+   "medio": "Santander",
+   "medios": [
+    "santander"
+   ],
+   "como_pagar": "Tarjetas Santander Visa de crédito o débito",
+   "dias": [
+    3
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 20000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Reintegro en la cuenta del titular dentro de los 30 días. No acumulable.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias/santander"
   }
  ]
 }
