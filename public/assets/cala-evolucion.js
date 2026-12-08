@@ -795,8 +795,8 @@
     var max = Math.max.apply(null, inf.divisiones.map(function (x) { return x.variacion; }).concat([inf.general, 0.01]));
     var h = '<p class="eyebrow" style="margin:0">' + quien + ' inflación personal</p>' +
       '<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin-top:6px">' +
-      '<div><div style="font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 360;font-size:clamp(34px,6vw,46px);line-height:1">' + pctUno(inf.personal) + '</div><div class="muted" style="font-size:13.5px;margin-top:4px">' + (opciones.asesor ? 'la suya' : 'la tuya') + ', en 12 meses</div></div>' +
-      '<div><div style="font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 360;font-size:clamp(24px,4vw,30px);line-height:1;color:var(--muted)">' + pctUno(inf.general) + '</div><div class="muted" style="font-size:13.5px;margin-top:4px">la del INDEC</div></div></div>' +
+      '<div><div style="font-family:Fraunces,serif;font-variation-settings:\'opsz\' 144,\'wght\' 360;font-size:clamp(34px,6vw,46px);line-height:1">' + pctUno(inf.personal) + '</div><div class="muted" style="font-size:13.5px;margin-top:4px">' + (opciones.asesor ? 'la suya' : 'la tuya') + ', en 12 meses</div></div>' +
+      '<div><div style="font-family:Fraunces,serif;font-variation-settings:\'opsz\' 144,\'wght\' 360;font-size:clamp(24px,4vw,30px);line-height:1;color:var(--muted)">' + pctUno(inf.general) + '</div><div class="muted" style="font-size:13.5px;margin-top:4px">la del INDEC</div></div></div>' +
       '<p style="margin:14px 0 0;font-size:14.5px;max-width:64ch">' + (Math.abs(dif) < 0.01 ? 'Prácticamente igual a la oficial.' : dif > 0 ? 'Es <b>' + pctUno(dif).replace('%', ' puntos') + ' más alta</b> que la oficial.' : 'Es <b>' + pctUno(-dif).replace('%', ' puntos') + ' más baja</b> que la oficial.') + por + '</p>' +
       '<div style="display:grid;gap:9px;margin-top:14px">' + inf.divisiones.filter(function (x) { return x.peso >= 0.03; }).slice(0, 6).map(function (x) {
         return '<div><div style="display:flex;justify-content:space-between;gap:10px;font-size:13.5px"><span>' + ESC(x.t) + ' <span class="muted">· ' + Math.round(x.peso * 100) + '% de lo que ' + vos + '</span></span><b>' + pctUno(x.variacion) + '</b></div>' +
@@ -822,7 +822,7 @@
     if (!r.items.length) { cont.classList.add('hidden'); return null; }
     if (!document.getElementById('rec-css')) {
       var st = document.createElement('style'); st.id = 'rec-css';
-      st.textContent = '.rec-tot{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144,'wght' 360;font-size:clamp(30px,5vw,40px);line-height:1.1;margin:6px 0 2px}' +
+      st.textContent = '.rec-tot{font-family:Fraunces,serif;font-variation-settings:\'opsz\' 144,\'wght\' 360;font-size:clamp(30px,5vw,40px);line-height:1.1;margin:6px 0 2px}' +
         '.rec-l{display:grid;gap:10px;margin-top:16px}.rec-i{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px 16px}' +
         '.rec-i .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.rec-i .t b{font-size:15.5px}.rec-i .t span{font-weight:700;white-space:nowrap}' +
         '.rec-i p{margin:6px 0 0;font-size:14px;line-height:1.5}.rec-i details{margin-top:8px;font-size:13.5px}.rec-i summary{cursor:pointer;font-weight:600;color:var(--tinta)}' +
