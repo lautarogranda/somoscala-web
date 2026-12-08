@@ -473,6 +473,7 @@
     if (aConfirmar.length) revisar.push('Suscripciones a confirmar en la llamada (las calculamos con el plan más común, pagado con tarjeta en pesos): ' +
       aConfirmar.map(function (k) { return nombreDe(FIJOS, k) + ' (' + F[k].sub.plan + ')'; }).join(', ') + '. Preguntar siempre el plan (individual o familiar) y con qué las paga (tarjeta en pesos o dólares propios). Se ajusta en el panel.');
     if (g(F, 'psicologo') === 0) revisar.push('No cargó psicólogo ni terapia. ¿No hace, o lo paga y no lo cargó?');
+    recuperables(d).items.forEach(function (x) { revisar.push('Plata para recuperar — preguntale: "' + x.pregunta + '" ' + x.nota); });
     objetivos.forEach(function (o) {
       if (o.meses !== null && o.meses <= 0) revisar.push('El objetivo "' + o.que + '" tiene una fecha que ya pasó.');
       if (!o.monto) revisar.push('El objetivo "' + o.que + '" no tiene monto.');
@@ -590,6 +591,108 @@
   }
 
 
+
+  // ---------- Plata para recuperar (sin pedirle datos nuevos al cliente) ----------
+  // Ganancias, período fiscal 2026 (valores anuales de ARCA para la liquidación anual, RG 4003). Se actualizan en enero y julio.
+  var GANANCIAS = { anio: 2026, gni: 6019671.36, especial: 28894422.56, conyuge: 5669323.06, hijo: 2859060.31, aportes: 0.17,
+    tramos: [[2336953.69, 0.05], [4673907.36, 0.09], [7010861.05, 0.12], [10516291.58, 0.15], [21032583.15, 0.19],
+      [31548874.73, 0.23], [47323312.09, 0.27], [70984968.14, 0.31], [Infinity, 0.35]] };
+  // Subsidios Energéticos Focalizados: ingresos netos del hogar menores a 3 Canastas Básicas Totales (hogar tipo 2, INDEC).
+  var SEF = { tope: 4816491, periodo: 'octubre 2026' };
+  function escalaGanancias(gnsi) {
+    var imp = 0, desde = 0;
+    for (var i = 0; i < GANANCIAS.tramos.length && gnsi > desde; i++) {
+      var hasta = GANANCIAS.tramos[i][0];
+      imp += (Math.min(gnsi, hasta) - desde) * GANANCIAS.tramos[i][1];
+      desde = hasta;
+    }
+    return imp;
+  }
+  // Impuesto anual de un empleado: bruto mensual b (13 sueldos con aguinaldo, menos 17% de aportes),
+  // menos deducciones generales y personales (estas, incrementadas en una doceava parte por el aguinaldo).
+  function gananciasEmpleado(b, gen, hijos) {
+    var gn = 13 * b * (1 - GANANCIAS.aportes);
+    var pers = (GANANCIAS.gni + GANANCIAS.especial + (hijos || 0) * GANANCIAS.hijo) * 13 / 12;
+    return escalaGanancias(Math.max(0, gn - (gen || 0) - pers));
+  }
+  // Del sueldo en mano (lo que carga el cliente) al bruto, suponiendo que hoy no tiene deducciones cargadas.
+  function brutoDesdeNeto(neto) {
+    var f = function (b) { return b * (1 - GANANCIAS.aportes) - gananciasEmpleado(b, 0, 0) / 13 - neto; };
+    var lo = neto / (1 - GANANCIAS.aportes), hi = lo * 3;
+    for (var i = 0; i < 60; i++) { var mid = (lo + hi) / 2; if (f(mid) < 0) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+  // Devuelve { items, total } con lo que el cliente podría estar dejando pasar. Cada item:
+  // { k, t, anual (pesos por año o null), cliente (texto para el cliente), pregunta (para la reunión), pasos }
+  function recuperables(d) {
+    if (!d) return { items: [], total: 0 };
+    var c = calcular(d), dl = c.dolar, F = d.gastos_fijos || {}, I = d.ingresos || {};
+    var g = function (k) { return aPesos(F[k], dl); };
+    var items = [];
+    var dep = d.ocupacion === 'En relación de dependencia';
+    var pareja = /pareja/i.test(d.convivencia || '');
+    var hijos = Math.min(Number(d.personas_a_cargo) || 0, 4);
+    var paga = false, bruto = 0;
+    // 1) Deducciones de Ganancias que se cargan en el SIRADIG
+    if (dep && aPesos(I.sueldo, dl) > 0) {
+      bruto = brutoDesdeNeto(aPesos(I.sueldo, dl));
+      var sin = gananciasEmpleado(bruto, 0, 0);
+      paga = sin > 0;
+      if (paga) {
+        var gn = 13 * bruto * (1 - GANANCIAS.aportes), ded = [];
+        if (d.vivienda_tipo === 'alquilada' && g('alquiler') > 0) ded.push({ t: 'Alquiler', v: Math.min(0.4 * g('alquiler') * 12, GANANCIAS.gni), como: 'el 40% de lo que pagás (con contrato y factura del dueño, y si no tenés ningún inmueble a tu nombre)' });
+        if (g('domestico') > 0) ded.push({ t: 'Servicio doméstico', v: Math.min(g('domestico') * 12, GANANCIAS.gni), como: 'el sueldo y los aportes de la persona registrada' });
+        if (g('prepaga') > 0) ded.push({ t: 'Prepaga', v: Math.min(g('prepaga') * 12, gn * 0.05), como: 'lo que pagás de tu bolsillo, hasta el 5% de tu ganancia del año' });
+        var educ = g('cuota_escolar') + g('gastos_escolares');
+        if (educ > 0 && hijos) ded.push({ t: 'Educación', v: Math.min(educ * 12, 0.4 * GANANCIAS.gni), como: 'cuotas del colegio, útiles y uniformes de hijos de hasta 24 años, hasta el 40% de la ganancia no imponible' });
+        if (g('psicologo') > 0) ded.push({ t: 'Psicólogo/a o terapia', v: Math.min(0.4 * g('psicologo') * 12, gn * 0.05), como: 'el 40% de lo facturado que no te reintegra la prepaga' });
+        var gen = ded.reduce(function (t, x) { return t + x.v; }, 0);
+        var con = gananciasEmpleado(bruto, gen, hijos);
+        var ahorro = Math.round(sin - con);
+        var ART = { 'Alquiler': 'el alquiler', 'Servicio doméstico': 'el sueldo de la empleada doméstica', 'Prepaga': 'la prepaga', 'Educación': 'las cuotas del colegio', 'Psicólogo/a o terapia': 'el psicólogo' };
+        var lista = function (xs) { return xs.join(', ').replace(/, ([^,]*)$/, ' y $1'); };
+        var cargas = [];
+        if (hijos) cargas.push(hijos === 1 ? 'a tu hijo como carga de familia' : 'a tus hijos como carga de familia');
+        var notas = [];
+        if (hijos) notas.push('Cada hijo menor de 18 resta ' + pesos(GANANCIAS.hijo) + ' por año (si el otro progenitor también trabaja, lo carga uno solo o se reparte).');
+        if (pareja) notas.push('Si su pareja no tiene ingresos o gana menos que el mínimo no imponible, también la puede cargar.');
+        if (ahorro > 0 || cargas.length) items.push({ k: 'siradig', t: 'Deducciones de Ganancias', anual: ahorro > 0 ? ahorro : null,
+          cliente: 'Con tu sueldo pagás Ganancias. Si cargás en el SIRADIG ' + (ded.length ? lista(ded.map(function (x) { return ART[x.t]; })) : 'tus cargas de familia') +
+            ', tu empleador te retiene menos todos los meses' + (ahorro > 0 ? ' (estimamos unos ' + pesos(ahorro) + ' por año)' : '') + '.',
+          pregunta: (ded.length ? '¿Cargaste en el SIRADIG ' + lista(ded.map(function (x) { return ART[x.t]; })) + '?' : '') +
+            (cargas.length ? (ded.length ? ' ¿Y ' : '¿Cargaste en el SIRADIG ') + lista(cargas) + '?' : ''),
+          nota: 'Si no lo cargó, le retienen de más' + (ahorro > 0 ? ': estimamos ' + pesos(ahorro) + ' por año (con su sueldo en mano y las tablas de ARCA ' + GANANCIAS.anio + ').' : '.') + (notas.length ? ' ' + notas.join(' ') : ''),
+          detalle: ded.map(function (x) { return x.t + ': se deduce ' + x.como + '.'; }),
+          pasos: ['Entrar a ARCA con clave fiscal al servicio "SIRADIG – Trabajador".', 'Elegir el período ' + GANANCIAS.anio + ' y cargar cada deducción con su comprobante (factura, recibo o CUIT del que cobra).', 'Enviar el formulario 572 al empleador. Se puede cargar hasta el 31 de marzo del año siguiente: lo retenido de más vuelve en la liquidación anual.'] });
+      }
+    }
+    // 2) Percepción del 30% de suscripciones del exterior pagadas en pesos
+    var perc = 0, subs = [];
+    SUSCRIPCIONES.forEach(function (k) {
+      var x = F[k]; if (!x || !x.sub || x.sub.pago !== 'pesos' || x.sub.imp === 'incluidos') return;
+      var m = aPesos(x, dl); if (m <= 0) return;
+      perc += m / (1 + IMP.iva + IMP.percepcion + IMP.iibb) * IMP.percepcion; subs.push(nombreDe(FIJOS, k));
+    });
+    if (perc > 0) {
+      var anualP = Math.round(perc * 12), emp = d.ocupacion === 'Empresario/a o comerciante';
+      items.push({ k: 'percepciones', t: 'Percepción del 30% en compras del exterior', anual: anualP,
+        cliente: 'Cuando pagás ' + subs.slice(0, 3).join(', ') + (subs.length > 3 ? ' y otras' : '') + ' con tarjeta en pesos te cobran un 30% extra "a cuenta de Ganancias". Esa plata se puede recuperar: unos ' + pesos(anualP) + ' por año, más lo que gastes en viajes o compras del exterior.',
+        pregunta: '¿Pediste la devolución del 30% que te cobran en tus suscripciones y compras del exterior?',
+        nota: 'Son unos ' + pesos(anualP) + ' por año solo en suscripciones. ' + (paga ? 'Como paga Ganancias, va por el SIRADIG.' : emp ? 'Si está inscripto en Ganancias, lo descuenta el contador en la declaración jurada.' : 'Lo pide directo en ARCA.'),
+        pasos: paga ? ['En el SIRADIG, sección "Retenciones, percepciones y pagos a cuenta", cargar las percepciones que figuran en el resumen de la tarjeta.', 'Hay tiempo hasta el 31 de marzo del año siguiente; el empleador las devuelve en la liquidación anual.']
+          : emp ? ['Si está inscripto en Ganancias o Bienes Personales, las percepciones se descuentan en la declaración jurada anual: avisarle al contador.']
+          : ['Desde enero, entrar a ARCA con clave fiscal al servicio "Devolución de percepciones".', 'El sistema muestra las percepciones del año anterior; se confirma la cuenta bancaria (CBU) y la devolución llega a esa cuenta.'] });
+    }
+    // 3) Subsidio de luz y gas
+    if (c.ingresos > 0 && c.ingresos < SEF.tope && (g('luz') > 0 || g('gas') > 0)) items.push({ k: 'subsidio', t: 'Subsidio de luz y gas', anual: null,
+      cliente: 'Con los ingresos que cargaste, tu hogar podría tener subsidio en la luz y el gas. Se pide gratis en argentina.gob.ar/subsidios.',
+      pregunta: '¿Estás inscripto en los subsidios de luz y gas (ReSEF)?',
+      nota: 'Con ' + pesos(c.ingresos) + ' de ingresos podría calificar: el tope es ' + pesos(SEF.tope) + ' para todo el hogar (' + SEF.periodo + ')' + (pareja ? '; hay que sumar los ingresos de la pareja.' : '.'),
+      pasos: ['Entrar a argentina.gob.ar/subsidios y completar el formulario (tiene carácter de declaración jurada).', 'Tener a mano el número de medidor y de cliente de las facturas, y el CUIL de cada adulto del hogar.', 'No califican los hogares con 3 o más inmuebles o 3 o más autos de menos de 5 años. Quien ya estaba en el registro anterior (RASE) no necesita volver a anotarse.'] });
+    var total = items.reduce(function (t, x) { return t + (x.anual || 0); }, 0);
+    return { items: items, total: total, pagaGanancias: paga };
+  }
+
   // ---------- Presupuesto de gastos variables (topes que propone el asesor) ----------
   // Referencia: máximo razonable de cada gasto opcional, como parte del ingreso. El súper nunca lleva tope.
   var TOPES_REF = { comidas_afuera: 0.05, delivery: 0.03, uber: 0.02, indumentaria: 0.04, peluqueria: 0.02, compras_impulsivas: 0.03,
@@ -640,12 +743,13 @@
   }
 
   window.calaDiag = {
-    INGRESOS: INGRESOS, FIJOS: FIJOS, VARIABLES: VARIABLES, DOLAR_POR_DEFECTO: DOLAR_POR_DEFECTO,
+    INGRESOS: INGRESOS, FIJOS: FIJOS, VARIABLES: VARIABLES, DOLAR_POR_DEFECTO: DOLAR_POR_DEFECTO, aPesos: aPesos,
     calcular: calcular, render: render, dolarHoy: dolarHoy, pesos: pesos, pct: pct,
     analizar: analizar, fechaTexto: fechaTexto, mesesHasta: mesesHasta, MESES: MESES,
     indiceCala: indiceCala, renderIndice: renderIndice, CBA_ADULTO: CBA_ADULTO, CBA_PERIODO: CBA_PERIODO, REF: REF,
     planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, PLAN: { MAX_MESES: MAX_MESES, TASA_ANUAL: TASA_ANUAL },
     IMP: IMP, SUSCRIPCIONES: SUSCRIPCIONES, precioSuscripcion: precioSuscripcion, suscripcionTildada: suscripcionTildada,
+    GANANCIAS: GANANCIAS, SEF: SEF, gananciasEmpleado: gananciasEmpleado, brutoDesdeNeto: brutoDesdeNeto, recuperables: recuperables,
     TOPES_REF: TOPES_REF, presupuestoSugerido: presupuestoSugerido, evaluarPresupuesto: evaluarPresupuesto
   };
 })();
