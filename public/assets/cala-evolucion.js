@@ -712,6 +712,145 @@
     if (d == null || Math.abs(d) < 1e-9) return '<span class="rm-d">igual</span>';
     return '<span class="rm-d ' + (bien ? 'up' : 'down') + '">' + (d > 0 ? '▲ ' : '▼ ') + fmt(Math.abs(d)) + '</span>';
   }
+
+
+  // ---------- Inflación personal: el IPC del INDEC pesado con lo que gasta cada uno ----------
+  // Cada gasto del diagnóstico va a su división del IPC (COICOP). Las cuotas, préstamos e impuestos no son consumo: quedan afuera.
+  var DIV_IPC = {
+    '01': { t: 'Alimentos', k: ['supermercado'] },
+    '03': { t: 'Ropa y calzado', k: ['indumentaria'] },
+    '04': { t: 'Vivienda y servicios', k: ['alquiler', 'expensas', 'luz', 'gas', 'agua'] },
+    '05': { t: 'Mantenimiento y personal del hogar', k: ['mantenimiento', 'domestico', 'ninera', 'lavanderia'] },
+    '06': { t: 'Salud', k: ['prepaga', 'psicologo', 'medicamentos'] },
+    '07': { t: 'Transporte', k: ['nafta', 'transporte_publico', 'uber', 'peajes', 'service_auto', 'cochera'] },
+    '08': { t: 'Celular e internet', k: ['internet', 'celular', 'cable', 'nube'] },
+    '09': { t: 'Recreación', k: ['gimnasio', 'deportes', 'salidas', 'viajes', 'extraescolares', 'netflix', 'hbo', 'prime', 'disney', 'appletv', 'paramount', 'spotify', 'youtube', 'diarios', 'mascota_alimento', 'veterinaria', 'otras_suscripciones'] },
+    '10': { t: 'Educación', k: ['cuota_escolar', 'gastos_escolares', 'cursos'] },
+    '11': { t: 'Comidas afuera y delivery', k: ['comidas_afuera', 'delivery', 'delivery_plus'] },
+    '12': { t: 'Otros bienes y servicios', k: ['peluqueria', 'insumos_hijos', 'seguro_auto', 'seguro_hogar', 'seguro_vida', 'chatgpt', 'claude', 'linkedin'] },
+    '0': { t: 'Otros gastos', k: ['compras_impulsivas', 'hormiga', 'regalos'] }
+  };
+  function tablaIpc(filas) { var t = {}; (filas || []).forEach(function (f) { (t[f.division] = t[f.division] || {})[String(f.periodo).slice(0, 10)] = Number(f.indice); }); return t; }
+  function pesosIpc(diag) {
+    var c = D.calcular(diag), dl = c.dolar, todo = Object.assign({}, diag.gastos_fijos || {}, diag.gastos_variables || {});
+    if (diag.vivienda_tipo === 'propia') delete todo.alquiler; // si es dueño, ese renglón es la cuota de la hipoteca: no es consumo
+    var p = {}, tot = 0;
+    Object.keys(DIV_IPC).forEach(function (cod) {
+      var v = DIV_IPC[cod].k.reduce(function (t, k) { var x = todo[k]; return t + (x && x.c !== 'USD' ? Number(x.m) || 0 : 0); }, 0);
+      if (v > 0) { p[cod] = v; tot += v; }
+    });
+    if (!tot) return null;
+    Object.keys(p).forEach(function (cod) { p[cod] = p[cod] / tot; });
+    return p;
+  }
+  // Variación de precios entre dos meses con la canasta de esta persona (y la del INDEC, para comparar)
+  function variacionPersonal(pesos, t, desde, hasta) {
+    var ok = function (cod) { return t[cod] && t[cod][desde] && t[cod][hasta]; };
+    if (!ok('0')) return null;
+    var cods = Object.keys(pesos).filter(ok), suma = cods.reduce(function (s, c) { return s + pesos[c]; }, 0);
+    if (!suma) return null;
+    var divs = cods.map(function (cod) {
+      var v = t[cod][hasta] / t[cod][desde] - 1, w = pesos[cod] / suma;
+      return { cod: cod, t: DIV_IPC[cod].t, peso: w, variacion: v, aporte: w * v };
+    }).sort(function (a, b) { return b.aporte - a.aporte; });
+    return { personal: divs.reduce(function (s, x) { return s + x.aporte; }, 0), general: t['0'][hasta] / t['0'][desde] - 1, divisiones: divs };
+  }
+  function ultimoIpc(t) { return t['0'] ? Object.keys(t['0']).sort().pop() : null; }
+  function inflacionPersonal(diag, filas) {
+    var t = tablaIpc(filas), hasta = ultimoIpc(t), pesos = diag && pesosIpc(diag);
+    if (!hasta || !pesos) return null;
+    var desde = sumarMeses(hasta, -12), r = variacionPersonal(pesos, t, desde, hasta);
+    if (!r) return null;
+    r.desde = desde; r.hasta = hasta;
+    return r;
+  }
+  // ¿El ingreso le ganó a su inflación? Compara el primer dato (diagnóstico o primer cierre) con el último cierre.
+  function ingresoVsInflacion(diag, cierres, filas) {
+    var t = tablaIpc(filas), ultimo = ultimoIpc(t), pesos = diag && pesosIpc(diag);
+    if (!ultimo || !pesos) return null;
+    var ingresoDe = function (x) { var dl = Number(x.dolar_referencia) || D.DOLAR_POR_DEFECTO; var o = Object.assign({}, x.ingresos || {}); delete o.aguinaldo;
+      return Object.keys(o).reduce(function (s, k) { return s + D.aPesos(o[k], dl); }, 0); };
+    var puntos = [];
+    if (diag.completado_at) puntos.push({ periodo: periodoDe(diag.completado_at), ing: ingresoDe(diag) });
+    (cierres || []).forEach(function (c) { puntos.push({ periodo: String(c.periodo).slice(0, 10), ing: ingresoDe(c) }); });
+    puntos = puntos.filter(function (p) { return p.ing > 0; }).sort(function (a, b) { return a.periodo < b.periodo ? -1 : 1; });
+    if (puntos.length < 2) return null;
+    var ini = puntos[0], fin = puntos[puntos.length - 1];
+    var hastaIpc = fin.periodo < ultimo ? fin.periodo : ultimo;
+    var meses = (Number(hastaIpc.slice(0, 4)) - Number(ini.periodo.slice(0, 4))) * 12 + Number(hastaIpc.slice(5, 7)) - Number(ini.periodo.slice(5, 7));
+    if (meses < 3) return null;
+    var r = variacionPersonal(pesos, t, ini.periodo, hastaIpc);
+    if (!r) return null;
+    var ingVar = fin.ing / ini.ing - 1;
+    return { desde: ini.periodo, hasta: fin.periodo, hastaIpc: hastaIpc, ingreso: ingVar, inflacion: r.personal, general: r.general, poder: (1 + ingVar) / (1 + r.personal) - 1 };
+  }
+  function pctUno(v) { return (Math.round(v * 1000) / 10).toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'; }
+  function renderInflacion(cont, diag, cierres, filas, opciones) {
+    opciones = opciones || {};
+    var inf = inflacionPersonal(diag, filas);
+    if (!inf) { cont.classList.add('hidden'); return null; }
+    var vs = ingresoVsInflacion(diag, cierres, filas), quien = opciones.asesor ? 'Su' : 'Tu', vos = opciones.asesor ? 'gasta' : 'gastás';
+    var dif = inf.personal - inf.general, top = inf.divisiones[0];
+    var por = top && top.peso >= 0.15 ? ' Lo que más pesa en ' + (opciones.asesor ? 'su' : 'tu') + ' bolsillo es ' + top.t.toLowerCase() + ' (' + Math.round(top.peso * 100) + '% de lo que ' + vos + '), que subió ' + pctUno(top.variacion) + '.' : '';
+    var max = Math.max.apply(null, inf.divisiones.map(function (x) { return x.variacion; }).concat([inf.general, 0.01]));
+    var h = '<p class="eyebrow" style="margin:0">' + quien + ' inflación personal</p>' +
+      '<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin-top:6px">' +
+      '<div><div style="font-family:Fraunces,serif;font-variation-settings:\'opsz\' 144,\'wght\' 360;font-size:clamp(34px,6vw,46px);line-height:1">' + pctUno(inf.personal) + '</div><div class="muted" style="font-size:13.5px;margin-top:4px">' + (opciones.asesor ? 'la suya' : 'la tuya') + ', en 12 meses</div></div>' +
+      '<div><div style="font-family:Fraunces,serif;font-variation-settings:\'opsz\' 144,\'wght\' 360;font-size:clamp(24px,4vw,30px);line-height:1;color:var(--muted)">' + pctUno(inf.general) + '</div><div class="muted" style="font-size:13.5px;margin-top:4px">la del INDEC</div></div></div>' +
+      '<p style="margin:14px 0 0;font-size:14.5px;max-width:64ch">' + (Math.abs(dif) < 0.01 ? 'Prácticamente igual a la oficial.' : dif > 0 ? 'Es <b>' + pctUno(dif).replace('%', ' puntos') + ' más alta</b> que la oficial.' : 'Es <b>' + pctUno(-dif).replace('%', ' puntos') + ' más baja</b> que la oficial.') + por + '</p>' +
+      '<div style="display:grid;gap:9px;margin-top:14px">' + inf.divisiones.filter(function (x) { return x.peso >= 0.03; }).slice(0, 6).map(function (x) {
+        return '<div><div style="display:flex;justify-content:space-between;gap:10px;font-size:13.5px"><span>' + ESC(x.t) + ' <span class="muted">· ' + Math.round(x.peso * 100) + '% de lo que ' + vos + '</span></span><b>' + pctUno(x.variacion) + '</b></div>' +
+          '<div style="height:7px;border-radius:100px;background:var(--bruma,#ECE7DD);margin-top:5px;overflow:hidden"><div style="height:100%;width:' + Math.max(2, Math.round(x.variacion / max * 100)) + '%;background:' + (x.variacion > inf.general ? '#C46E36' : '#119B7F') + ';border-radius:100px"></div></div></div>';
+      }).join('') + '</div>' +
+      '<p class="muted" style="font-size:12.5px;margin:10px 0 0">De ' + periodoTexto(inf.desde) + ' a ' + periodoTexto(inf.hasta) + ', con los precios del INDEC por rubro y ' + (opciones.asesor ? 'sus' : 'tus') + ' gastos del diagnóstico. En naranja, lo que subió más que la inflación oficial.</p>';
+    h += '<div style="border-top:1px solid var(--linea);margin-top:16px;padding-top:14px"><b style="font-size:15.5px">¿' + (opciones.asesor ? 'Su' : 'Tu') + ' ingreso le ganó a ' + (opciones.asesor ? 'su' : 'tu') + ' inflación?</b>';
+    if (vs) {
+      var gano = vs.poder >= 0;
+      h += '<p style="margin:6px 0 0;font-size:14.5px;max-width:64ch">Desde ' + periodoTexto(vs.desde) + ', ' + (opciones.asesor ? 'su' : 'tu') + ' ingreso ' + (vs.ingreso >= 0 ? 'subió ' : 'bajó ') + pctUno(Math.abs(vs.ingreso)) + ' y ' + (opciones.asesor ? 'su' : 'tu') + ' inflación fue ' + pctUno(vs.inflacion) + '. ' +
+        (Math.abs(vs.poder) < 0.005 ? 'Empataste: ' + (opciones.asesor ? 'mantuvo' : 'mantuviste') + ' tu poder de compra.' : gano ? '<b style="color:#0E7D66">Le ' + (opciones.asesor ? 'ganó' : 'ganaste') + ': ' + (opciones.asesor ? 'su' : 'tu') + ' poder de compra subió ' + pctUno(vs.poder) + '.</b>' : '<b style="color:#B4572A">Le ' + (opciones.asesor ? 'ganó la inflación' : 'ganó la inflación') + ': ' + (opciones.asesor ? 'su' : 'tu') + ' poder de compra bajó ' + pctUno(-vs.poder) + '.</b>' + (opciones.asesor ? ' Buen dato para que lo use al pedir un aumento.' : ' Es un buen dato para llevar a una charla de aumento.')) + '</p>' +
+        (vs.hastaIpc < vs.hasta ? '<p class="muted" style="font-size:12.5px;margin:6px 0 0">La inflación llega hasta ' + periodoTexto(vs.hastaIpc) + ', el último dato del INDEC.</p>' : '');
+    } else h += '<p class="muted" style="margin:6px 0 0;font-size:14px">' + (opciones.asesor ? 'Cuando tenga' : 'Cuando tengas') + ' al menos tres meses de cierres te mostramos si ' + (opciones.asesor ? 'su' : 'tu') + ' ingreso le gana a ' + (opciones.asesor ? 'su' : 'tu') + ' inflación.</p>';
+    h += '</div>';
+    cont.innerHTML = h; cont.classList.remove('hidden');
+    return { inflacion: inf, ingreso: vs };
+  }
+
+  // "Plata que podés recuperar": con plan, el detalle; sin plan, el total y qué es (el detalle se ve contratando).
+  function renderRecuperar(cont, diag, opciones) {
+    opciones = opciones || {};
+    var r = D.recuperables(diag);
+    if (!r.items.length) { cont.classList.add('hidden'); return null; }
+    if (!document.getElementById('rec-css')) {
+      var st = document.createElement('style'); st.id = 'rec-css';
+      st.textContent = '.rec-tot{font-family:Fraunces,serif;font-variation-settings:\'opsz\' 144,\'wght\' 360;font-size:clamp(30px,5vw,40px);line-height:1.1;margin:6px 0 2px}' +
+        '.rec-l{display:grid;gap:10px;margin-top:16px}.rec-i{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px 16px}' +
+        '.rec-i .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.rec-i .t b{font-size:15.5px}.rec-i .t span{font-weight:700;white-space:nowrap}' +
+        '.rec-i p{margin:6px 0 0;font-size:14px;line-height:1.5}.rec-i details{margin-top:8px;font-size:13.5px}.rec-i summary{cursor:pointer;font-weight:600;color:var(--tinta)}' +
+        '.rec-i ol,.rec-i ul{margin:8px 0 0;padding-left:20px;line-height:1.5}.rec-i.lock{color:var(--muted)}';
+      document.head.appendChild(st);
+    }
+    var anual = function (x) { return x.anual ? D.pesos(x.anual) + ' por año' : 'a confirmar'; };
+    var h = '<p class="eyebrow" style="margin:0">Plata que podés recuperar</p>' +
+      (r.total > 0 ? '<p class="rec-tot">Hasta ' + D.pesos(r.total) + ' <span style="font-size:16px;color:var(--muted)">por año</span></p>' : '<h2 style="margin:6px 0 2px">Encontramos plata que podrías recuperar</h2>') +
+      '<p class="muted" style="margin:0;font-size:14px;max-width:62ch">Lo calculamos con lo que ya cargaste: impuestos que te cobran de más y beneficios que quizás no pediste. Son estimaciones; en la charla lo confirmamos y te ayudamos a hacer cada trámite.</p>';
+    if (opciones.completo) {
+      h += '<div class="rec-l">' + r.items.map(function (x) {
+        return '<div class="rec-i"><div class="t"><b>' + ESC(x.t) + '</b><span>' + anual(x) + '</span></div><p>' + ESC(x.cliente) + '</p>' +
+          '<details><summary>Cómo se hace</summary>' + (x.detalle && x.detalle.length ? '<ul>' + x.detalle.map(function (y) { return '<li>' + ESC(y) + '</li>'; }).join('') + '</ul>' : '') +
+          '<ol>' + x.pasos.map(function (y) { return '<li>' + ESC(y) + '</li>'; }).join('') + '</ol></details></div>';
+      }).join('') + '</div>';
+    } else {
+      h += '<div class="rec-l">' + r.items.map(function (x) {
+        return '<div class="rec-i lock"><div class="t"><b>' + ESC(x.t) + '</b><span>' + anual(x) + '</span></div></div>';
+      }).join('') + '</div>' +
+        '<p style="margin:16px 0 0;font-size:14.5px"><b>Con un plan de Cala te mostramos el detalle y lo resolvemos juntos en la charla.</b></p>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn" href="/#planes">Ver los planes</a>' +
+        (opciones.activar ? '<a class="btn ghost" href="' + opciones.activar + '">Ya contraté: activar mi cuenta</a>' : '') + '</div>';
+    }
+    cont.innerHTML = h; cont.classList.remove('hidden');
+    return r;
+  }
+
   // Barras de gasto contra tope (las usa el resumen y la tarjeta de presupuesto de Mi Cala)
   function barrasPresupuesto(pr, asesor) {
     if (!document.getElementById('pres-css')) {
@@ -831,6 +970,6 @@
     VERSION_INDICE: VERSION_INDICE, GRUPOS_FIJOS: GRUPOS_FIJOS, GRUPOS_VARIABLES: GRUPOS_VARIABLES,
     periodoDe: periodoDe, sumarMeses: sumarMeses, mesAnterior: mesAnterior, periodoTexto: periodoTexto, periodoCorto: periodoCorto,
     precarga: precarga, aCierre: aCierre, combinar: combinar, fotoIndice: fotoIndice, serie: serie, logros: logros,
-    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, baseProyeccion: baseProyeccion, renderProyeccion: renderProyeccion, consejoDelMes: consejoDelMes, renderConsejo: renderConsejo, resumenMes: resumenMes, barrasPresupuesto: barrasPresupuesto, rachaAhorro: rachaAhorro, renderResumen: renderResumen, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
+    progresoObjetivos: progresoObjetivos, factorIPC: factorIPC, diferencias: diferencias, planObjetivos: planObjetivos, objetivosOrdenados: objetivosOrdenados, baseProyeccion: baseProyeccion, renderProyeccion: renderProyeccion, consejoDelMes: consejoDelMes, renderConsejo: renderConsejo, resumenMes: resumenMes, renderRecuperar: renderRecuperar, inflacionPersonal: inflacionPersonal, ingresoVsInflacion: ingresoVsInflacion, renderInflacion: renderInflacion, barrasPresupuesto: barrasPresupuesto, rachaAhorro: rachaAhorro, renderResumen: renderResumen, render: render, graficoLinea: graficoLinea, graficoBarras: graficoBarras
   };
 })();

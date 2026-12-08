@@ -86,8 +86,8 @@ details.todo summary{cursor:pointer;font-weight:600}
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js?v=20261129e"></script>
-<script src="/assets/cala-diagnostico.js?v=20261204d"></script>
-<script src="/assets/cala-evolucion.js?v=20261204d"></script>
+<script src="/assets/cala-diagnostico.js?v=20261208a"></script>
+<script src="/assets/cala-evolucion.js?v=20261208a"></script>
 <script>
 (async function () {
   var s = await cala.exigirSesion();
@@ -107,8 +107,10 @@ details.todo summary{cursor:pointer;font-weight:600}
     cala.sb.from('cierres').select('*').order('periodo', { ascending: true }),
     cala.sb.from('ipc').select('periodo, indice'),
     cala.sb.from('precios_suscripciones').select('*').order('orden'),
-    cala.sb.from('presupuestos').select('*')
+    cala.sb.from('presupuestos').select('*'),
+    cala.sb.from('ipc_divisiones').select('periodo, division, indice').gte('periodo', window.calaEvo.sumarMeses(window.calaEvo.periodoDe(new Date()), -36)).order('periodo')
   ]);
+  var IPC_DIV = (res[6] && res[6].data) || [];
   if (res[0].error || res[1].error || res[2].error) { $('vacio').textContent = 'No pudimos cargar los datos. Recargá la página.'; $('vista-lista').classList.remove('hidden'); return; }
   var diags = {}; (res[1].data || []).forEach(function (d) { diags[d.user_id] = d; });
   var E = window.calaEvo, ipc = res[3].data || [], CATALOGO = res[4].data || [];
@@ -239,7 +241,7 @@ details.todo summary{cursor:pointer;font-weight:600}
     h += '<div class="cols"><div class="panel"><h2>Puntos de mejora</h2>' +
       (a.mejoras.length ? '<ol style="margin:12px 0 0;padding-left:20px">' + a.mejoras.map(function (m) { return '<li style="margin-bottom:10px;font-size:14.5px">' + esc(m) + '</li>'; }).join('') + '</ol>' : '<p class="muted">No aparecen puntos de mejora claros.</p>') + '</div>' +
       '<div class="panel"><h2>Datos a revisar y preguntas</h2><p class="muted" style="font-size:13px">Lo que puede estar mal cargado o incompleto, y preguntas para la charla.</p>' +
-      (a.revisar.length ? '<ul class="clean flags" style="margin-top:8px">' + a.revisar.map(function (r) { return '<li class="on"><span class="ic">?</span>' + esc(r) + '</li>'; }).join('') + '</ul>' : '<p style="margin-top:10px">No encontramos inconsistencias.</p>') + '</div></div>';
+      (a.revisar.length ? '<ul class="clean flags" style="margin-top:8px">' + a.revisar.filter(function (r) { return r.indexOf('Plata para recuperar') !== 0; }).map(function (r) { return '<li class="on"><span class="ic">?</span>' + esc(r) + '</li>'; }).join('') + '</ul>' : '<p style="margin-top:10px">No encontramos inconsistencias.</p>') + '</div></div>';
 
     h += '<div class="cols"><div class="panel"><h2>Indicadores del mes</h2><div class="kv" style="margin-top:14px">' +
       '<span>Ingresos</span><b>' + D.pesos(c.ingresos) + '</b>' +
@@ -268,6 +270,7 @@ details.todo summary{cursor:pointer;font-weight:600}
     h += '<h2 style="margin-top:26px">Mayores gastos fijos</h2><table class="det-tabla">' +
       (a.topFijos.slice(0, 5).map(function (t) { return '<tr><td>' + esc(t.t) + '</td><td>' + D.pesos(t.v) + '</td></tr>'; }).join('') || '<tr><td class="muted">Sin datos</td><td></td></tr>') + '</table></div></div>';
 
+    if (d.estado === 'completo') h += panelRecuperar(d) + '<div class="panel hidden" id="inflacion-p"></div>';
     if (d.estado === 'completo') h += panelPresupuesto(x);
     h += '<div class="panel"><h2>Índice CALA: cómo se calculó</h2><div id="indice" style="margin-top:14px"></div></div>';
     var de = d.deudas || {};
@@ -312,11 +315,26 @@ details.todo summary{cursor:pointer;font-weight:600}
     conectarPlan(x);
     conectarSuscripciones(x);
     conectarPresupuesto(x);
+    if ($('inflacion-p')) E.renderInflacion($('inflacion-p'), d, x.cs, IPC_DIV, { asesor: true });
     D.render($('foto'), c, { sinTitulo: true });
     D.renderIndice($('indice'), a.indice);
     $('volver').addEventListener('click', function (e) { e.preventDefault(); history.pushState({}, '', '/panel/'); mostrar(); });
   }
 
+  // ---------- Plata para recuperar: qué preguntarle en la reunión ----------
+  function panelRecuperar(d) {
+    var r = D.recuperables(d);
+    if (!r.items.length) return '';
+    return '<div class="panel"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2>Plata para recuperar</h2>' +
+      (r.total > 0 ? '<span class="pill ok">Hasta ' + D.pesos(r.total) + ' por año</span>' : '') + '</div>' +
+      '<p class="muted" style="font-size:13.5px;margin-top:4px;max-width:78ch">Sale de lo que ya cargó, sin pedirle nada más. Hacele estas preguntas en la reunión; si ya lo hizo, no hay nada que recuperar. El cliente con plan ve lo mismo en Mi Cala, explicado para él.</p>' +
+      r.items.map(function (x) {
+        return '<div style="border-top:1px solid var(--linea);padding:14px 0 4px;margin-top:12px"><div style="display:flex;justify-content:space-between;gap:12px"><b>' + esc(x.t) + '</b><b>' + (x.anual ? D.pesos(x.anual) + ' por año' : 'sin monto') + '</b></div>' +
+          '<p style="margin:8px 0 0;font-size:15px">Preguntale: <b>“' + esc(x.pregunta) + '”</b></p><p class="muted" style="margin:4px 0 0;font-size:13.5px">' + esc(x.nota) + '</p>' +
+          (x.detalle && x.detalle.length ? '<ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px">' + x.detalle.map(function (y) { return '<li>' + esc(y) + '</li>'; }).join('') + '</ul>' : '') +
+          '<details style="margin-top:8px;font-size:13.5px"><summary style="cursor:pointer;font-weight:600">Cómo se hace</summary><ol style="margin:6px 0 0;padding-left:20px">' + x.pasos.map(function (y) { return '<li>' + esc(y) + '</li>'; }).join('') + '</ol></details></div>';
+      }).join('') + '</div>';
+  }
   // ---------- Presupuesto: topes para los gastos variables (los ve el cliente en Mi Cala y en su resumen) ----------
   function pct1(v) { return v == null ? '–' : (Math.round(v * 1000) / 10).toLocaleString('es-AR') + '%'; }
   function datosActuales(x) { return E.combinar(x.d, x.cs.length ? x.cs[x.cs.length - 1] : null); }

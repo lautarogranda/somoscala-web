@@ -46,9 +46,11 @@
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2>Tus cierres del mes</h2><a href="/mi-cala/cierre/" class="textlink" style="font-size:14px">Cargar o editar un cierre</a></div>
       <div id="mc-lista" style="margin-top:12px"></div>
     </div>
+    <div class="panel hidden" id="recuperar"></div>
     <div id="bloqueado"></div>
     <div class="panel solo-plan" id="consejo"></div>
     <div class="panel solo-plan hidden" id="presupuesto"></div>
+    <div class="panel solo-plan hidden" id="inflacion"></div>
     <div class="panel hidden" id="desc-hoy"></div>
     <div class="panel solo-plan" id="evolucion">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2>Tu evolución</h2><a href="/mi-cala/cierre/" class="textlink hidden" id="evo-cargar" style="font-size:14px">Cargar o editar un cierre</a></div>
@@ -113,8 +115,8 @@
 
 <script src="/assets/vendor/supabase-2.119.2.js"></script>
 <script src="/assets/cala-app.js?v=20261129e"></script>
-<script src="/assets/cala-diagnostico.js?v=20261204d"></script>
-<script src="/assets/cala-evolucion.js?v=20261204d"></script>
+<script src="/assets/cala-diagnostico.js?v=20261208a"></script>
+<script src="/assets/cala-evolucion.js?v=20261208a"></script>
 <script src="/assets/cala-descuentos.js?v=20261129d"></script>
 <script>
 (async function () {
@@ -135,7 +137,8 @@
     cala.sb.from('cierres').select('*').eq('user_id', uid).order('periodo', { ascending: true }),
     cala.sb.from('ipc').select('periodo, indice'),
     cala.acceso(),
-    cala.sb.from('presupuestos').select('topes, desde').eq('user_id', uid).maybeSingle()
+    cala.sb.from('presupuestos').select('topes, desde').eq('user_id', uid).maybeSingle(),
+    cala.sb.from('ipc_divisiones').select('periodo, division, indice').gte('periodo', window.calaEvo.sumarMeses(window.calaEvo.periodoDe(new Date()), -36)).order('periodo')
   ]);
   var perfil = res[0].data || {};
   var diag = res[1].data;
@@ -184,6 +187,8 @@
       document.getElementById('cp-btn').href = '/mi-cala/cierre/?periodo=' + anterior.slice(0, 7);
       document.getElementById('cp-btn').textContent = 'Cerrar ' + E.periodoTexto(anterior, false);
     }
+    // Plata que podés recuperar: con plan, el detalle; sin plan, el total (es la mejor razón para contratar)
+    E.renderRecuperar(document.getElementById('recuperar'), diag, { completo: acc.completo, activar: cala.linkWhatsapp('¡Hola Cala! Ya contraté un plan y quiero que activen las secciones en mi cuenta.') });
     if (!acc.completo) {
       // Sin plan: solo carga de datos. Las demás secciones aparecen bloqueadas.
       document.querySelectorAll('.solo-plan').forEach(function (x) { x.classList.add('hidden'); });
@@ -196,6 +201,7 @@
         ['Tu evolución', 'Tu Índice CALA, tu ahorro y tu fondo de emergencia, mes a mes.'],
         ['¿Cuándo llegás a tus objetivos?', 'Tus objetivos uno detrás del otro, en tres escenarios de ahorro.'],
         ['Tu Índice CALA', 'Tu salud financiera de 0 a 100, pilar por pilar.'],
+        ['Tu inflación personal', 'Cuánto subieron los precios de lo que vos comprás, y si tu ingreso le gana.'],
         ['Tu foto de hoy y tu consejo del mes', 'Cuánto te queda, cómo repartís tus gastos y un consejo elegido para vos.'],
         ['Descuentos', 'Las promos de tus bancos y billeteras, día por día, con alertas por mail.'],
         ['Economía del día', 'Las noticias que tocan tu bolsillo, explicadas en criollo.']
@@ -211,6 +217,7 @@
     }
     E.renderProyeccion(document.getElementById('proy-cont'), diag, cierres, {});
     E.renderConsejo(document.getElementById('consejo'), diag, cierres);
+    E.renderInflacion(document.getElementById('inflacion'), diag, cierres, (res[6] && res[6].data) || []);
     // Presupuesto que armó el asesor: topes para los gastos opcionales
     if (topes && Object.keys(topes).length) {
       var pc = document.getElementById('presupuesto');
