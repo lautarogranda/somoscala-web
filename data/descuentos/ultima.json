@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-08",
- "notas": "Revisión diaria 2026-12-08: 282 promos",
+ "fecha": "2026-12-10",
+ "notas": "Revisión diaria 2026-12-10: 289 promos",
  "promos": [
   {
    "rubro": "super",
@@ -65,7 +65,7 @@
    ],
    "porcentaje": 30,
    "tipo": "reintegro",
-   "tope": 15000,
+   "tope": 20000,
    "tope_periodo": "compra",
    "tope_por": null,
    "minimo": null,
@@ -73,9 +73,9 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Solo si cobrás el sueldo en ICBC. Con exclusiones (electro). Convi (7/12) y Cuida el Mango (8/12) informan tope de $ 20.000 por compra, pero una ficha de Cuida el Mango menciona también $ 15.000: se toma el menor. Convi la informa para compras online. Confirmá en la app.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/lunes"
+   "detalle": "Solo si cobrás el sueldo en ICBC. Con exclusiones (electro). Convi (7/12) y Cuida el Mango (8/12) informan tope de $ 20.000 por compra, pero una ficha de Cuida el Mango menciona también $ 15.000: se toma el menor. Convi la informa para compras online. Confirmá en la app. Cuida el Mango y Convi (10/12) informan tope de $20.000 por compra para plan sueldo.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
   },
   {
    "rubro": "super",
@@ -423,13 +423,13 @@
    "tope_periodo": null,
    "tope_por": "sin_tope",
    "minimo": null,
-   "canal": "ambos",
+   "canal": "presencial",
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Descuento en caja, en un pago y con cualquier medio. Convi (2/12) la informa los miércoles en sucursal y online. Con exclusiones. No confundir con el 25% de SuperApp Coto de diciembre (ver promo aparte).",
+   "detalle": "Descuento en caja, en un pago y con cualquier medio, en sucursal. Convi (10/12) informa 20% online (ver promo aparte); Cuida el Mango (9/12) informa 20% sin distinguir canal. Con exclusiones. No confundir con el 25% de SuperApp Coto de diciembre.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/comunidad-coto"
   },
   {
    "rubro": "super",
@@ -6087,31 +6087,6 @@
   {
    "rubro": "farmacia",
    "comercio": "Farmacity",
-   "medio": "Mercado Pago (Farma Sale)",
-   "medios": [
-    "mercadopago"
-   ],
-   "como_pagar": "Con dinero en cuenta de Mercado Pago en la tienda online",
-   "dias": [
-    3
-   ],
-   "porcentaje": 20,
-   "tipo": "descuento",
-   "tope": 20000,
-   "tope_periodo": "dia",
-   "tope_por": null,
-   "minimo": 80000,
-   "canal": "online",
-   "publico": null,
-   "desde": "2026-12-09",
-   "hasta": "2026-12-09",
-   "detalle": "Solo el miércoles 9 de diciembre (Farma Sale). Mínimo de $80.000 sobre el precio de contado.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacity"
-  },
-  {
-   "rubro": "farmacia",
-   "comercio": "Farmacity",
    "medio": "Banco Macro",
    "medios": [
     "macro",
@@ -7124,6 +7099,200 @@
    "detalle": "Lunes, hasta el 28/12. La fuente muestra compra mínima de $60.000 en el listado y $100.000 en el texto: usamos $100.000 por prudencia, confirmá en la app. Almacenes Pampas tiene una promo igual por separado.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/supermercados/galicia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Comunidad Coto",
+   "medios": [
+    "cotoapp"
+   ],
+   "como_pagar": "Registrado en Comunidad Coto, comprando online con cualquier medio",
+   "dias": [
+    3
+   ],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Solo compras online en coto.com.ar, con cualquier medio de pago; requiere registrarse en Comunidad Coto. En sucursal rige el 15% (ver promo aparte). Con exclusiones.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/comunidad-coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto y Disco",
+   "medio": "Banco Credicoop (especial fiestas)",
+   "medios": [
+    "credicoop",
+    "modo"
+   ],
+   "como_pagar": "Con tarjetas Cabal o Visa Credicoop; sumá un extra pagando con QR de MODO",
+   "dias": [
+    3,
+    4,
+    5
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-12-16",
+   "hasta": "2026-12-18",
+   "detalle": "Del miércoles 16 al viernes 18 de diciembre, con hasta 9 cuotas sin interés. Pagando con MODO: 10% extra (tope $30.000 por usuario), o 20% extra si cobrás el sueldo en Credicoop (tope $60.000). Una etiqueta de Cuida el Mango dice \"sólo el viernes 18\": confirmá el día en la app de Credicoop.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/viernes"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Tarjeta Sol (Banco del Sol)",
+   "medios": [],
+   "como_pagar": "Con tarjeta de crédito Sol",
+   "dias": [
+    4
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Solo en sucursal, con tarjeta de crédito Sol. Fuente: Convi (9/12); vigencia no informada.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/masonline"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo",
+   "medio": "Tarjeta CencoPay (socios Jumbo+)",
+   "medios": [],
+   "como_pagar": "Con tarjeta de crédito CencoPay Black o Clásica (QR o tarjeta física), siendo socio de Jumbo+, Vea Ahorro o Club Easy",
+   "dias": [
+    4
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": 5000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "detalle": "Descuento en caja los jueves de diciembre para socios de Jumbo+, Vea Ahorro o Club Easy con tarjeta de crédito CencoPay. Tope de descuento $5.000 (la fuente no informa el período).",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo"
+  },
+  {
+   "rubro": "transporte",
+   "comercio": "Colectivos, subte y tren",
+   "medio": "MODO (bancos adheridos)",
+   "medios": [
+    "modo"
+   ],
+   "como_pagar": "Pagando el pasaje con NFC o QR de MODO desde la app de tu banco",
+   "dias": [],
+   "porcentaje": 50,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Bancos: BBVA, Ciudad, Nación, Credicoop, Galicia, Hipotecario, ICBC, Santander, Supervielle, YOY y otros. Tope de $10.000 (la fuente no informa el período). Galicia, Santander y Banco Nación tienen además promos propias (ver aparte); no se acumulan.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/transporte"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmaonline",
+   "medio": "Galicia",
+   "medios": [
+    "galicia",
+    "modo"
+   ],
+   "como_pagar": "Con QR de la app Galicia o MODO, con débito, Visa, Mastercard o AmEx Galicia",
+   "dias": [
+    1,
+    2,
+    3
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 20000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": "2026-12-14",
+   "hasta": "2026-12-31",
+   "detalle": "Desde el lunes 14/12, lunes a miércoles, con hasta 6 cuotas sin interés. La fuente no informa el período del tope ni la fecha de fin.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmaonline"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmaonline",
+   "medio": "Clarín 365 (especial Navidad)",
+   "medios": [],
+   "como_pagar": "Con el cupón de Clarín 365 en farmaonline.com",
+   "dias": [],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": 12000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": "2026-12-09",
+   "hasta": "2026-12-22",
+   "detalle": "Del 9 al 22 de diciembre, acumulable con las promos del sitio. La fuente no informa el período del tope.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmaonline"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacity",
+   "medio": "Banco del Sol",
+   "medios": [],
+   "como_pagar": "Con tarjeta de débito Visa de Banco del Sol",
+   "dias": [
+    3
+   ],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Miércoles, en sucursales y online, con débito Visa de Banco del Sol. Vigencia no informada.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacity"
   }
  ]
 }
