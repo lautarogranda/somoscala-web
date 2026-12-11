@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-10",
- "notas": "Revisión diaria 2026-12-10: 289 promos",
+ "fecha": "2026-12-11",
+ "notas": "Revisión diaria 2026-12-11: 290 promos",
  "promos": [
   {
    "rubro": "super",
@@ -3648,7 +3648,7 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "La página de Semana Nación y Calcularsueldo informan 20% en ChangoMás y MásGO (Cuida el Mango: tope $12.000 por miércoles con BNA+). Convi (7/12) informa 35% con crédito BNA en sucursal: se toma el valor oficial, confirmá en BNA+.",
+   "detalle": "La página de Semana Nación y Calcularsueldo informan 20% en ChangoMás y MásGO (Cuida el Mango: tope $12.000 por miércoles con BNA+). Convi (7/12) informa 35% con crédito BNA en sucursal: se toma el valor oficial, confirmá en BNA+. Convi y Cuida el Mango (11/12) informan 35% con crédito Visa/Mastercard BNA y tope $15.000 por semana.",
    "fuente": "convi.ar",
    "fuente_url": "https://www.convi.ar/promos-bancarias/miercoles"
   },
@@ -4390,32 +4390,6 @@
    "detalle": "Tope general de $6.000 por semana; Comafi Único: $10.000 (iProfesional, 2/12). cuidaelmango la muestra para Comafi Premium y Black.",
    "fuente": "iprofesional.com",
    "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre"
-  },
-  {
-   "rubro": "nafta",
-   "comercio": "YPF, Shell, Axion y Puma",
-   "medio": "Galicia",
-   "medios": [
-    "galicia",
-    "modo"
-   ],
-   "como_pagar": "Mastercard Galicia con QR de MODO desde la App Galicia o pago sin contacto (Apple Pay, Google Pay, App Galicia)",
-   "dias": [
-    4
-   ],
-   "porcentaje": 10,
-   "tipo": "reintegro",
-   "tope": 10000,
-   "tope_periodo": "mes",
-   "tope_por": null,
-   "minimo": null,
-   "canal": "presencial",
-   "publico": null,
-   "desde": "2026-12-10",
-   "hasta": "2026-12-10",
-   "detalle": "Solo el jueves 10 de diciembre, en un pago. Éminent: 15% (tope $15.000); cuenta sueldo: 10% extra (tope adicional $5.000). Reintegro en la caja de ahorro en 10 días hábiles.",
-   "fuente": "calcularsueldo.com.ar",
-   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16784/combustible-banco-galicia-diciembre-2026.html"
   },
   {
    "rubro": "nafta",
@@ -7293,6 +7267,58 @@
    "detalle": "Miércoles, en sucursales y online, con débito Visa de Banco del Sol. Vigencia no informada.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/farmacity"
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF",
+   "medio": "Banco Hipotecario",
+   "medios": [
+    "hipotecario",
+    "modo"
+   ],
+   "como_pagar": "QR de MODO con Visa débito Hipotecario o tarjetas Búho One",
+   "dias": [
+    2
+   ],
+   "porcentaje": 15,
+   "tipo": "reintegro",
+   "tope": 8000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Martes en YPF pagando con MODO (iProfesional y Derecha Diario, diciembre 2026). Sin bases oficiales encontradas: confirmá en la app del Hipotecario.",
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre"
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "Puma",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "como_pagar": "Pagando con Mercado Pago en la estación",
+   "dias": [
+    6,
+    0
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": 5000,
+   "tope_periodo": null,
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Sábados y domingos en Puma, tope $5.000 por usuario. Solo la informa Derecha Diario (3/12): confirmá en la sección Beneficios de la app de Mercado Pago.",
+   "fuente": "derechadiario.com.ar",
+   "fuente_url": "https://derechadiario.com.ar/economia/lanzan-descuentos-en-nafta-gasoil-30-reintegros-tope-100-000-en-diciembre-2026"
   }
  ]
 }
