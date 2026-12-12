@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-11",
- "notas": "Revisión diaria 2026-12-11: 290 promos",
+ "fecha": "2026-12-12",
+ "notas": "Revisión diaria 2026-12-12: 293 promos",
  "promos": [
   {
    "rubro": "super",
@@ -868,9 +868,9 @@
   {
    "rubro": "super",
    "comercio": "Coto",
-   "medio": "Tarjetas de débito",
+   "medio": "Tarjetas de crédito",
    "medios": [],
-   "como_pagar": "Con cualquier tarjeta de débito, en un pago",
+   "como_pagar": "Con tarjeta de crédito en un pago, en sucursales",
    "dias": [
     5
    ],
@@ -884,9 +884,9 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Solo en sucursales, con exclusiones. La informó Cuida el Mango el 4/12, pero ya no figura en su página de viernes (8/12) ni en Convi: confirmá en caja antes de pagar.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/viernes"
+   "detalle": "Solo en sucursales, en un pago y con exclusiones; Convi (11/12) no informa banco ni tope. Cuida el Mango la había informado con débito: confirmá en caja antes de pagar.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/viernes"
   },
   {
    "rubro": "super",
@@ -3775,7 +3775,7 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-30",
-   "detalle": "Todos los viernes de diciembre. Tope por cliente (CUIT), se alcanza con $50.000 en cargas; no vale con saldo en cuenta, débito ni QR de otras billeteras. Reintegro en la cuenta vinculada a BNA+ dentro de 30 días. Las bases publicadas (cuidaelmango) fijan vigencia del 01/11 al 30/12/2026; iProfesional (18/11) había informado hasta el 31/01/2027. En Shell la ficha muestra además un tope de $3.000 por semana: confirmá en la app.",
+   "detalle": "Todos los viernes de diciembre. Tope por cliente (CUIT), se alcanza con $50.000 en cargas; no vale con saldo en cuenta, débito ni QR de otras billeteras. Reintegro en la cuenta vinculada a BNA+ dentro de 30 días. Las bases publicadas (cuidaelmango) fijan vigencia del 01/11 al 30/12/2026; iProfesional (18/11) había informado hasta el 31/01/2027. En Shell la ficha muestra además un tope de $3.000 por semana: confirmá en la app. Infozona (3/12) informa además 5% extra en Shell los viernes, con tope de $3.000 por mes.",
    "fuente": "calcularsueldo.com.ar",
    "fuente_url": "https://calcularsueldo.com.ar/finanzas/16782/combustible-descuentos-con-banco-nacion-en-diciembre-2026.html"
   },
@@ -7319,6 +7319,85 @@
    "detalle": "Sábados y domingos en Puma, tope $5.000 por usuario. Solo la informa Derecha Diario (3/12): confirmá en la sección Beneficios de la app de Mercado Pago.",
    "fuente": "derechadiario.com.ar",
    "fuente_url": "https://derechadiario.com.ar/economia/lanzan-descuentos-en-nafta-gasoil-30-reintegros-tope-100-000-en-diciembre-2026"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo, Disco y Vea (online)",
+   "medio": "Naranja X",
+   "medios": [
+    "naranjax"
+   ],
+   "como_pagar": "Comprá en jumbo.com.ar, disco.com.ar o vea.com.ar con tarjeta de crédito Naranja X",
+   "dias": [
+    4
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 15000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Solo compras online; el descuento se ve en el resumen dentro de los 60 días. Convi y Cuida el Mango (11/12) la informan sin fecha de fin: se toma fin de mes, confirmá en la app.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo"
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF",
+   "medio": "Prex",
+   "medios": [
+    "prex",
+    "appypf"
+   ],
+   "como_pagar": "Pagá desde la App YPF con tu tarjeta Prex",
+   "dias": [
+    1
+   ],
+   "porcentaje": 10,
+   "tipo": "reintegro",
+   "tope": 6000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": 35000,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Los lunes, en estaciones YPF adheridas, pagando con la App YPF. iProfesional y Cuida el Mango coinciden en 10% con tope de $6.000 por semana y compra mínima de $35.000.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/ypf"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacias adheridas",
+   "medio": "Credicoop (especial fiestas)",
+   "medios": [
+    "credicoop",
+    "modo"
+   ],
+   "como_pagar": "Con Cabal o Visa Credicoop; sumás un extra pagando con QR de MODO desde Banca Credicoop",
+   "dias": [
+    3,
+    4,
+    5
+   ],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2026-12-16",
+   "hasta": "2026-12-18",
+   "detalle": "Del miércoles 16 al viernes 18 de diciembre, en farmacias adheridas (Cuida el Mango no informa tope del 20%). Con MODO suma 10% extra (tope $30.000) o 20% si cobrás el sueldo en Credicoop (tope $60.000); algunas fichas dicen 'solo el viernes 18': confirmá en la app.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias/modo"
   }
  ]
 }
