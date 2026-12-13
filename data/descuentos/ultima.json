@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-12",
- "notas": "Revisión diaria 2026-12-12: 293 promos",
+ "fecha": "2026-12-13",
+ "notas": "Revisión diaria 2026-12-13: 294 promos",
  "promos": [
   {
    "rubro": "super",
@@ -436,7 +436,9 @@
    "comercio": "Coto",
    "medio": "Visa débito (NFC)",
    "medios": [
-    "visa"
+    "visa",
+    "naranjax",
+    "supervielle"
    ],
    "como_pagar": "Visa débito desde el celular por NFC (Apple Pay, Google Pay u otra billetera). No vale QR ni la tarjeta física",
    "dias": [
@@ -452,7 +454,7 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Solo en sucursales, con bancos seleccionados. Con exclusiones. Cuida el Mango (5/12) la informa los jueves. Con Cuenta DNI, Banco Provincia informa 20% en diciembre. Confirmá con tu banco. Incluye Supervielle (Visa débito de paquete, vigente hasta 31/12).",
+   "detalle": "Solo en sucursales, con bancos seleccionados. Con exclusiones. Cuida el Mango (5/12) la informa los jueves. Con Cuenta DNI, Banco Provincia informa 20% en diciembre. Confirmá con tu banco. Incluye Supervielle (Visa débito de paquete, vigente hasta 31/12). Naranja X la publica en su web para Visa débito o prepaga por NFC, del 1 al 31/12 (re-verificado 13/12).",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/coto/jueves"
   },
@@ -7398,6 +7400,33 @@
    "detalle": "Del miércoles 16 al viernes 18 de diciembre, en farmacias adheridas (Cuida el Mango no informa tope del 20%). Con MODO suma 10% extra (tope $30.000) o 20% si cobrás el sueldo en Credicoop (tope $60.000); algunas fichas dicen 'solo el viernes 18': confirmá en la app.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias/modo"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Naranja X (QR)",
+   "medios": [
+    "naranjax"
+   ],
+   "como_pagar": "QR desde la app Naranja X, en un pago",
+   "dias": [
+    5,
+    6,
+    0
+   ],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "detalle": "Viernes, sábados y domingos de diciembre en Hiperchangomás, Changomás y MásGO. Excluye carnicería, frutas y verduras, lácteos frescos, aceites, harinas, azúcar, muchas bebidas y electro; no acumulable con otras promos.",
+   "fuente": "naranjax.com",
+   "fuente_url": "https://www.naranjax.com/promociones-amba"
   }
  ]
 }
