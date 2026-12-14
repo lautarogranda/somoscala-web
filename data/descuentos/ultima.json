@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-13",
- "notas": "Revisión diaria 2026-12-13: 294 promos",
+ "fecha": "2026-12-14",
+ "notas": "Revisión diaria 2026-12-14: 293 promos",
  "promos": [
   {
    "rubro": "super",
@@ -736,32 +736,6 @@
    "detalle": "Miércoles de diciembre (1 al 31/12), en sucursales, pagando con la SuperApp de Coto con cualquier medio. No acumulable con otras promos; con exclusiones. La ficha no informa tope. Cuida el Mango la lista en su página general de Coto (6/12), no en la de miércoles.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/coto"
-  },
-  {
-   "rubro": "super",
-   "comercio": "Coto",
-   "medio": "Banco Ciudad",
-   "medios": [
-    "ciudad"
-   ],
-   "como_pagar": "Con tarjeta de débito del Banco Ciudad",
-   "dias": [
-    6,
-    0
-   ],
-   "porcentaje": 20,
-   "tipo": "descuento",
-   "tope": null,
-   "tope_periodo": null,
-   "tope_por": null,
-   "minimo": null,
-   "canal": "ambos",
-   "publico": null,
-   "desde": "2026-12-12",
-   "hasta": "2026-12-13",
-   "detalle": "Solo el sábado 12 y el domingo 13 de diciembre, en sucursales y online. No acumulable con otras promos. La ficha no informa tope.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/domingo"
   },
   {
    "rubro": "super",
