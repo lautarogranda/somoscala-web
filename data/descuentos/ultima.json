@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-14",
- "notas": "Revisión diaria 2026-12-14: 293 promos",
+ "fecha": "2026-12-15",
+ "notas": "Revisión diaria 2026-12-15: 294 promos",
  "promos": [
   {
    "rubro": "super",
@@ -479,7 +479,7 @@
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "En noviembre era 30%; en diciembre baja a 20%, sin tope. Solo pagando con NFC desde la app; no vale con dinero en cuenta (QR).",
+   "detalle": "En noviembre era 30%; en diciembre Banco Provincia la informa en 20%, sin tope. Solo pagando con NFC desde la app; no vale con dinero en cuenta (QR). Cuida el Mango (15/12) todavía la muestra en 30%: se carga el 20% oficial, confirmá en la app.",
    "fuente": "calcularsueldo.com.ar",
    "fuente_url": "https://calcularsueldo.com.ar/finanzas/16751/cuenta-dni-supermercados-diciembre-2026.html"
   },
@@ -7401,6 +7401,29 @@
    "detalle": "Viernes, sábados y domingos de diciembre en Hiperchangomás, Changomás y MásGO. Excluye carnicería, frutas y verduras, lácteos frescos, aceites, harinas, azúcar, muchas bebidas y electro; no acumulable con otras promos.",
    "fuente": "naranjax.com",
    "fuente_url": "https://www.naranjax.com/promociones-amba"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Banco Macro (crédito)",
+   "medios": [
+    "macro"
+   ],
+   "como_pagar": "Con tarjeta de crédito Visa, Mastercard o American Express de Banco Macro en las cajas",
+   "dias": [],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-12-18",
+   "hasta": "2026-12-23",
+   "detalle": "Desde el viernes 18/12 en locales de Buenos Aires y Santa Fe, con hasta 12 cuotas sin interés. Escalas: Platinum 25% y Selecta 30%. No acumulable; no vale pagando con Mercado Pago, Todo Pago ni PEI. La ficha no informa tope ni fecha de fin: el cierre el 23/12 sale del especial Navidad de Macro (18 al 23/12, Elonce 10/12). Confirmá con el banco.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto"
   }
  ]
 }
