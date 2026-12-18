@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-17",
- "notas": "Revisión diaria 2026-12-17: 294 promos",
+ "fecha": "2026-12-18",
+ "notas": "Revisión diaria 2026-12-18: 297 promos",
  "promos": [
   {
    "rubro": "super",
@@ -82,7 +82,8 @@
    "comercio": "Coto",
    "medio": "MODO (bancos adheridos)",
    "medios": [
-    "modo"
+    "modo",
+    "nacion"
    ],
    "como_pagar": "QR desde la app de tu banco o la app MODO, en un pago",
    "dias": [
@@ -555,31 +556,6 @@
    "desde": null,
    "hasta": "2026-12-31",
    "detalle": "Requiere paquete de productos ICBC. Excluye electro, neumáticos, patios de comidas y algunos vinos.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/jueves"
-  },
-  {
-   "rubro": "super",
-   "comercio": "Coto",
-   "medio": "ICBC (plan sueldo)",
-   "medios": [
-    "icbc"
-   ],
-   "como_pagar": "Tarjetas de crédito o débito ICBC",
-   "dias": [
-    4
-   ],
-   "porcentaje": 25,
-   "tipo": "reintegro",
-   "tope": null,
-   "tope_periodo": null,
-   "tope_por": null,
-   "minimo": null,
-   "canal": "presencial",
-   "publico": null,
-   "desde": "2026-12-03",
-   "hasta": "2026-12-17",
-   "detalle": "Solo los jueves 3 y 17 de diciembre, si cobrás el sueldo en ICBC. No acumulable con otras promos. La ficha no informa tope. No figura en la página de jueves de Cuida el Mango del 6/12: confirmá en la app.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/coto/jueves"
   },
@@ -1179,7 +1155,8 @@
    "comercio": "Josimar",
    "medio": "MODO (bancos adheridos)",
    "medios": [
-    "modo"
+    "modo",
+    "nacion"
    ],
    "como_pagar": "Desde la app MODO o la app de tu banco adherido",
    "dias": [
@@ -1256,7 +1233,8 @@
    "comercio": "Nini Mayorista",
    "medio": "MODO (bancos adheridos)",
    "medios": [
-    "modo"
+    "modo",
+    "nacion"
    ],
    "como_pagar": "Pagá con QR MODO desde la app de tu banco",
    "dias": [
@@ -1911,7 +1889,8 @@
    "comercio": "Día",
    "medio": "MODO (bancos adheridos)",
    "medios": [
-    "modo"
+    "modo",
+    "nacion"
    ],
    "como_pagar": "Con QR de MODO o desde la app de tu banco, con débito o crédito",
    "dias": [
@@ -2609,7 +2588,8 @@
    "comercio": "ChangoMás",
    "medio": "MODO (bancos adheridos)",
    "medios": [
-    "modo"
+    "modo",
+    "nacion"
    ],
    "como_pagar": "QR, botón de pago o MODO Contactless (NFC, solo Android) desde MODO o la app de tu banco",
    "dias": [
@@ -2966,7 +2946,8 @@
    "comercio": "Vea",
    "medio": "MODO (bancos adheridos)",
    "medios": [
-    "modo"
+    "modo",
+    "nacion"
    ],
    "como_pagar": "Con QR MODO o la app de tu banco (ej. Santander), débito o crédito adherido en 1 cuota",
    "dias": [
@@ -2991,7 +2972,8 @@
    "comercio": "Disco",
    "medio": "MODO (bancos adheridos)",
    "medios": [
-    "modo"
+    "modo",
+    "nacion"
    ],
    "como_pagar": "Con QR MODO o la app de tu banco (Santander, Galicia), débito o crédito adherido en 1 cuota",
    "dias": [
@@ -3710,7 +3692,8 @@
    "comercio": "ChangoMás",
    "medio": "MODO (bancos adheridos)",
    "medios": [
-    "modo"
+    "modo",
+    "nacion"
    ],
    "como_pagar": "QR MODO desde BNA+, la app de tu banco o MODO",
    "dias": [
@@ -4909,15 +4892,15 @@
    "tipo": "descuento",
    "tope": null,
    "tope_periodo": null,
-   "tope_por": null,
+   "tope_por": "sin_tope",
    "minimo": null,
    "canal": "presencial",
    "publico": null,
    "desde": "2026-12-19",
    "hasta": "2026-12-23",
-   "detalle": "Especial Navidad del 19 al 23 de diciembre con tarjetas de crédito del Provincia (no con saldo de Cuenta DNI). Quienes cobran el sueldo en el Provincia tienen 35%. Rubros: farmacias y perfumerías, jugueterías, librerías, bazares, ópticas, indumentaria, deportes y bicicleterías. Solo comercios adheridos. Las fuentes no informan tope.",
-   "fuente": "infozona.com.ar",
-   "fuente_url": "https://www.infozona.com.ar/?p=411311"
+   "detalle": "Especial Navidad del 19 al 23 de diciembre con tarjetas de crédito Visa y Mastercard del Provincia (no con saldo de Cuenta DNI). Quienes cobran el sueldo en el Provincia tienen 35%. Sin tope de reintegro y hasta 6 cuotas sin interés. Rubros: farmacias, perfumerías, ópticas, jugueterías, librerías, bazar, indumentaria, deportes y bicicleterías, en comercios adheridos de la provincia.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/17000/promo-banco-provincia-navidad-2026.html"
   },
   {
    "rubro": "farmacia",
@@ -7424,6 +7407,108 @@
    "detalle": "Desde el viernes 18/12 en locales de Buenos Aires y Santa Fe, con hasta 12 cuotas sin interés. Escalas: Platinum 25% y Selecta 30%. No acumulable; no vale pagando con Mercado Pago, Todo Pago ni PEI. La ficha no informa tope ni fecha de fin: el cierre el 23/12 sale del especial Navidad de Macro (18 al 23/12, Elonce 10/12). Confirmá con el banco.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/coto/jueves"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto, Jumbo, Disco, Vea y ChangoMás",
+   "medio": "Banco Hipotecario (especial fiestas)",
+   "medios": [
+    "hipotecario"
+   ],
+   "como_pagar": "Con tarjeta Visa de débito o crédito del Hipotecario",
+   "dias": [
+    3
+   ],
+   "porcentaje": 30,
+   "tipo": "reintegro",
+   "tope": 25000,
+   "tope_periodo": null,
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2026-12-23",
+   "hasta": "2026-12-30",
+   "detalle": "Solo los miércoles 23 y 30 de diciembre. Tope $25.000 por cliente (la fuente no aclara si es por día o por toda la promo).",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://cuidaelmango.com/promociones/jumbo"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día (online)",
+   "medio": "Naranja X (Plan Z)",
+   "medios": [
+    "naranjax"
+   ],
+   "como_pagar": "Comprá en diaonline y pagá con tarjeta de crédito Naranja X en Plan Z",
+   "dias": [
+    1
+   ],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": 15000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-28",
+   "detalle": "Lunes 21 y 28 de diciembre, solo en la tienda online de Día, para titulares y adicionales de la tarjeta Naranja X en Plan Z. La fuente no informa el período del tope.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://cuidaelmango.com/promociones/dia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Supervielle (Mastercard crédito)",
+   "medios": [
+    "supervielle",
+    "modo"
+   ],
+   "como_pagar": "QR desde la app Supervielle o MODO con Mastercard de crédito Supervielle",
+   "dias": [
+    5,
+    6
+   ],
+   "porcentaje": 10,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2026-12-31",
+   "detalle": "Para clientes con paquete de productos de Supervielle. La fuente no informa el período del tope.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://cuidaelmango.com/promociones/dia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Naranja X (Plan Z)",
+   "medios": [
+    "naranjax"
+   ],
+   "como_pagar": "Con tarjeta de crédito Naranja X en Plan Z",
+   "dias": [
+    3
+   ],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": 15000,
+   "tope_periodo": "dia",
+   "tope_por": null,
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": "2026-12-23",
+   "hasta": "2026-12-30",
+   "detalle": "Solo los miércoles 23 y 30 de diciembre, pagando en Plan Z (no vale con Visa ni Mastercard de Naranja X).",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://cuidaelmango.com/promociones/changomas"
   }
  ]
 }
