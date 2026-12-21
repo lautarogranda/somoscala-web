@@ -134,6 +134,7 @@ details.fijos .cuerpo{padding:10px 18px 14px}
     <div>Ahorro sobre ingresos<b id="r-tasa">–</b></div>
     <div id="r-ix">Índice CALA estimado<b id="r-indice">–</b></div>
   </div>
+  <div id="revisar" class="hidden" role="alert" style="background:#FFF7EE;border:1px solid #f1b98a;border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:14.5px"></div>
   <button type="submit" form="form" class="btn" id="guardar">Guardar cierre</button>
 </div></div>
 
@@ -211,12 +212,35 @@ details.fijos .cuerpo{padding:10px 18px 14px}
     });
     setM('f_suscripciones_ars', Math.round(ars)); setM('f_suscripciones_usd', Math.round(usd * 100) / 100);
   }
+  var base = null, confirmado = false; // con qué comparamos para avisar de números raros antes de guardar
+  // Antes de guardar: si algo cambió muchísimo contra lo que le precargamos, le preguntamos (un cero de más es lo más común)
+  function rarezas(f) {
+    if (!base) return [];
+    var dl = f.dolar_referencia || D.DOLAR_POR_DEFECTO, out = [];
+    var p = function (v) { return (Number(v && v.ars) || 0) + (Number(v && v.usd) || 0) * dl; };
+    var ref = base.nombre;
+    E.GRUPOS_FIJOS.forEach(function (g) { chequear(g.t, p(base.fijos[g.k]), p(f.fijos[g.k])); });
+    E.GRUPOS_VARIABLES.forEach(function (g) { chequear(g.t, p(base.variables[g.k]), p(f.variables[g.k])); });
+    function chequear(t, a, b) {
+      if (b >= 300000 && b - a >= 300000 && (a === 0 ? b >= 1000000 : b / a >= 3)) out.push('<b>' + t + '</b>: ' + D.pesos(b) + (a ? ' (en ' + ref + ' fueron ' + D.pesos(a) + ')' : '') + '.');
+    }
+    var ingA = p(base.ingresos), ingB = p(f.ingresos);
+    if (ingA > 0 && ingB > 0 && (ingB / ingA >= 3 || ingB / ingA <= 0.34)) out.push('<b>Ingresos</b>: ' + D.pesos(ingB) + ' (en ' + ref + ' fueron ' + D.pesos(ingA) + ').');
+    var usdA = Number(base.ahorro_usd) || 0, usdB = Number(f.ahorro_usd) || 0;
+    if (usdA >= 500 && usdB < usdA * 0.5) out.push('<b>Ahorros en dólares</b>: US$ ' + usdB.toLocaleString('es-AR') + ' (antes tenías US$ ' + usdA.toLocaleString('es-AR') + '). Si los invertiste, siguen contando como ahorro.');
+    var arsA = Number(base.ahorro_ars) || 0, arsB = Number(f.ahorro_ars) || 0;
+    if (arsA >= 1000000 && arsB < arsA * 0.3) out.push('<b>Ahorros en pesos</b>: ' + D.pesos(arsB) + ' (antes tenías ' + D.pesos(arsA) + ').');
+    return out;
+  }
   function cargar() {
     var existente = cerrados[periodo];
     var previo = null;
     cierres.forEach(function (c) { if (c.periodo < periodo) previo = c; });
     var fuente = existente || previo || diag;
     var pre = E.precarga(fuente);
+    var pb = E.precarga(previo || diag);
+    base = Object.assign({ nombre: previo ? E.periodoTexto(previo.periodo, false) : 'tu diagnóstico' }, pb);
+    confirmado = false; $('revisar').classList.add('hidden'); $('revisar').innerHTML = '';
     setM('ing_ars', pre.ingresos.ars); setM('ing_usd', pre.ingresos.usd);
     E.GRUPOS_FIJOS.forEach(function (g) { setM('f_' + g.k + '_ars', pre.fijos[g.k].ars); setM('f_' + g.k + '_usd', pre.fijos[g.k].usd); });
     E.GRUPOS_VARIABLES.forEach(function (g) { setM('v_' + g.k + '_ars', pre.variables[g.k].ars); setM('v_' + g.k + '_usd', pre.variables[g.k].usd); });
@@ -260,7 +284,10 @@ details.fijos .cuerpo{padding:10px 18px 14px}
     var ix = D.indiceCala(d);
     $('r-indice').textContent = ix.total === null ? '–' : ix.total + '/100';
   }
-  document.querySelectorAll('input[data-monto]').forEach(function (inp) { inp.addEventListener('monto', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(actualizar); }); });
+  document.querySelectorAll('input[data-monto]').forEach(function (inp) { inp.addEventListener('monto', function () {
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(actualizar);
+    if (confirmado) { confirmado = false; $('revisar').classList.add('hidden'); $('guardar').textContent = 'Guardar cierre de ' + E.periodoTexto(periodo, false); }
+  }); });
   $('periodo').addEventListener('change', function () { periodo = $('periodo').value; cala.ocultar(msg); cargar(); history.replaceState({}, '', '?periodo=' + periodo.slice(0, 7)); });
 
   // ---------- Guardar ----------
@@ -272,6 +299,16 @@ details.fijos .cuerpo{padding:10px 18px 14px}
     if (!f.ingresos.ars && !f.ingresos.usd) faltan.push('tus ingresos del mes');
     if (!f.tarjeta) faltan.push('cómo pagaste la tarjeta');
     if (faltan.length) { cala.mostrar(msg, 'error', 'Nos falta ' + faltan.join(' y ') + '.'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    var raros = rarezas(f);
+    if (raros.length && !confirmado) {
+      $('revisar').innerHTML = '<b style="display:block;margin-bottom:6px">Antes de guardar, revisá estos números:</b><ul style="margin:0;padding-left:18px;line-height:1.55">' +
+        raros.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><p style="margin:8px 0 0">Si están bien, tocá de nuevo el botón para guardar.</p>';
+      $('revisar').classList.remove('hidden');
+      confirmado = true;
+      $('guardar').textContent = 'Están bien, guardar';
+      $('revisar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     var cierre = E.aCierre(f);
     var aportes = {};
     objetivos.forEach(function (o) { var v = getM('ap_' + o.i); if (v) aportes[String(o.i)] = { m: v, c: o.moneda === 'USD' ? 'USD' : 'ARS' }; });

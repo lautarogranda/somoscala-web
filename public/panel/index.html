@@ -234,6 +234,7 @@ details.todo summary{cursor:pointer;font-weight:600}
         (debeCierre(x) ? '<span class="pill">No cargó el cierre de ' + E.periodoTexto(ANTERIOR, false) + '</span>' : '') + '</div>' +
         (x.cs.length ? '<div id="evo" style="margin-top:10px"></div>' : '<p class="muted" style="margin-top:6px">Todavía no cargó ningún cierre mensual. Lo de abajo es su diagnóstico inicial.</p>') + '</div>';
     }
+    if (d.estado === 'completo') h += panelDivergencia(x);
     if (d.estado === 'completo') h += '<div class="panel"><h2>¿Cuándo llega a sus objetivos?</h2><div id="proy" style="margin-top:6px"></div></div>';
     h += '<div class="panel"><div class="eyebrow">Conclusión del diagnóstico inicial</div>' +
       (ix.total !== null ? '<p style="margin:6px 0 4px"><span class="chip" style="font-size:15px"><i style="background:' + ix.banda.color + '"></i>Índice CALA ' + ix.total + '/100 · ' + esc(ix.banda.nombre) + '</span></p>' : '') +
@@ -319,6 +320,36 @@ details.todo summary{cursor:pointer;font-weight:600}
     D.render($('foto'), c, { sinTitulo: true });
     D.renderIndice($('indice'), a.indice);
     $('volver').addEventListener('click', function (e) { e.preventDefault(); history.pushState({}, '', '/panel/'); mostrar(); });
+  }
+
+  // ---------- El último cierre no coincide con el diagnóstico: qué cambió, para preguntarlo ----------
+  function panelDivergencia(x) {
+    if (!x.cs.length) return '';
+    var d = x.d, ult = x.cs[x.cs.length - 1];
+    var ixD = D.indiceCala(d).total, ixU = D.indiceCala(E.combinar(d, ult)).total;
+    var cD = D.calcular(d), cU = D.calcular(E.combinar(d, ult));
+    var pD = E.precarga(d), pU = E.precarga(ult), dlD = cD.dolar, dlU = cU.dolar;
+    var pesos = function (v, dl) { return (Number(v && v.ars) || 0) + (Number(v && v.usd) || 0) * dl; };
+    var filas = [];
+    E.GRUPOS_FIJOS.concat(E.GRUPOS_VARIABLES).forEach(function (g) {
+      var fu = pD.fijos[g.k] ? 'fijos' : 'variables';
+      var a = pesos(pD[fu][g.k], dlD), b = pesos(pU[fu][g.k], dlU);
+      if (Math.abs(b - a) >= 300000 && (a === 0 || Math.abs(b - a) / a >= 0.5)) filas.push({ t: g.t, a: a, b: b });
+    });
+    filas.sort(function (p, q) { return Math.abs(q.b - q.a) - Math.abs(p.b - p.a); });
+    var avD = cD.ahorros, avU = cU.ahorros;
+    var cambioAhorros = Math.abs(avU - avD) >= 1000000 && (avD === 0 || Math.abs(avU - avD) / avD >= 0.3);
+    var gran = ixD != null && ixU != null && Math.abs(ixU - ixD) >= 15;
+    if (!gran && !filas.length && !cambioAhorros) return '';
+    var mes = E.periodoTexto(ult.periodo, false);
+    var li = [];
+    if (gran) li.push('Índice CALA: <b>' + ixD + '</b> en el diagnóstico → <b>' + ixU + '</b> en ' + mes + '.');
+    li.push('Le queda por mes: ' + D.pesos(cD.ahorro) + ' (' + D.pct(cD.tasa) + ') → ' + D.pesos(cU.ahorro) + ' (' + D.pct(Math.max(cU.tasa, -9.99)) + ').');
+    if (cambioAhorros) li.push('Ahorros totales: ' + D.pesos(avD) + ' → ' + D.pesos(avU) + (Number(d.ahorro_usd) > 0 && !(Number(ult.ahorro_usd) > 0) ? ' (los dólares del diagnóstico, US$ ' + Number(d.ahorro_usd).toLocaleString('es-AR') + ', quedaron en cero: ¿los usó, los invirtió o no los cargó?)' : '') + '.');
+    filas.slice(0, 5).forEach(function (f) { li.push(esc(f.t) + ': ' + D.pesos(f.a) + ' → ' + D.pesos(f.b) + (f.a > 0 && f.b / f.a >= 4 ? ' <span class="muted">(¿un cero de más?)</span>' : '') + '.'); });
+    return '<div class="panel" style="border-color:#f1b98a;background:#FFF7EE"><h2>El cierre de ' + esc(mes) + ' no coincide con el diagnóstico</h2>' +
+      '<p class="muted" style="font-size:13.5px;margin-top:4px;max-width:78ch">La conclusión de abajo usa el diagnóstico; la evolución y los objetivos usan el último cierre. Antes de la charla, confirmá cuál es el número real:</p>' +
+      '<ul style="margin:10px 0 0;padding-left:20px;font-size:14.5px;line-height:1.6">' + li.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
   }
 
   // ---------- Plata para recuperar: qué preguntarle en la reunión ----------

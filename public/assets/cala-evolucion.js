@@ -539,7 +539,8 @@
           // Cuánto haría falta por mes para llegar a tiempo (búsqueda simple sobre el ahorro mensual)
           var bajo = plan.mensual, alto = plan.mensual * 4 + g.meta, n = 0;
           while (n++ < 30) { var mid = (bajo + alto) / 2, pr = planObjetivos(objs, { ahorroMensual: mid * base.dolar, ahorros: base.ahorros, dolar: base.dolar }, 1).hitos[k]; if (pr && pr.mes <= g.plazo) alto = mid; else bajo = mid; }
-          txt += ' Para llegar a tiempo ' + V('necesitás', 'necesita') + ' ahorrar unos ' + usd(alto) + ' por mes.';
+          var prA = planObjetivos(objs, { ahorroMensual: alto * base.dolar, ahorros: base.ahorros, dolar: base.dolar }, 1).hitos[k];
+          if (prA && prA.mes <= g.plazo) txt += ' Para llegar a tiempo ' + V('necesitás', 'necesita') + ' ahorrar unos ' + usd(alto) + ' por mes.';
         }
         return li + '<div class="pr-o-txt">' + txt + '</div></li>';
       }).join('') + '</ol>' : '';
@@ -650,15 +651,22 @@
         r.objetivos.push(item);
       });
       // Cuánto haría falta ahorrar por mes (en dólares) para llegar a tiempo a todos los que tienen fecha
-      var conFecha = p.metas.some(function (m) { return m.plazo != null; });
+      // Solo los objetivos con fecha dentro del horizonte de la simulación (10 años): uno a 2053 no se puede
+      // simular y antes hacía que la búsqueda no encontrara nunca un monto y devolviera un número absurdo.
+      var cortos = objs.filter(function (o) { var pz = D.mesesHasta ? D.mesesHasta(o.fecha) : null; return pz == null || pz <= MAX_MESES; });
+      var conFecha = cortos.length && planObjetivos(cortos, baseHoy, 1).metas.some(function (m) { return m.plazo != null; });
+      var alto = null;
       if (conFecha) {
         var ok = function (mensualUSD) {
-          var pl = planObjetivos(objs, { ahorroMensual: mensualUSD * dl, ahorros: baseHoy.ahorros, dolar: dl }, 1);
+          var pl = planObjetivos(cortos, { ahorroMensual: mensualUSD * dl, ahorros: baseHoy.ahorros, dolar: dl }, 1);
           return pl.metas.every(function (m, k) { var h = pl.hitos[k]; return h && (m.plazo == null || h.mes <= m.plazo); });
         };
-        var bajo = 0, alto = 1, n = 0;
-        while (!ok(alto) && n++ < 40) alto *= 2;
+        var bajo = 0, n = 0; alto = 1;
+        while (!ok(alto) && n++ < 30) alto *= 2;
         if (ok(alto)) { n = 0; while (n++ < 30) { var mid = (bajo + alto) / 2; if (ok(mid)) alto = mid; else bajo = mid; } }
+        else alto = null; // no hay monto razonable que alcance: mejor no mostrar nada que un número sin sentido
+      }
+      if (alto != null) {
         var necesita = Math.ceil(alto * dl / 1000) * 1000, tiene = Math.max(0, u.ahorro);
         r.plan = { necesita: necesita, tiene: tiene, ok: tiene >= necesita,
           txt: tiene >= necesita
