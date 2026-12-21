@@ -477,6 +477,7 @@
     objetivos.forEach(function (o) {
       if (o.meses !== null && o.meses <= 0) revisar.push('El objetivo "' + o.que + '" tiene una fecha que ya pasó.');
       if (!o.monto) revisar.push('El objetivo "' + o.que + '" no tiene monto.');
+      else if (/por mes|mensual|x mes|al mes/i.test(o.que || '')) revisar.push('El objetivo "' + o.que + '" parece un ahorro por mes, no un monto total (cargó ' + (o.moneda === 'USD' ? 'US$ ' : '$ ') + Number(o.monto).toLocaleString('es-AR') + '). Preguntarle cuánto quiere juntar en total.');
     });
 
     // --- Puntos de mejora ---
@@ -489,7 +490,7 @@
     var opc = ranking(OPCIONALES.reduce(function (o, k) { if (V[k]) o[k] = V[k]; return o; }, {}), VARIABLES, dl);
     var opcTotal = opc.reduce(function (t, x) { return t + x.v; }, 0);
     // La variable de ajuste más grande suele estar en ropa, compras impulsivas, delivery y comidas afuera: se arma un presupuesto para eso.
-    var NUCLEO = ['indumentaria', 'compras_impulsivas', 'delivery', 'comidas_afuera'];
+    var NUCLEO = ['hormiga', 'indumentaria', 'compras_impulsivas', 'delivery', 'comidas_afuera'];
     var nucleo = ranking(NUCLEO.reduce(function (o, k) { if (V[k]) o[k] = V[k]; return o; }, {}), VARIABLES, dl);
     var nucleoTotal = nucleo.reduce(function (t, x) { return t + x.v; }, 0);
     var hayNucleo = c.ingresos > 0 && nucleoTotal / c.ingresos >= 0.05;
@@ -560,7 +561,8 @@
     var conclusion = [];
     if (idx.total !== null) conclusion.push('Índice CALA ' + idx.total + '/100 (' + idx.banda.nombre.toLowerCase() + ').');
     if (c.tasa !== null) conclusion.push(c.ahorro >= 0 ? 'Le queda el ' + pct(c.tasa) + ' de sus ingresos (' + pesos(c.ahorro) + ' por mes).' : 'Gasta ' + pesos(-c.ahorro) + ' por mes más de lo que gana.');
-    if (fuerte && debil && fuerte !== debil) conclusion.push('Su punto más fuerte es ' + fuerte.nombre.toLowerCase() + ' (' + fuerte.puntos + ') y el más débil, ' + debil.nombre.toLowerCase() + ' (' + debil.puntos + ').');
+    var suyo = function (t) { return t.toLowerCase().replace(/\btus\b/g, 'sus').replace(/\btu\b/g, 'su'); };
+    if (fuerte && debil && fuerte !== debil) conclusion.push('Su punto más fuerte es ' + suyo(fuerte.nombre) + ' (' + fuerte.puntos + ') y el más débil, ' + suyo(debil.nombre) + ' (' + debil.puntos + ').');
     if (mejoras.length) conclusion.push('Primer tema para la charla: ' + mejoras[0].charAt(0).toLowerCase() + mejoras[0].slice(1));
     if (revisar.length) conclusion.push('Antes de la charla, revisar ' + revisar.length + (revisar.length === 1 ? ' dato que puede estar incompleto.' : ' datos que pueden estar incompletos.'));
 
