@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-21",
-  "notas": "Revisión diaria 2026-12-21: 299 promos",
+  "notas": "Revisión diaria 2026-12-21: 303 promos",
   "promos": [
     {
       "rubro": "super",
@@ -5433,7 +5433,7 @@
       "publico": null,
       "desde": null,
       "hasta": "2026-12-30",
-      "detalle": "Miércoles 2, 9, 16, 23 y 30 de diciembre, sin tope, solo clientes con paquete y Visa Santander (crédito, débito o recargable). Hasta 6 cuotas sin interés; no acumulable. Suscriptos a Sorpresa: 15% en Farmaplus.",
+      "detalle": "Miércoles 2, 9, 16, 23 y 30 de diciembre, sin tope, solo clientes con paquete y Visa Santander (crédito, débito o recargable). Hasta 6 cuotas sin interés; no acumulable. Suscriptos a Sorpresa: 15% en Farmaplus. En Farmaplus no vale el miércoles 23/12.",
       "fuente": "farmaonline.com",
       "fuente_url": "https://www.farmaonline.com/promociones-bancarias"
     },
@@ -7557,6 +7557,104 @@
       "detalle": "Martes y jueves. La fuente no informa tope, mínimo ni vigencia: confirmá en la app de tu banco antes de comprar.",
       "fuente": "cuidaelmango.com",
       "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias"
+    },
+    {
+      "rubro": "farmacia",
+      "comercio": "Farmaplus",
+      "medio": "Banco Comafi",
+      "medios": [
+        "comafi"
+      ],
+      "como_pagar": "Con tarjetas Comafi",
+      "dias": [
+        5,
+        6,
+        0
+      ],
+      "porcentaje": 20,
+      "tipo": "reintegro",
+      "tope": null,
+      "tope_periodo": null,
+      "tope_por": null,
+      "minimo": null,
+      "canal": null,
+      "publico": null,
+      "desde": null,
+      "hasta": "2026-12-31",
+      "detalle": "Viernes, sábados y domingos, con hasta 3 cuotas. La fuente no informa tope, canal ni si se descuenta en el momento: confirmá con el banco antes de pagar.",
+      "fuente": "cuidaelmango.com",
+      "fuente_url": "https://www.cuidaelmango.com/promociones/farmaplus"
+    },
+    {
+      "rubro": "farmacia",
+      "comercio": "Farmaplus (tienda online)",
+      "medio": "Ualá",
+      "medios": [
+        "uala"
+      ],
+      "como_pagar": "Generá el cupón en la app Ualá y usalo en farmaplus.com.ar",
+      "dias": [],
+      "porcentaje": 10,
+      "tipo": "descuento",
+      "tope": null,
+      "tope_periodo": null,
+      "tope_por": null,
+      "minimo": null,
+      "canal": "online",
+      "publico": null,
+      "desde": null,
+      "hasta": "2026-12-31",
+      "detalle": "Todos los días, sin límite de compra y acumulable con los descuentos del sitio.",
+      "fuente": "cuidaelmango.com",
+      "fuente_url": "https://www.cuidaelmango.com/promociones/farmaplus"
+    },
+    {
+      "rubro": "farmacia",
+      "comercio": "Openfarma",
+      "medio": "Mercado Pago",
+      "medios": [
+        "mercadopago"
+      ],
+      "como_pagar": "Pagando con Mercado Pago",
+      "dias": [
+        3
+      ],
+      "porcentaje": 10,
+      "tipo": "reintegro",
+      "tope": 8000,
+      "tope_periodo": "promo",
+      "tope_por": "persona",
+      "minimo": 80000,
+      "canal": null,
+      "publico": null,
+      "desde": null,
+      "hasta": "2026-12-31",
+      "detalle": "Miércoles, un solo uso por usuario. La fuente no aclara si vale en sucursal, online o en ambos.",
+      "fuente": "openfarma.com.ar",
+      "fuente_url": "https://www.openfarma.com.ar/promociones-bancarias"
+    },
+    {
+      "rubro": "farmacia",
+      "comercio": "Farmaonline",
+      "medio": "MODO (bancos adheridos)",
+      "medios": [
+        "modo"
+      ],
+      "como_pagar": "Con MODO desde la app de tu banco",
+      "dias": [],
+      "porcentaje": 10,
+      "tipo": "reintegro",
+      "tope": 10000,
+      "tope_periodo": "promo",
+      "tope_por": "banco",
+      "minimo": 80000,
+      "canal": "online",
+      "publico": null,
+      "desde": "2026-12-09",
+      "hasta": "2026-12-22",
+      "detalle": "Especial del 9 al 22/12, en 18 bancos y billeteras adheridos. Solo para titulares de cuenta en el banco que emite la tarjeta.",
+      "fuente": "farmaonline.com",
+      "fuente_url": "https://www.farmaonline.com/promociones-bancarias"
     }
   ]
 }
