@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-12-21",
-  "notas": "Revisión diaria 2026-12-21: 303 promos",
+  "fecha": "2026-12-22",
+  "notas": "Revisión diaria 2026-12-22: 304 promos",
   "promos": [
     {
       "rubro": "super",
@@ -7352,31 +7352,6 @@
       "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo"
     },
     {
-      "rubro": "farmacia",
-      "comercio": "Farmacity",
-      "medio": "Mercado Pago",
-      "medios": [
-        "mercadopago"
-      ],
-      "como_pagar": "Con dinero en cuenta de Mercado Pago, en sucursal",
-      "dias": [
-        1
-      ],
-      "porcentaje": 20,
-      "tipo": "descuento",
-      "tope": 20000,
-      "tope_periodo": "compra",
-      "tope_por": null,
-      "minimo": 80000,
-      "canal": "presencial",
-      "publico": null,
-      "desde": "2026-12-21",
-      "hasta": "2026-12-21",
-      "detalle": "Solo el lunes 21/12, en sucursales, con compra mínima de $80.000 pagando con dinero en cuenta. Tope de $20.000.",
-      "fuente": "cuidaelmango.com",
-      "fuente_url": "https://www.cuidaelmango.com/promociones/farmacity"
-    },
-    {
       "rubro": "super",
       "comercio": "ChangoMás",
       "medio": "Cuenta DNI",
@@ -7482,28 +7457,29 @@
     },
     {
       "rubro": "super",
-      "comercio": "El Puente y Cordiez",
+      "comercio": "Cordiez",
       "medio": "Banco Ciudad",
       "medios": [
-        "ciudad"
+        "ciudad",
+        "modo"
       ],
-      "como_pagar": "Con medios de pago del Banco Ciudad (la fuente no aclara cuál: confirmá en la app)",
+      "como_pagar": "QR de MODO desde la App Ciudad con tarjeta de crédito Visa o Mastercard del Ciudad",
       "dias": [
         1
       ],
       "porcentaje": 20,
-      "tipo": "reintegro",
-      "tope": 20000,
+      "tipo": "descuento",
+      "tope": 10000,
       "tope_periodo": "mes",
       "tope_por": null,
       "minimo": null,
-      "canal": null,
+      "canal": "ambos",
       "publico": null,
-      "desde": "2026-12-21",
-      "hasta": "2026-12-21",
-      "detalle": "Informada para el lunes 21/12 dentro de las promos de Navidad del banco. La fuente no aclara si es reintegro o descuento en caja ni si sigue otros lunes: confirmá en la App Ciudad.",
-      "fuente": "ambito.com",
-      "fuente_url": "https://www.ambito.com/economia/compras-navidad-ahorro-todas-las-promociones-bancarias-descuentos-y-reintegros-n6356039"
+      "desde": null,
+      "hasta": "2026-12-31",
+      "detalle": "Lunes, exclusivo pagando con QR MODO desde la App Ciudad. Convi (21/12) informa tope de $10.000 por mes y vigencia hasta el 31/12/2026; Ámbito había informado $20.000 para El Puente y Cordiez: se toma el tope más prudente, confirmá en la app.",
+      "fuente": "convi.ar",
+      "fuente_url": "https://www.convi.ar/promos-bancarias/lunes"
     },
     {
       "rubro": "farmacia",
@@ -7655,6 +7631,56 @@
       "detalle": "Especial del 9 al 22/12, en 18 bancos y billeteras adheridos. Solo para titulares de cuenta en el banco que emite la tarjeta.",
       "fuente": "farmaonline.com",
       "fuente_url": "https://www.farmaonline.com/promociones-bancarias"
+    },
+    {
+      "rubro": "super",
+      "comercio": "Carrefour (online)",
+      "medio": "Mercado Pago",
+      "medios": [
+        "mercadopago"
+      ],
+      "como_pagar": "Comprando online en carrefour.com.ar y pagando con Mercado Pago",
+      "dias": [
+        1
+      ],
+      "porcentaje": 20,
+      "tipo": "reintegro",
+      "tope": 15000,
+      "tope_periodo": "compra",
+      "tope_por": null,
+      "minimo": null,
+      "canal": "online",
+      "publico": null,
+      "desde": null,
+      "hasta": "2026-12-31",
+      "detalle": "Lunes, solo compras online. Dato de agregador (Convi, actualizado el 21/12); no figura en la guía de Calcular Sueldo de diciembre: confirmá en la app de Mercado Pago antes de comprar. No aplica a todos los productos.",
+      "fuente": "convi.ar",
+      "fuente_url": "https://www.convi.ar/promos-bancarias/lunes"
+    },
+    {
+      "rubro": "super",
+      "comercio": "The Food Market",
+      "medio": "MODO (bancos adheridos)",
+      "medios": [
+        "modo"
+      ],
+      "como_pagar": "Pagando con QR de MODO desde la app de tu banco o MODO",
+      "dias": [
+        5
+      ],
+      "porcentaje": 35,
+      "tipo": "descuento",
+      "tope": null,
+      "tope_periodo": null,
+      "tope_por": null,
+      "minimo": null,
+      "canal": null,
+      "publico": null,
+      "desde": null,
+      "hasta": "2026-12-31",
+      "detalle": "Viernes. Dato de agregador (Cuida el Mango, revisado el 18/12) con la letra chica cortada: tope y bancos adheridos no informados, confirmá en la app MODO.",
+      "fuente": "cuidaelmango.com",
+      "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
     }
   ]
 }
