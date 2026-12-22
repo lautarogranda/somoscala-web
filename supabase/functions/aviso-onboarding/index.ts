@@ -9,13 +9,13 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import "./shim.ts";
 // Mismo archivo que usa la web, fijado a un commit para que no cambie solo:
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@38954087a9fe2708b49a248de2a7d68534bfbb7a/public/assets/cala-diagnostico.js";
-import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@38954087a9fe2708b49a248de2a7d68534bfbb7a/public/assets/cala-evolucion.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@d2b480d6aed9ee8c42e271dcb365979412c7bf5a/public/assets/cala-diagnostico.js";
+import "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@d2b480d6aed9ee8c42e271dcb365979412c7bf5a/public/assets/cala-evolucion.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import * as PDFLib from "npm:pdf-lib@1.17.1";
 import fontkit from "npm:@pdf-lib/fontkit@1.1.1";
 // El informe se importa del repo por commit (así se despliega sin pegar el archivo entero):
-import { generarInforme } from "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@a37c369570b27e0fb7bdee407a466490ee7f9b66/supabase/functions/aviso-onboarding/informe.js";
+import { generarInforme } from "https://cdn.jsdelivr.net/gh/lautarogranda/somoscala-web@d2b480d6aed9ee8c42e271dcb365979412c7bf5a/supabase/functions/aviso-onboarding/informe.js";
 
 const ENVIAR_AL_USUARIO = true; // mail al usuario con su Índice CALA (aprobado por Cala el 27/11/2026)
 const WEB = "https://somoscala.lat";
