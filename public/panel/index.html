@@ -281,8 +281,15 @@ details.todo summary{cursor:pointer;font-weight:600}
       var extra = [];
       if (o.monto) extra.push((o.moneda === 'USD' ? 'US$ ' : '$ ') + cala.formatear(o.monto));
       if (o.fechaTexto) extra.push('para ' + o.fechaTexto);
-      var viab = o.porMes ? '<div style="font-size:13.5px;margin-top:4px">Necesita ahorrar <b>' + D.pesos(o.porMes) + '/mes</b> durante ' + o.meses + ' meses. ' +
-        (o.alcanza ? '<span style="color:var(--ok)">Hoy le alcanza con su capacidad de ahorro.</span>' : '<span style="color:var(--error)">Hoy no le alcanza con su capacidad de ahorro.</span>') + '</div>' : '';
+      // Cuándo lo cumple con el plan en secuencia (el mismo del informe, Mi Cala y el pilar del Índice)
+      var pl = a.plan && a.plan.plan, km = pl ? pl.metas.map(function (m) { return m.o; }).indexOf(o.ref) : -1, hi = km >= 0 ? pl.hitos[km] : null, mm = km >= 0 ? pl.metas[km] : null;
+      var viab = '';
+      if (mm && mm.plazo != null && mm.plazo > 0) {
+        var f0 = new Date(); f0.setDate(1); f0.setMonth(f0.getMonth() + (hi ? hi.mes : 0));
+        viab = '<div style="font-size:13.5px;margin-top:4px">' + (!hi ? '<span style="color:var(--error)">Con lo que ahorra hoy no llega en 10 años.</span>'
+          : hi.mes <= mm.plazo ? '<span style="color:var(--ok)">Con lo que ahorra hoy llega a tiempo (' + D.MESES[f0.getMonth()] + ' ' + f0.getFullYear() + ').</span>'
+          : '<span style="color:var(--error)">Con lo que ahorra hoy llega en ' + D.MESES[f0.getMonth()] + ' ' + f0.getFullYear() + ', ' + (hi.mes - mm.plazo) + (hi.mes - mm.plazo === 1 ? ' mes' : ' meses') + ' tarde.</span>') + '</div>';
+      }
       return '<li><b>' + esc(o.que) + '</b><div class="muted" style="font-size:13.5px">' + esc(extra.join(' · ')) + '</div>' + viab + '</li>';
     }).join('') + '</ul>';
     h += '</div><div class="panel"><h2>Deudas</h2><div class="kv" style="margin-top:14px">' +

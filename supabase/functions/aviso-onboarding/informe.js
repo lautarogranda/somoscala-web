@@ -157,7 +157,8 @@ export async function generarInforme({ PDFLib, fontkit, fuentes, D, p, d, a, fec
   const tarjetas = [
     ['INGRESOS', D.pesos(c.ingresos), 'por mes'],
     ['GASTOS', D.pesos(c.gastos), c.ingresos ? pctDe(c.gastos, c.ingresos) + ' de sus ingresos' : ''],
-    [c.ahorro >= 0 ? 'LE QUEDA POR MES' : 'DÉFICIT POR MES', D.pesos(Math.abs(c.ahorro)), c.tasa === null ? '' : c.ahorro >= 0 ? D.pct(c.tasa) + ' de sus ingresos' : 'gasta más de lo que gana'],
+    !(c.gastos > 0) ? ['LE QUEDA POR MES', '–', 'faltan cargar los gastos']
+      : [c.ahorro >= 0 ? 'LE QUEDA POR MES' : 'DÉFICIT POR MES', D.pesos(Math.abs(c.ahorro)), c.tasa === null ? '' : c.ahorro >= 0 ? D.pct(c.tasa) + ' de sus ingresos' : 'gasta más de lo que gana'],
     ['FONDO DE EMERGENCIA', meses(c.mesesCubiertos), 'cubiertos · meta ' + a.mesesMeta + ' meses'],
   ];
   const tw = (AN - 3 * 10) / 4, th = 56;
@@ -190,7 +191,7 @@ export async function generarInforme({ PDFLib, fontkit, fuentes, D, p, d, a, fec
     }
     y -= bh + 6;
     const ref = c.ingresos / base;
-    barra('Recomendado', [[c.ingresos * 0.5, C.fijos], [c.ingresos * 0.3, C.variables], [c.ingresos * 0.2, C.ahorro]], y);
+    barra('Referencia', [[c.ingresos * 0.5, C.fijos], [c.ingresos * 0.3, C.variables], [c.ingresos * 0.2, C.ahorro]], y);
     y -= bh + 12;
     // leyenda con valores (texto en tinta; el color lo lleva la muestra)
     const ley = [['Gastos fijos', c.fijos / c.ingresos, '50%', C.fijos], ['Gastos variables', c.variables / c.ingresos, '30%', C.variables], ['Ahorro', c.tasa, '20%', C.ahorro]];
@@ -199,7 +200,7 @@ export async function generarInforme({ PDFLib, fontkit, fuentes, D, p, d, a, fec
       const lx = bx + i * lw;
       rrect(lx, y - 1, 9, 9, 2, col);
       txt(n, lx + 14, y - 8.5, F.sansM, 8.5, C.tinta);
-      txt('hoy ' + D.pct(v) + '  ·  recomendado ' + rec, lx + 14, y - 20, F.sans, 7.8, C.suave);
+      txt('hoy ' + D.pct(v) + '  ·  ' + (i === 2 ? 'mínimo ' : 'tope ') + rec, lx + 14, y - 20, F.sans, 7.8, C.suave);
     });
     y -= 30;
     void ref;
@@ -358,7 +359,7 @@ export async function generarInforme({ PDFLib, fontkit, fuentes, D, p, d, a, fec
         y -= 20; page.drawLine({ start: { x: M, y }, end: { x: M + AN, y }, thickness: 0.4, color: C.bruma });
       });
       y -= 6;
-      if (plan) parrafo('Plan en secuencia: los objetivos se cumplen en orden de fecha y cada uno usa su plata antes del siguiente. Supone que ahorra lo que le queda por mes (' + D.pesos(Math.max(0, c.ahorro)) + ', unos US$ ' + Math.round(Math.max(0, plan.mensual)).toLocaleString('es-AR') + ') y que lo ahorrado rinde 4% anual en dólares mientras espera. Es el mismo cálculo que ve en Mi Cala.', { size: 8.5, color: C.muted });
+      if (plan) parrafo('Plan en secuencia: los objetivos se cumplen en orden de fecha y cada uno usa su plata antes del siguiente. Supone que ahorra lo que le queda por mes (' + D.pesos(Math.max(0, c.ahorro)) + ', unos US$ ' + Math.round(Math.max(0, plan.mensual)).toLocaleString('es-AR') + ') y que lo ahorrado rinde ' + (D.PLAN.TASA_ANUAL * 100).toLocaleString('es-AR') + '% anual en dólares mientras espera (como un plazo fijo en dólares). Es el mismo cálculo que ve en Mi Cala y el que usa el pilar de objetivos del Índice.', { size: 8.5, color: C.muted });
     }
   }
 
