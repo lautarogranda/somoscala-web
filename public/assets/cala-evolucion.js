@@ -3,7 +3,7 @@
    Necesita cala-diagnostico.js cargado antes. */
 (function () {
   var D = window.calaDiag;
-  var VERSION_INDICE = 1;
+  var VERSION_INDICE = 2; // 2: el pilar de objetivos usa el plan en secuencia con lo ya ahorrado (dic 2026)
 
   // ---------- Grupos del cierre (versión corta del diagnóstico) ----------
   function slug(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); }
@@ -113,7 +113,7 @@
     var cs = (cierres || []).slice().sort(function (a, b) { return a.periodo < b.periodo ? -1 : 1; });
     function punto(etq, periodo, fuente, cierre) {
       var d = combinar(diag, cierre), c = D.calcular(d);
-      var ix = cierre && cierre.indice && cierre.indice.total != null ? cierre.indice : fotoIndice(diag, cierre);
+      var ix = cierre && cierre.indice && cierre.indice.total != null && cierre.indice.v === VERSION_INDICE ? cierre.indice : fotoIndice(diag, cierre);
       var dl = c.dolar, ars = Number(d.ahorro_ars) || 0, usd = Number(d.ahorro_usd) || 0;
       return {
         etiqueta: etq, periodo: periodo, fuente: fuente, cierre: cierre || null,
@@ -389,7 +389,7 @@
   // ---------- Proyección: ¿cuándo llega a cada objetivo? ----------
   // Plan en secuencia: los objetivos se ordenan por fecha y se cumplen uno detrás del otro. Cada uno se "paga"
   // en su fecha (o apenas junta la plata, si llega tarde) y ese gasto baja el ahorro con el que arranca el siguiente.
-  // Mientras la plata espera, suponemos que rinde 4% anual en dólares. Todo se calcula en dólares al tipo de cambio
+  // Mientras la plata espera, suponemos que rinde 1,5% anual en dólares (ver TASA_ANUAL en cala-diagnostico.js). Todo se calcula en dólares al tipo de cambio
   // de hoy (los objetivos en pesos se convierten). Escenarios: realista (lo cargado), optimista (+10%), pesimista (-10%).
   var ESCENARIOS = [
     { k: 'realista', t: 'Escenario realista', f: 1, c: '#2C66B5' },
@@ -495,7 +495,7 @@
       (multi ? 'Los objetivos se cumplen en orden de fecha: cada uno usa su plata en ' + V('tu', 'su') + ' fecha (o cuando la junta, si no llega) y lo que queda sigue para el siguiente. ' : '') +
       'Suponemos que ' + V('destinás', 'destina') + ' a ' + (multi ? 'tus objetivos' : 'este objetivo').replace('tus', V('tus', 'sus')) + ' todo lo que ' + V('tenés', 'tiene') + ' ahorrado y lo que ' + V('te', 'le') + ' queda por mes' +
       (base.fuente === 'cierre' ? ' (según el cierre de ' + periodoTexto(base.periodo, false) + ')' : ' (según el diagnóstico)') +
-      ', y que esa plata, mientras espera, rinde un 4% anual en dólares. Calculado en dólares a US$ 1 = $ ' + Math.round(base.dolar).toLocaleString('es-AR') + '. Es una referencia para planificar, no una recomendación de inversión.</p>';
+      ', y que esa plata, mientras espera, rinde un ' + (D.PLAN.TASA_ANUAL * 100).toLocaleString('es-AR') + '% anual en dólares (como un plazo fijo en dólares). Calculado en dólares a US$ 1 = $ ' + Math.round(base.dolar).toLocaleString('es-AR') + '. Es una referencia para planificar, no una recomendación de inversión.</p>';
     var AW = Math.max(320, Math.min(640, cont.clientWidth || (window.innerWidth ? window.innerWidth - 90 : 640)));
     var selE = cont.querySelector('#' + idEsc);
     var plata = function (o, v) { return (o.moneda === 'USD' ? 'US$ ' : '$ ') + Math.round(v).toLocaleString('es-AR'); };
@@ -536,11 +536,9 @@
           }
         }
         if (g.plazo != null && g.plazo > 0 && hi.mes > g.plazo) {
-          // Cuánto haría falta por mes para llegar a tiempo (búsqueda simple sobre el ahorro mensual)
-          var bajo = plan.mensual, alto = plan.mensual * 4 + g.meta, n = 0;
-          while (n++ < 30) { var mid = (bajo + alto) / 2, pr = planObjetivos(objs, { ahorroMensual: mid * base.dolar, ahorros: base.ahorros, dolar: base.dolar }, 1).hitos[k]; if (pr && pr.mes <= g.plazo) alto = mid; else bajo = mid; }
-          var prA = planObjetivos(objs, { ahorroMensual: alto * base.dolar, ahorros: base.ahorros, dolar: base.dolar }, 1).hitos[k];
-          if (prA && prA.mes <= g.plazo) txt += ' Para llegar a tiempo ' + V('necesitás', 'necesita') + ' ahorrar unos ' + usd(alto) + ' por mes.';
+          // Cuánto haría falta para llegar a tiempo a este objetivo y a los anteriores (los que se cumplen antes)
+          var nk = D.ahorroNecesario(objs.slice(0, k + 1), base.ahorros, base.dolar);
+          if (nk) txt += ' Para llegar a tiempo ' + V('necesitás', 'necesita') + ' ahorrar unos ' + usd(nk / base.dolar) + ' por mes.';
         }
         return li + '<div class="pr-o-txt">' + txt + '</div></li>';
       }).join('') + '</ol>' : '';
@@ -650,24 +648,14 @@
         }
         r.objetivos.push(item);
       });
-      // Cuánto haría falta ahorrar por mes (en dólares) para llegar a tiempo a todos los que tienen fecha
-      // Solo los objetivos con fecha dentro del horizonte de la simulación (10 años): uno a 2053 no se puede
-      // simular y antes hacía que la búsqueda no encontrara nunca un monto y devolviera un número absurdo.
-      var cortos = objs.filter(function (o) { var pz = D.mesesHasta ? D.mesesHasta(o.fecha) : null; return pz == null || pz <= MAX_MESES; });
-      var conFecha = cortos.length && planObjetivos(cortos, baseHoy, 1).metas.some(function (m) { return m.plazo != null; });
-      var alto = null;
-      if (conFecha) {
-        var ok = function (mensualUSD) {
-          var pl = planObjetivos(cortos, { ahorroMensual: mensualUSD * dl, ahorros: baseHoy.ahorros, dolar: dl }, 1);
-          return pl.metas.every(function (m, k) { var h = pl.hitos[k]; return h && (m.plazo == null || h.mes <= m.plazo); });
-        };
-        var bajo = 0, n = 0; alto = 1;
-        while (!ok(alto) && n++ < 30) alto *= 2;
-        if (ok(alto)) { n = 0; while (n++ < 30) { var mid = (bajo + alto) / 2; if (ok(mid)) alto = mid; else bajo = mid; } }
-        else alto = null; // no hay monto razonable que alcance: mejor no mostrar nada que un número sin sentido
-      }
+      // Cuánto haría falta ahorrar por mes para llegar a tiempo a todos los que tienen fecha: el mismo cálculo
+      // que el pilar de objetivos del Índice (cala-diagnostico.js, ahorroNecesario).
+      var nec = D.ahorroNecesario(objs, baseHoy.ahorros, dl);
+      var alto = nec === null ? null : nec / dl;
       if (alto != null) {
         var necesita = Math.ceil(alto * dl / 1000) * 1000, tiene = Math.max(0, u.ahorro);
+        if (necesita === 0) r.plan = { necesita: 0, tiene: tiene, ok: true, txt: 'Con lo que ya tenés ahorrado llegás a tiempo a tus objetivos.' };
+        else
         r.plan = { necesita: necesita, tiene: tiene, ok: tiene >= necesita,
           txt: tiene >= necesita
             ? 'Para llegar a tiempo a tus objetivos necesitás ahorrar ' + D.pesos(necesita) + ' por mes. Este mes te quedaron ' + D.pesos(tiene) + ': vas en plan.'
