@@ -1,32 +1,7 @@
 {
-  "fecha": "2026-12-22",
-  "notas": "Revisión diaria 2026-12-22: 304 promos",
+  "fecha": "2026-12-23",
+  "notas": "Revisión diaria 2026-12-23: 302 promos",
   "promos": [
-    {
-      "rubro": "super",
-      "comercio": "Coto",
-      "medio": "Banco Ciudad",
-      "medios": [
-        "ciudad"
-      ],
-      "como_pagar": "QR de MODO desde la App Ciudad con crédito Ciudad, u online con crédito Visa, Mastercard o Cabal Ciudad",
-      "dias": [
-        1
-      ],
-      "porcentaje": 25,
-      "tipo": "reintegro",
-      "tope": 30000,
-      "tope_periodo": "semana",
-      "tope_por": null,
-      "minimo": null,
-      "canal": "ambos",
-      "publico": null,
-      "desde": null,
-      "hasta": "2026-12-31",
-      "detalle": "En un pago, solo productos sin oferta y con exclusiones. Cuida el Mango (7/12) informa tope de $ 30.000 por semana; Convi (7/12) lo informa por compra: se toma el semanal, más prudente. Confirmá en la app.",
-      "fuente": "cuidaelmango.com",
-      "fuente_url": "https://www.cuidaelmango.com/promociones/coto/lunes"
-    },
     {
       "rubro": "super",
       "comercio": "Coto",
@@ -7028,27 +7003,6 @@
     },
     {
       "rubro": "farmacia",
-      "comercio": "Farmaonline",
-      "medio": "Clarín 365 (especial Navidad)",
-      "medios": [],
-      "como_pagar": "Con el cupón de Clarín 365 en farmaonline.com",
-      "dias": [],
-      "porcentaje": 15,
-      "tipo": "descuento",
-      "tope": 12000,
-      "tope_periodo": null,
-      "tope_por": null,
-      "minimo": null,
-      "canal": "online",
-      "publico": null,
-      "desde": "2026-12-09",
-      "hasta": "2026-12-22",
-      "detalle": "Del 9 al 22 de diciembre, acumulable con las promos del sitio. La fuente no informa el período del tope.",
-      "fuente": "cuidaelmango.com",
-      "fuente_url": "https://www.cuidaelmango.com/promociones/farmaonline"
-    },
-    {
-      "rubro": "farmacia",
       "comercio": "Farmacity",
       "medio": "Banco del Sol",
       "medios": [],
@@ -7610,29 +7564,6 @@
       "fuente_url": "https://www.openfarma.com.ar/promociones-bancarias"
     },
     {
-      "rubro": "farmacia",
-      "comercio": "Farmaonline",
-      "medio": "MODO (bancos adheridos)",
-      "medios": [
-        "modo"
-      ],
-      "como_pagar": "Con MODO desde la app de tu banco",
-      "dias": [],
-      "porcentaje": 10,
-      "tipo": "reintegro",
-      "tope": 10000,
-      "tope_periodo": "promo",
-      "tope_por": "banco",
-      "minimo": 80000,
-      "canal": "online",
-      "publico": null,
-      "desde": "2026-12-09",
-      "hasta": "2026-12-22",
-      "detalle": "Especial del 9 al 22/12, en 18 bancos y billeteras adheridos. Solo para titulares de cuenta en el banco que emite la tarjeta.",
-      "fuente": "farmaonline.com",
-      "fuente_url": "https://www.farmaonline.com/promociones-bancarias"
-    },
-    {
       "rubro": "super",
       "comercio": "Carrefour (online)",
       "medio": "Mercado Pago",
@@ -7681,6 +7612,29 @@
       "detalle": "Viernes. Dato de agregador (Cuida el Mango, revisado el 18/12) con la letra chica cortada: tope y bancos adheridos no informados, confirmá en la app MODO.",
       "fuente": "cuidaelmango.com",
       "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
+    },
+    {
+      "rubro": "farmacia",
+      "comercio": "Farmalife y perfumerías adheridas (Juleriaque, Parfumerie, Beauty 24)",
+      "medio": "Naranja X (especial Navidad)",
+      "medios": [
+        "naranjax"
+      ],
+      "como_pagar": "Con tarjeta de crédito Naranja X",
+      "dias": [],
+      "porcentaje": 30,
+      "tipo": "descuento",
+      "tope": 30000,
+      "tope_periodo": "compra",
+      "tope_por": null,
+      "minimo": null,
+      "canal": null,
+      "publico": null,
+      "desde": "2026-12-18",
+      "hasta": "2026-12-25",
+      "detalle": "Especial Navidad del 18 al 25/12, con hasta 12 cuotas sin interés. Perfil lo informa como 'hasta 30%': el porcentaje puede ser menor según el comercio; confirmá en la app de Naranja X.",
+      "fuente": "perfil.com",
+      "fuente_url": "https://perfil.com/economia/navidad-2026-descuentos-de-hasta-el-40-y-18-cuotas-sin-interes-todas-las-promociones-banco-por-banco-aDDht4t3YRTv"
     }
   ]
 }
