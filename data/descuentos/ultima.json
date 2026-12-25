@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-24",
- "notas": "Revisión diaria 2026-12-24: 301 promos",
+ "fecha": "2026-12-25",
+ "notas": "Revisión diaria 2026-12-25: 299 promos",
  "promos": [
   {
    "rubro": "super",
@@ -5819,29 +5819,6 @@
   },
   {
    "rubro": "farmacia",
-   "comercio": "Farmacias adheridas",
-   "medio": "Galicia (especial Navidad)",
-   "medios": [
-    "galicia"
-   ],
-   "como_pagar": "Con Galicia Débito, Visa o Mastercard, hasta 6 cuotas sin interés",
-   "dias": [],
-   "porcentaje": 20,
-   "tipo": "descuento",
-   "tope": 20000,
-   "tope_periodo": "promo",
-   "tope_por": null,
-   "minimo": null,
-   "canal": "presencial",
-   "publico": null,
-   "desde": "2026-12-19",
-   "hasta": "2026-12-24",
-   "detalle": "Del 19 al 24/12. Clientes Éminent: 25% con tope de $40.000 en toda la promo. Solo farmacias adheridas (la mayoría del listado son del interior, p. ej. Farmacia Roma, del Águila, Colón, Palkin): confirmá que tu farmacia esté adherida.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias/galicia"
-  },
-  {
-   "rubro": "farmacia",
    "comercio": "Farmacias en la Tienda Supervielle de Mercado Libre",
    "medio": "Supervielle (débito)",
    "medios": [
@@ -6919,7 +6896,7 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Bancos: BBVA, Ciudad, Nación, Credicoop, Galicia, Hipotecario, ICBC, Santander, Supervielle, YOY y otros. Tope de $10.000 (la fuente no informa el período). Galicia, Santander y Banco Nación tienen además promos propias (ver aparte); no se acumulan.",
+   "detalle": "Bancos: BBVA, Ciudad, Nación, Credicoop, Galicia, Hipotecario, ICBC, Santander, Supervielle, YOY y otros. Tope de $10.000 (la fuente no informa el período). Galicia, Santander y Banco Nación tienen además promos propias (ver aparte); no se acumulan. iProfesional (3/12) la informa solo para colectivos del interior y para usuarios invitados, con tope de $10.000 por mes: confirmá en la app antes de usarla en el AMBA.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/transporte"
   },
@@ -7335,30 +7312,6 @@
    "detalle": "Lunes, exclusivo pagando con QR MODO desde la App Ciudad. Convi (21/12) informa tope de $10.000 por mes y vigencia hasta el 31/12/2026; Ámbito había informado $20.000 para El Puente y Cordiez: se toma el tope más prudente, confirmá en la app.",
    "fuente": "convi.ar",
    "fuente_url": "https://www.convi.ar/promos-bancarias/lunes"
-  },
-  {
-   "rubro": "farmacia",
-   "comercio": "Simplicity",
-   "medio": "Banco Nación (especial Navidad)",
-   "medios": [
-    "nacion",
-    "modo"
-   ],
-   "como_pagar": "Con MODO y tarjeta de crédito Visa o Mastercard del Nación",
-   "dias": [],
-   "porcentaje": 30,
-   "tipo": "descuento",
-   "tope": 35000,
-   "tope_periodo": "compra",
-   "tope_por": null,
-   "minimo": null,
-   "canal": "ambos",
-   "publico": null,
-   "desde": "2026-12-18",
-   "hasta": "2026-12-24",
-   "detalle": "Especial Navidad del 18 al 24/12, con hasta 12 cuotas. Tope de $35.000 por transacción. Simplicity es la cadena de perfumería y cuidado personal de Farmacity.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias"
   },
   {
    "rubro": "farmacia",
