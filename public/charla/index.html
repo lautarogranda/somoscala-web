@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coordiná tu charla gratuita · Cala</title>
-<meta name="description" content="Elegí el día y el momento que te queda cómodo y coordinamos por WhatsApp. La primera charla con Cala es gratuita y sin compromiso.">
+<meta name="description" content="Elegí el horario que te queda cómodo y reservá tu charla de 30 minutos. La primera charla con Cala es gratuita y sin compromiso.">
 <link rel="canonical" href="https://somoscala.lat/charla/">
 <meta property="og:title" content="Coordiná tu charla gratuita con Cala">
-<meta property="og:description" content="Elegí día y momento, y seguimos por WhatsApp. Gratuita y sin compromiso.">
+<meta property="og:description" content="Elegí un horario y reservá. Gratuita y sin compromiso.">
 <link rel="stylesheet" href="/assets/cala.css">
 <style>
 .auth{padding-top:28px}
@@ -27,7 +27,10 @@ legend{font-size:13px;font-weight:600;margin-bottom:9px;padding:0}
 .chip input:focus-visible+span{box-shadow:0 0 0 3px rgba(181,139,115,.45)}
 .nota{font-size:13px;color:#6b665a;text-align:center;margin-top:12px}
 .directo{text-align:center;margin-top:18px;font-size:14.5px}
-.agenda{width:100%;height:640px;border:0;border-radius:12px;background:#fff}
+.agenda{display:block;width:100%;height:680px;border:0;background:#fff}
+.con-agenda{padding-left:0;padding-right:0;overflow:hidden;max-width:720px}
+.con-agenda>h1,.con-agenda>.intro{padding:0 28px}
+.con-agenda .intro{margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -35,7 +38,7 @@ legend{font-size:13px;font-weight:600;margin-bottom:9px;padding:0}
   <div class="auth-top"><a href="/" class="brand">cala<span class="dot">.</span></a></div>
   <div class="card">
     <h1>Hablemos de tu plata, con calma.</h1>
-    <p class="intro">La primera charla es gratuita y sin compromiso. No hace falta que prepares nada.</p>
+    <p class="intro">La primera charla es gratuita y sin compromiso. Son 30 minutos por videollamada: elegí el horario que te quede cómodo.</p>
 
     <div id="agenda" class="hidden"></div>
 
@@ -45,7 +48,7 @@ legend{font-size:13px;font-weight:600;margin-bottom:9px;padding:0}
       <button type="submit" class="btn block">Coordinar por WhatsApp</button>
       <p class="nota">Se abre WhatsApp con el mensaje listo. Lo enviás y te confirmamos la hora.</p>
     </form>
-    <p class="directo hidden" id="directo-box"><a class="textlink" id="directo" href="https://wa.me/5491171722509">Prefiero escribirles por WhatsApp</a></p>
+    <p class="directo hidden" id="directo-box"><a class="textlink" id="directo" href="https://wa.me/5491171722509">¿Ningún horario te sirve? Escribinos por WhatsApp</a></p>
     <noscript><p class="directo"><a class="textlink" href="https://wa.me/5491171722509">Escribinos por WhatsApp</a></p></noscript>
   </div>
   <div class="auth-foot"><p class="muted">Te atienden Camil y Lautaro, economistas.</p></div>
@@ -55,7 +58,7 @@ legend{font-size:13px;font-weight:600;margin-bottom:9px;padding:0}
   // Link de la agenda de turnos de Google Calendar (https://calendar.google.com/calendar/appointments/...).
   // Vacío: la persona elige día y momento, y la hora se confirma por WhatsApp.
   // Con link: se muestran los horarios libres reales del calendario de Lautaro.
-  var AGENDA = '';
+  var AGENDA = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3BWMtmtXvauaPk89DzWvoumdx_vMcNhbTw_nyvEZsx_q5O-DwGCcJyGt5pBfmdDXevnjNjwCn2';
   var WHATSAPP = '5491171722509';
 
   var origen = new URLSearchParams(location.search).get('de') === 'ig' ? ' Los conocí por Instagram.' : '';
@@ -66,9 +69,9 @@ legend{font-size:13px;font-weight:600;margin-bottom:9px;padding:0}
 
   if (AGENDA) {
     var f = document.createElement('iframe');
-    f.className = 'agenda'; f.title = 'Horarios disponibles'; f.src = AGENDA + (AGENDA.indexOf('?') < 0 ? '?gv=true' : '&gv=true');
+    f.className = 'agenda'; f.title = 'Horarios disponibles'; f.src = AGENDA + '?gv=true&hl=es';
     var caja = document.getElementById('agenda');
-    caja.appendChild(f); caja.classList.remove('hidden');
+    document.querySelector('.card').classList.add('con-agenda'); caja.appendChild(f); caja.classList.remove('hidden');
     document.getElementById('form').classList.add('hidden');
     document.getElementById('directo-box').classList.remove('hidden');
     return;

@@ -8,7 +8,6 @@ Cloudflare (Worker `misty-brook-7109`) publica automáticamente cada cambio que 
 
 Objetivo: que la persona llegue a una llamada con la menor cantidad de pasos posible, sin crear cuenta.
 
-- `/charla/`: elige día y momento, y se abre WhatsApp con el mensaje armado. No guarda datos.
-- `/ig`: link corto para la biografía de Instagram. Lleva a `/charla/?de=ig` y el mensaje dice "Los conocí por Instagram" (así se mide qué trae la red).
+- `/charla/`: muestra los horarios libres del calendario de Lautaro (agenda de turnos de Google, constante `AGENDA`) y la persona reserva ahí mismo. Si `AGENDA` queda vacía, vuelve el modo de respaldo: elige día y momento y se abre WhatsApp.
+- `/ig`: link corto para la biografía de Instagram. Lleva a `/charla/?de=ig` y, si la persona escribe por WhatsApp, el mensaje dice "Los conocí por Instagram". Las reservas hechas en la agenda no llevan esa marca.
 - En la portada, los botones de "charla gratuita" van a `/charla/`. "Charlemos" (arriba) y "WhatsApp" (pie) abren WhatsApp directo.
-- Pendiente: cargar en la constante `AGENDA` de `public/charla/index.html` el link de la agenda de turnos de Google Calendar de Lautaro. Con eso la página muestra sus horarios libres reales.
