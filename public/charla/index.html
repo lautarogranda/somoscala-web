@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coordiná tu charla gratuita · Cala</title>
+<meta name="description" content="Elegí el día y el momento que te queda cómodo y coordinamos por WhatsApp. La primera charla con Cala es gratuita y sin compromiso.">
+<link rel="canonical" href="https://somoscala.lat/charla/">
+<meta property="og:title" content="Coordiná tu charla gratuita con Cala">
+<meta property="og:description" content="Elegí día y momento, y seguimos por WhatsApp. Gratuita y sin compromiso.">
+<link rel="stylesheet" href="/assets/cala.css">
+<style>
+.auth{padding-top:28px}
+.auth-top{margin-bottom:22px}
+.card{padding:32px 28px}
+.card h1{font-size:32px}
+.card .intro{margin-bottom:22px}
+fieldset{border:0;margin:0 0 20px;min-width:0}
+legend{font-size:13px;font-weight:600;margin-bottom:9px;padding:0}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chip span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;padding:8px 4px;text-align:center;
+  font-size:14.5px;font-weight:600;line-height:1.25;background:#fff;border:1px solid var(--linea);border-radius:12px;transition:background .2s,border-color .2s}
+.chip small{font-weight:500;font-size:12px;opacity:.75}
+.chip input:checked+span{background:var(--tinta);border-color:var(--tinta);color:var(--papel)}
+.chip input:focus-visible+span{box-shadow:0 0 0 3px rgba(181,139,115,.45)}
+.nota{font-size:13px;color:#6b665a;text-align:center;margin-top:12px}
+.directo{text-align:center;margin-top:18px;font-size:14.5px}
+.agenda{width:100%;height:640px;border:0;border-radius:12px;background:#fff}
+</style>
+</head>
+<body>
+<main class="auth">
+  <div class="auth-top"><a href="/" class="brand">cala<span class="dot">.</span></a></div>
+  <div class="card">
+    <h1>Hablemos de tu plata, con calma.</h1>
+    <p class="intro">La primera charla es gratuita y sin compromiso. No hace falta que prepares nada.</p>
+
+    <div id="agenda" class="hidden"></div>
+
+    <form id="form">
+      <fieldset><legend>¿Qué día te queda bien?</legend><div class="chips" id="dias"></div></fieldset>
+      <fieldset><legend>¿En qué momento?</legend><div class="chips" id="momentos"></div></fieldset>
+      <button type="submit" class="btn block">Coordinar por WhatsApp</button>
+      <p class="nota">Se abre WhatsApp con el mensaje listo. Lo enviás y te confirmamos la hora.</p>
+    </form>
+    <p class="directo hidden" id="directo-box"><a class="textlink" id="directo" href="https://wa.me/5491171722509">Prefiero escribirles por WhatsApp</a></p>
+    <noscript><p class="directo"><a class="textlink" href="https://wa.me/5491171722509">Escribinos por WhatsApp</a></p></noscript>
+  </div>
+  <div class="auth-foot"><p class="muted">Te atienden Camil y Lautaro, economistas.</p></div>
+</main>
+<script>
+(function () {
+  // Link de la agenda de turnos de Google Calendar (https://calendar.google.com/calendar/appointments/...).
+  // Vacío: la persona elige día y momento, y la hora se confirma por WhatsApp.
+  // Con link: se muestran los horarios libres reales del calendario de Lautaro.
+  var AGENDA = '';
+  var WHATSAPP = '5491171722509';
+
+  var origen = new URLSearchParams(location.search).get('de') === 'ig' ? ' Los conocí por Instagram.' : '';
+  function link(texto) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto + origen); }
+
+  var directo = document.getElementById('directo');
+  directo.href = link('¡Hola Cala! Quiero coordinar mi charla gratuita.');
+
+  if (AGENDA) {
+    var f = document.createElement('iframe');
+    f.className = 'agenda'; f.title = 'Horarios disponibles'; f.src = AGENDA + (AGENDA.indexOf('?') < 0 ? '?gv=true' : '&gv=true');
+    var caja = document.getElementById('agenda');
+    caja.appendChild(f); caja.classList.remove('hidden');
+    document.getElementById('form').classList.add('hidden');
+    document.getElementById('directo-box').classList.remove('hidden');
+    return;
+  }
+
+  // Próximos 5 días hábiles, a partir de mañana, en hora de Argentina. Se saltean feriados de fecha fija y vísperas de fiestas.
+  var CERRADO = ['01-01','03-24','04-02','05-01','05-25','06-20','07-09','12-08','12-24','12-25','12-31'];
+  var SEMANA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var hoy = new Date(Date.now() - 3 * 3600e3), dias = [];
+  for (var i = 1; dias.length < 5 && i < 20; i++) {
+    var d = new Date(Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate() + i));
+    var n = d.getUTCDay();
+    if (n === 0 || n === 6 || CERRADO.indexOf(d.toISOString().slice(5, 10)) >= 0) continue;
+    var fecha = d.getUTCDate() + '/' + (d.getUTCMonth() + 1);
+    dias.push({ v: 'el ' + SEMANA[n] + ' ' + fecha, t: SEMANA[n].charAt(0).toUpperCase() + SEMANA[n].slice(1), s: fecha });
+  }
+  dias.push({ v: '', t: 'Cualquiera', s: 'me adapto' });
+  var momentos = [
+    { v: 'a la mañana', t: 'Mañana' }, { v: 'al mediodía', t: 'Mediodía' }, { v: 'a la tarde', t: 'Tarde' }
+  ];
+  function pintar(id, nombre, xs) {
+    document.getElementById(id).innerHTML = xs.map(function (x, i) {
+      return '<label class="chip"><input type="radio" name="' + nombre + '" value="' + x.v + '"' + (i === 0 ? ' checked' : '') + '><span>' + x.t + (x.s ? '<small>' + x.s + '</small>' : '') + '</span></label>';
+    }).join('');
+  }
+  pintar('dias', 'dia', dias); pintar('momentos', 'momento', momentos);
+
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var dia = this.elements.dia.value, mom = this.elements.momento.value;
+    // Misma ventana: dentro de Instagram las ventanas nuevas a veces no se abren.
+    location.href = link('¡Hola Cala! Quiero coordinar mi charla gratuita. Me queda bien ' + (dia || 'cualquier día') + ' ' + mom + '.');
+  });
+})();
+</script>
+</body>
+</html>
