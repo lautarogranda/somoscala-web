@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-29",
- "notas": "Revisión diaria 2026-12-29: 284 promos",
+ "notas": "Revisión diaria 2026-12-29: 283 promos",
  "promos": [
   {
    "rubro": "super",
@@ -2085,57 +2085,6 @@
    "detalle": "Viernes, sin tope y acumulable con todas las promos, en Hiper, Market, Express y online (Calcular Sueldo, Cuida el Mango y Convi, 3-5/12). No aplica a todos los productos.",
    "fuente": "convi.ar",
    "fuente_url": "https://www.convi.ar/promos-bancarias/carrefour"
-  },
-  {
-   "rubro": "super",
-   "comercio": "Día",
-   "medio": "Banco Credicoop",
-   "medios": [
-    "credicoop",
-    "modo"
-   ],
-   "como_pagar": "Con tarjetas Cabal Credicoop desde la app Credicoop o MODO",
-   "dias": [
-    3
-   ],
-   "porcentaje": 25,
-   "tipo": "reintegro",
-   "tope": 15000,
-   "tope_periodo": "semana",
-   "tope_por": null,
-   "minimo": null,
-   "canal": null,
-   "publico": null,
-   "desde": "2026-12-01",
-   "hasta": "2026-12-31",
-   "detalle": "Miércoles, tope $15.000 por semana. Dato de agregador (Calcular Sueldo, 3/12): confirmá en la app Credicoop.",
-   "fuente": "calcularsueldo.com.ar",
-   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16804/promociones-dia-diciembre-2026.html"
-  },
-  {
-   "rubro": "super",
-   "comercio": "Día",
-   "medio": "Mercado Pago",
-   "medios": [
-    "mercadopago"
-   ],
-   "como_pagar": "Con dinero en cuenta de Mercado Pago, escaneando el QR",
-   "dias": [
-    3
-   ],
-   "porcentaje": 10,
-   "tipo": "reintegro",
-   "tope": null,
-   "tope_periodo": null,
-   "tope_por": null,
-   "minimo": 20000,
-   "canal": null,
-   "publico": null,
-   "desde": "2026-12-01",
-   "hasta": "2026-12-31",
-   "detalle": "Miércoles con compra mínima $20.000 (Calcular Sueldo, 3/12, según las bases). Convi no la lista en las promos de esta semana: confirmá en la sección Beneficios de la app.",
-   "fuente": "calcularsueldo.com.ar",
-   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16804/promociones-dia-diciembre-2026.html"
   },
   {
    "rubro": "super",
@@ -6708,7 +6657,7 @@
     6,
     0
    ],
-   "porcentaje": 30,
+   "porcentaje": 20,
    "tipo": "reintegro",
    "tope": null,
    "tope_periodo": null,
@@ -6718,7 +6667,7 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Cuida el Mango (26/12) informa 30% de reintegro con MODO de jueves a domingo (antes informaba 35% los viernes). Tope no informado: confirmá en la app de tu banco.",
+   "detalle": "Cuida el Mango (28/12) informa 20% de reintegro con MODO de jueves a domingo y 25% los jueves; ya no muestra el 30% que informaba el 26/12. Se carga el valor más prudente. Tope no informado: confirmá en la app de tu banco.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
   },
@@ -7162,6 +7111,32 @@
    "detalle": "Viernes; además 2 o 3 cuotas sin interés. Cuida el Mango (29/12) no publica tope ni canal: confirmá en la app.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/farmacity/viernes"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Diarco (Diarco Barrio)",
+   "medio": "Personal Pay",
+   "medios": [
+    "personalpay"
+   ],
+   "como_pagar": "Con la tarjeta física prepaga Personal Pay, en caja",
+   "dias": [
+    4,
+    5
+   ],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": 7000,
+   "tope_periodo": "semana",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "detalle": "Jueves y viernes, solo en sucursales Diarco Barrio y pagando exclusivamente con la tarjeta física prepaga de Personal Pay. Tope $7.000 por cliente por semana; no acumulable con otras promos ni beneficios bancarios.",
+   "fuente": "diarco.com.ar",
+   "fuente_url": "https://www.diarco.com.ar/promociones/"
   }
  ]
 }
