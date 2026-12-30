@@ -378,8 +378,8 @@
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
    "detalle": "Solo en sucursales, con bancos seleccionados. Con exclusiones. Cuida el Mango (5/12) la informa los jueves. Con Cuenta DNI, Banco Provincia informa 20% en diciembre. Confirmá con tu banco. Incluye Supervielle (Visa débito de paquete, vigente hasta 31/12). Naranja X la publica en su web para Visa débito o prepaga por NFC, del 1 al 31/12 (re-verificado 13/12).",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/jueves"
+   "fuente": "naranjax.com",
+   "fuente_url": "https://www.naranjax.com/promociones-amba"
   },
   {
    "rubro": "super",
@@ -682,8 +682,8 @@
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
    "detalle": "Solo en tiendas físicas (no online ni autopagos). Tope $20.000 por usuario, por promoción, por mes. Acumulable con otras promos MODO. Bancos: Nación (BNA+), Galicia, Santander, BBVA, Macro, ICBC, YOY, Supervielle, Credicoop, Ciudad, Hipotecario, Comafi, Columbia y otros; Cuida el Mango (7/12) confirma Galicia, BBVA, BNA e Hipotecario con tope $20.000/mes.",
-   "fuente": "makro.com.ar",
-   "fuente_url": "https://makro.com.ar/beneficios-bancarios/"
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/makro"
   },
   {
    "rubro": "super",
@@ -814,8 +814,8 @@
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
    "detalle": "Requiere cuenta en Comafi. Tope $20.000 por mes según el legal (el banner dice por semana; se toma el menor). Excluye Mercado Pago, otras billeteras y apps de delivery.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/diarco"
+   "fuente": "diarco.com.ar",
+   "fuente_url": "https://www.diarco.com.ar/promociones/"
   },
   {
    "rubro": "super",
@@ -1070,8 +1070,8 @@
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
    "detalle": "Martes y jueves de diciembre (01/12 al 31/12/2026) con tarjeta de crédito CencoPay física. Tope de reintegro $20.000 por mes. La web oficial de Makro (25/12) corrige los días: martes y jueves, no lunes.",
-   "fuente": "makro.com.ar",
-   "fuente_url": "https://makro.com.ar/beneficios-bancarios/"
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/makro"
   },
   {
    "rubro": "super",
@@ -1400,31 +1400,6 @@
    "detalle": "Solo con tarjetas Visa crédito habilitadas en Cuenta DNI y celulares compatibles con NFC (Android). Válido en locales Día adheridos. Calcular Sueldo también la informa los sábados, pero Convi (5/12) y Cuida el Mango la dan solo los lunes: confirmá en la app.",
    "fuente": "convi.ar",
    "fuente_url": "https://www.convi.ar/promos-bancarias/dia"
-  },
-  {
-   "rubro": "super",
-   "comercio": "Día",
-   "medio": "Cuenta DNI",
-   "medios": [
-    "cuentadni"
-   ],
-   "como_pagar": "Con dinero en cuenta desde la app Cuenta DNI",
-   "dias": [
-    1
-   ],
-   "porcentaje": 10,
-   "tipo": "reintegro",
-   "tope": null,
-   "tope_periodo": null,
-   "tope_por": "sin_tope",
-   "minimo": null,
-   "canal": "presencial",
-   "publico": null,
-   "desde": "2026-12-01",
-   "hasta": "2026-12-31",
-   "detalle": "Sin tope de reintegro para el 10% (grilla Cuenta DNI de diciembre; iProUP 2/12). Jubilados que cobraron en Banco Provincia del 1 al 30/11 suman 5% extra con dinero en cuenta, con tope de $5.000 por persona por semana (unificado entre comercios). Solo en tiendas.",
-   "fuente": "calcularsueldo.com.ar",
-   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16751/cuenta-dni-supermercados-diciembre-2026.html"
   },
   {
    "rubro": "super",
@@ -3221,8 +3196,8 @@
    "desde": null,
    "hasta": "2027-03-31",
    "detalle": "Miércoles, 20% general (tope $8.000 por mes según iProfesional 2/12; otra guía informa $10.000). Clientes Selecta: 30% con tope de $30.000 por cuenta por mes según cuidaelmango (iProfesional menciona hasta $90.000 para Selecta Nivel 4).",
-   "fuente": "iprofesional.com",
-   "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre"
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
   },
   {
    "rubro": "nafta",
@@ -3236,18 +3211,18 @@
     2
    ],
    "porcentaje": 10,
-   "tipo": "reintegro",
+   "tipo": "descuento",
    "tope": 4000,
-   "tope_periodo": "compra",
+   "tope_periodo": "semana",
    "tope_por": null,
    "minimo": null,
    "canal": "presencial",
    "publico": null,
    "desde": "2026-12-01",
    "hasta": "2026-12-31",
-   "detalle": "Máximo 1 compra por semana y 4 en la vigencia; hay que tocar \"Jugá y Participá\" en la app el mismo martes. No vale con QR y saldo en cuenta ni con Extracash. Plan Plus: 20% viernes a domingo; Plan Ultra: 30% todos los días (tope $6.000 por compra, hasta 5 compras). Hasta agotar $12.000.000 de fondo.",
-   "fuente": "help.brubank.com",
-   "fuente_url": "https://help.brubank.com/es/articles/9010023-todos-los-martes-10-off-en-la-carga-de-combustible-en-axion-energy-compra-con-tu-tarjeta-de-debito-y-credito-visa-brubank-y-gira-la-ruedita"
+   "detalle": "Martes, cartera general con débito Visa Brubank; tope $4.000 por semana (Cuida el Mango, 30/12). Excluye Tierra del Fuego, Río Negro, Mendoza, Neuquén y Salta.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/axion-energy"
   },
   {
    "rubro": "nafta",
@@ -3324,8 +3299,8 @@
    "desde": null,
    "hasta": "2026-12-31",
    "detalle": "Domingos. Tope general $6.000 por semana; Comafi Único: $10.000 (iProfesional, 2/12).",
-   "fuente": "iprofesional.com",
-   "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre.amp"
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
   },
   {
    "rubro": "nafta",
@@ -3350,7 +3325,7 @@
    "hasta": "2026-12-31",
    "detalle": "Débito o crédito Comafi vía MODO, tope general de $6.000 por semana (iProfesional, 2/12); Comafi Único: $10.000 por semana (Cuida el Mango, 28/12).",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/puma-energy"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
   },
   {
    "rubro": "nafta",
@@ -3389,7 +3364,7 @@
    "dias": [
     3
    ],
-   "porcentaje": 10,
+   "porcentaje": 15,
    "tipo": "descuento",
    "tope": 4000,
    "tope_periodo": "semana",
@@ -3399,7 +3374,7 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Miércoles de V-Power: solo V-Power nafta o diésel, pagando desde Shell Box. iProfesional (2/12) informa 10% con tope de $4.000 a $5.000 semanal; cuidaelmango muestra 15% con cupón. Se cargan los valores más prudentes.",
+   "detalle": "Miércoles de V-Power: solo V-Power nafta o diésel, pagando desde Shell Box. iProfesional (2/12) informa 10% con tope de $4.000 a $5.000 semanal; cuidaelmango muestra 15% con cupón. Se cargan los valores más prudentes. Cuida el Mango (30/12) la informa con 15%; el tope surge de la ficha anterior: confirmá en Shell Box.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
   },
@@ -3581,7 +3556,7 @@
    "hasta": "2026-12-31",
    "detalle": "Solo suscriptos a Sorpresa Santander (programa con costo mensual). Solo Infinia, Infinia Diesel y Súper.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/ypf"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
   },
   {
    "rubro": "nafta",
@@ -3607,7 +3582,7 @@
    "hasta": "2026-12-31",
    "detalle": "Para clientes con cuenta sueldo en ICBC (iProfesional, 2/12). Tope de $15.000 por cuenta por mes según la ficha de cuidaelmango (4/12).",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible/icbc"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
   },
   {
    "rubro": "nafta",
@@ -3632,8 +3607,8 @@
    "desde": null,
    "hasta": "2026-12-31",
    "detalle": "Tope general de $6.000 por semana; Comafi Único: $10.000 (iProfesional, 2/12). cuidaelmango la muestra para Comafi Premium y Black.",
-   "fuente": "iprofesional.com",
-   "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre"
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
   },
   {
    "rubro": "nafta",
@@ -3813,33 +3788,7 @@
    "hasta": "2026-12-31",
    "detalle": "Rubro combustible, vigencia 01/11 al 30/12/2026. No aplica con otras billeteras, QR de Mercado Pago ni NFC.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/axion-energy"
-  },
-  {
-   "rubro": "nafta",
-   "comercio": "Gulf",
-   "medio": "Mercado Pago",
-   "medios": [
-    "mercadopago"
-   ],
-   "como_pagar": "Pagando con QR de Mercado Pago",
-   "dias": [
-    2,
-    4
-   ],
-   "porcentaje": 10,
-   "tipo": "descuento",
-   "tope": 7000,
-   "tope_periodo": "mes",
-   "tope_por": null,
-   "minimo": 40000,
-   "canal": "presencial",
-   "publico": null,
-   "desde": null,
-   "hasta": "2026-12-31",
-   "detalle": "Para cargas superiores a $40.000 (iProfesional y Elonce, 2/12).",
-   "fuente": "iprofesional.com",
-   "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
   },
   {
    "rubro": "nafta",
@@ -4034,7 +3983,7 @@
    "hasta": "2026-12-31",
    "detalle": "Viernes de diciembre de 2026, rubro combustible; hay que tener cuenta propia en Credicoop adherida a MODO. Excluye Agrocabal, Cabal Mayorista/Empresa y Visa Business/Corporate. Con cuenta sueldo llega a 20% (iProfesional). Ámbito (17/12) informa 20% con tope de $6.000 por viernes: confirmá en la app.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/axion-energy"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
   },
   {
    "rubro": "nafta",
@@ -4830,8 +4779,8 @@
    "desde": null,
    "hasta": "2026-12-31",
    "detalle": "Tope de $8.000 por transacción.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/openfarma"
+   "fuente": "openfarma.com.ar",
+   "fuente_url": "https://www.openfarma.com.ar/promociones-bancarias"
   },
   {
    "rubro": "farmacia",
@@ -6157,8 +6106,8 @@
    "desde": null,
    "hasta": "2026-12-31",
    "detalle": "Martes en YPF pagando con MODO (iProfesional y Derecha Diario, diciembre 2026). Sin bases oficiales encontradas: confirmá en la app del Hipotecario.",
-   "fuente": "iprofesional.com",
-   "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre"
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
   },
   {
    "rubro": "nafta",
@@ -6314,7 +6263,7 @@
    "hasta": "2026-12-31",
    "detalle": "Para clientes con paquete de productos de Supervielle. La fuente no informa el período del tope.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://cuidaelmango.com/promociones/dia"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/dia"
   },
   {
    "rubro": "super",
@@ -7015,6 +6964,55 @@
    "detalle": "Lunes, compra mínima $35.000, tope $6.000 por semana.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/combustible/lunes"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Banco del Sol",
+   "medios": [],
+   "como_pagar": "Con tarjeta de débito Visa de Banco del Sol, registrado en la app del banco",
+   "dias": [
+    2
+   ],
+   "porcentaje": 25,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2026-10-01",
+   "hasta": "2026-12-31",
+   "detalle": "Con tarjeta de débito Visa de Banco del Sol, registrado en la app del banco. Martes, tope $10.000 (Cuida el Mango, 30/12; vigencia 01/10 al 31/12). Convi (30/12) no la muestra: confirmá en la app.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/dia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Makro",
+   "medio": "Banco Hipotecario (especial fiestas)",
+   "medios": [
+    "hipotecario",
+    "modo"
+   ],
+   "como_pagar": "Con QR de MODO desde la app BH o MODO, con Visa débito o crédito del Hipotecario, en un pago",
+   "dias": [
+    3
+   ],
+   "porcentaje": 30,
+   "tipo": "reintegro",
+   "tope": 25000,
+   "tope_periodo": "promo",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-12-23",
+   "hasta": "2026-12-30",
+   "detalle": "Solo el miércoles 30/12, en sucursales Makro. Tope $25.000 por cliente en toda la vigencia (23 al 30/12). Excluye Mercado Pago, Apple Pay, Google Pay y transferencias; reintegro en 30 días.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/makro"
   }
  ]
 }
