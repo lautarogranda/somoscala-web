@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-30",
- "notas": "Revisión diaria 2026-12-30: 278 promos",
+ "fecha": "2026-12-31",
+ "notas": "Revisión diaria 2026-12-31: 268 promos",
  "promos": [
   {
    "rubro": "super",
@@ -1579,8 +1579,8 @@
    "canal": null,
    "publico": null,
    "desde": null,
-   "hasta": "2026-12-31",
-   "detalle": "Hasta 3 cuotas sin interés. Exclusive Banking: 30%, tope $20.000/semana. Dato de agregador (revisado el 1/12).",
+   "hasta": "2027-03-31",
+   "detalle": "Hasta 3 cuotas sin interés. Clientes Exclusive Banking: 30%, tope $20.000 por semana. Cuida el Mango (31/12) la informa vigente hasta el 31/03.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
   },
@@ -1893,31 +1893,6 @@
   },
   {
    "rubro": "super",
-   "comercio": "Carrefour (Hiper, Market y Express)",
-   "medio": "MODO (bancos adheridos)",
-   "medios": [
-    "modo"
-   ],
-   "como_pagar": "Con MODO o la app de tu banco adherido",
-   "dias": [
-    3
-   ],
-   "porcentaje": 10,
-   "tipo": "reintegro",
-   "tope": 10000,
-   "tope_periodo": "mes",
-   "tope_por": "banco",
-   "minimo": 20000,
-   "canal": null,
-   "publico": null,
-   "desde": null,
-   "hasta": "2026-12-30",
-   "detalle": "10% con tope de $10.000 por banco por mes y mínimo $20.000, solo el miércoles 30/12 (Cuida el Mango, 28/12, indica los miércoles 23 y 30 de diciembre). Galicia y Santander la informan con QR desde su app o MODO; no vale online.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/carrefour"
-  },
-  {
-   "rubro": "super",
    "comercio": "Carrefour",
    "medio": "Banco Carrefour (Cuenta Digital)",
    "medios": [
@@ -2044,7 +2019,7 @@
   },
   {
    "rubro": "super",
-   "comercio": "ChangoMás",
+   "comercio": "ChangoMás (tiendas MásGO)",
    "medio": "Banco Ciudad (Buepp)",
    "medios": [
     "ciudad"
@@ -2063,7 +2038,7 @@
    "publico": null,
    "desde": "2026-08-27",
    "hasta": "2026-12-31",
-   "detalle": "Reintegro dentro de los 15 días hábiles. Solo en locales físicos (ChangoMás y MásGO).",
+   "detalle": "Reintegro dentro de los 15 días hábiles. Cuida el Mango (30/12) y la ficha de MODO (31/12) la dan exclusiva de tiendas MásGO; Convi (31/12) la lista en sucursales de MásOnline sin aclararlo: confirmá en la app antes de pagar en un ChangoMás.",
    "fuente": "convi.ar",
    "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
   },
@@ -2217,7 +2192,7 @@
    "publico": null,
    "desde": "2026-04-01",
    "hasta": "2026-12-31",
-   "detalle": "En tiendas MásGO, 20%. Sin tope. Excluye carnes, frutas y verduras, lácteos, aceites, bebidas, cajas navideñas, electro y otros; no acumulable.",
+   "detalle": "En tiendas MásGO, 20%. Sin tope. Excluye carnes, frutas y verduras, lácteos, aceites, bebidas, cajas navideñas, electro y otros; no acumulable. Cuida el Mango e iProfesional (30/12) la dan miércoles y jueves; Convi (31/12) ya no la lista los jueves: confirmá en caja.",
    "fuente": "convi.ar",
    "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
   },
@@ -2995,34 +2970,9 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Exclusivo tiendas MásGO, con cualquier medio de pago; no aplica a todos los productos y no es acumulable. En ChangoMás el beneficio MásClub es 15%.",
+   "detalle": "Exclusivo tiendas MásGO, con cualquier medio de pago; no aplica a todos los productos y no es acumulable. En ChangoMás el beneficio MásClub es 15%. Cuida el Mango e iProfesional (30/12) la dan miércoles y jueves; Convi (31/12) ya no la lista los jueves: confirmá en caja.",
    "fuente": "convi.ar",
    "fuente_url": "https://www.convi.ar/promos-bancarias/jueves"
-  },
-  {
-   "rubro": "nafta",
-   "comercio": "YPF, Shell, Axion, Puma, Gulf y Dapsa",
-   "medio": "Banco Nación",
-   "medios": [
-    "nacion"
-   ],
-   "como_pagar": "QR con MODO desde BNA+ y tarjeta de crédito Visa o Mastercard del Nación",
-   "dias": [
-    5
-   ],
-   "porcentaje": 20,
-   "tipo": "reintegro",
-   "tope": 10000,
-   "tope_periodo": "mes",
-   "tope_por": "persona",
-   "minimo": null,
-   "canal": "presencial",
-   "publico": null,
-   "desde": null,
-   "hasta": "2026-12-30",
-   "detalle": "Todos los viernes de diciembre. Tope por cliente (CUIT), se alcanza con $50.000 en cargas; no vale con saldo en cuenta, débito ni QR de otras billeteras. Reintegro en la cuenta vinculada a BNA+ dentro de 30 días. Las bases publicadas (cuidaelmango) fijan vigencia del 01/11 al 30/12/2026; iProfesional (18/11) había informado hasta el 31/01/2027. En Shell la ficha muestra además un tope de $3.000 por semana: confirmá en la app. Infozona (3/12) informa además 5% extra en Shell los viernes, con tope de $3.000 por mes.",
-   "fuente": "calcularsueldo.com.ar",
-   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16782/combustible-descuentos-con-banco-nacion-en-diciembre-2026.html"
   },
   {
    "rubro": "nafta",
@@ -3252,32 +3202,6 @@
   },
   {
    "rubro": "nafta",
-   "comercio": "Axion",
-   "medio": "Comafi",
-   "medios": [
-    "comafi",
-    "modo"
-   ],
-   "como_pagar": "Con crédito Visa o Mastercard Comafi desde la app MODO (no débito)",
-   "dias": [
-    1
-   ],
-   "porcentaje": 20,
-   "tipo": "reintegro",
-   "tope": 6000,
-   "tope_periodo": "semana",
-   "tope_por": null,
-   "minimo": null,
-   "canal": "presencial",
-   "publico": null,
-   "desde": null,
-   "hasta": "2026-12-30",
-   "detalle": "Bases del 01/11 al 30/12/2026 para titulares Comafi Ahorro, Global, Classic, Premium, Platinum o Único; excluye débito. Tope general $6.000 por semana; Único $10.000 (iProfesional, 2/12).",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/axion-energy"
-  },
-  {
-   "rubro": "nafta",
    "comercio": "Shell",
    "medio": "Comafi",
    "medios": [
@@ -3326,32 +3250,6 @@
    "detalle": "Débito o crédito Comafi vía MODO, tope general de $6.000 por semana (iProfesional, 2/12); Comafi Único: $10.000 por semana (Cuida el Mango, 28/12).",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
-  },
-  {
-   "rubro": "nafta",
-   "comercio": "YPF, Shell y Axion",
-   "medio": "Banco Ciudad (Buepp / App Ciudad)",
-   "medios": [
-    "ciudad",
-    "modo"
-   ],
-   "como_pagar": "QR de MODO desde Buepp o App Ciudad: crédito del Ciudad en YPF y Axion, Visa débito del Ciudad en Shell",
-   "dias": [
-    0
-   ],
-   "porcentaje": 10,
-   "tipo": "reintegro",
-   "tope": 10000,
-   "tope_periodo": "mes",
-   "tope_por": "persona",
-   "minimo": null,
-   "canal": "presencial",
-   "publico": null,
-   "desde": null,
-   "hasta": "2026-12-30",
-   "detalle": "Domingos, versión general 10% con tope de $10.000 por mes. Si cobrás sueldo o jubilación en el Ciudad: 20% con tope de $20.000 por mes (iProfesional, 2/12). Bases del 01/11 al 30/12/2026, tope por cliente.",
-   "fuente": "iprofesional.com",
-   "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre"
   },
   {
    "rubro": "nafta",
@@ -3612,32 +3510,6 @@
   },
   {
    "rubro": "nafta",
-   "comercio": "Estaciones de servicio adheridas",
-   "medio": "Banco Patagonia (plan sueldo)",
-   "medios": [
-    "patagonia",
-    "modo"
-   ],
-   "como_pagar": "Con débito Patagonia 24 o tarjetas de crédito Patagonia (también vía MODO)",
-   "dias": [
-    4
-   ],
-   "porcentaje": 20,
-   "tipo": "reintegro",
-   "tope": 7500,
-   "tope_periodo": "mes",
-   "tope_por": "cuenta",
-   "minimo": null,
-   "canal": "presencial",
-   "publico": null,
-   "desde": null,
-   "hasta": "2026-12-31",
-   "detalle": "Solo clientes con plan sueldo: 20% en Patagonia Plus (Visa débito, tope $7.500 por cuenta por mes) y 25% en Singular (tope informado de hasta $15.000 por mes). Bases del 01/11 al 30/12/2026; iProfesional la informa en YPF, Shell, Axion y Puma.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/axion-energy"
-  },
-  {
-   "rubro": "nafta",
    "comercio": "Shell",
    "medio": "Supervielle",
    "medios": [
@@ -3763,32 +3635,6 @@
    "detalle": "iProfesional (2/12). Segmento y período del tope no informados: confirmá en la app.",
    "fuente": "iprofesional.com",
    "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre"
-  },
-  {
-   "rubro": "nafta",
-   "comercio": "Estaciones de servicio adheridas",
-   "medio": "Banco Columbia",
-   "medios": [
-    "columbia",
-    "modo"
-   ],
-   "como_pagar": "QR de MODO desde la app Columbia con crédito Visa o Mastercard Columbia",
-   "dias": [
-    5
-   ],
-   "porcentaje": 20,
-   "tipo": "reintegro",
-   "tope": 16000,
-   "tope_periodo": "mes",
-   "tope_por": "cuenta",
-   "minimo": null,
-   "canal": "presencial",
-   "publico": null,
-   "desde": null,
-   "hasta": "2026-12-31",
-   "detalle": "Rubro combustible, vigencia 01/11 al 30/12/2026. No aplica con otras billeteras, QR de Mercado Pago ni NFC.",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
   },
   {
    "rubro": "nafta",
@@ -4647,32 +4493,6 @@
    "detalle": "Para clientes con plan sueldo o jubilación en el Patagonia. Tope no informado.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/farmaplus"
-  },
-  {
-   "rubro": "farmacia",
-   "comercio": "Farmaplus y Farmaonline",
-   "medio": "Santander",
-   "medios": [
-    "santander",
-    "modo"
-   ],
-   "como_pagar": "Visa Santander con QR desde la app Santander o MODO, hasta 6 cuotas sin interés",
-   "dias": [
-    3
-   ],
-   "porcentaje": 10,
-   "tipo": "descuento",
-   "tope": null,
-   "tope_periodo": null,
-   "tope_por": "sin_tope",
-   "minimo": null,
-   "canal": null,
-   "publico": null,
-   "desde": null,
-   "hasta": "2026-12-30",
-   "detalle": "Miércoles 2, 9, 16, 23 y 30 de diciembre, sin tope, solo clientes con paquete y Visa Santander (crédito, débito o recargable). Hasta 6 cuotas sin interés; no acumulable. Suscriptos a Sorpresa: 15% en Farmaplus. En Farmaplus no vale el miércoles 23/12.",
-   "fuente": "farmaonline.com",
-   "fuente_url": "https://www.farmaonline.com/promociones-bancarias"
   },
   {
    "rubro": "farmacia",
@@ -6215,31 +6035,6 @@
   },
   {
    "rubro": "super",
-   "comercio": "Jumbo, Disco, Vea y ChangoMás",
-   "medio": "Banco Hipotecario (especial fiestas)",
-   "medios": [
-    "hipotecario"
-   ],
-   "como_pagar": "Con tarjeta Visa de débito o crédito del Hipotecario",
-   "dias": [
-    3
-   ],
-   "porcentaje": 30,
-   "tipo": "reintegro",
-   "tope": 25000,
-   "tope_periodo": "compra",
-   "tope_por": "persona",
-   "minimo": null,
-   "canal": "ambos",
-   "publico": null,
-   "desde": "2026-12-23",
-   "hasta": "2026-12-30",
-   "detalle": "Solo el miércoles 30 de diciembre. Tope $25.000 por compra. Convi (30/12) la confirma en Jumbo, Disco, Vea y MásOnline; en Coto no la muestra.",
-   "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/hoy"
-  },
-  {
-   "rubro": "super",
    "comercio": "Día",
    "medio": "Supervielle (Mastercard crédito)",
    "medios": [
@@ -6264,31 +6059,6 @@
    "detalle": "Para clientes con paquete de productos de Supervielle. La fuente no informa el período del tope.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/dia"
-  },
-  {
-   "rubro": "super",
-   "comercio": "ChangoMás",
-   "medio": "Naranja X (Plan Z)",
-   "medios": [
-    "naranjax"
-   ],
-   "como_pagar": "Con tarjeta de crédito Naranja X en Plan Z",
-   "dias": [
-    3
-   ],
-   "porcentaje": 20,
-   "tipo": "descuento",
-   "tope": 15000,
-   "tope_periodo": "dia",
-   "tope_por": null,
-   "minimo": null,
-   "canal": null,
-   "publico": null,
-   "desde": "2026-12-23",
-   "hasta": "2026-12-30",
-   "detalle": "Solo los miércoles 23 y 30 de diciembre, pagando en Plan Z (no vale con Visa ni Mastercard de Naranja X).",
-   "fuente": "cuidaelmango.com",
-   "fuente_url": "https://cuidaelmango.com/promociones/changomas"
   },
   {
    "rubro": "super",
@@ -6427,12 +6197,9 @@
    ],
    "como_pagar": "Pagando con QR de MODO desde la app de tu banco o MODO",
    "dias": [
-    4,
-    5,
-    6,
-    0
+    4
    ],
-   "porcentaje": 20,
+   "porcentaje": 25,
    "tipo": "reintegro",
    "tope": null,
    "tope_periodo": null,
@@ -6442,7 +6209,7 @@
    "publico": null,
    "desde": null,
    "hasta": "2026-12-31",
-   "detalle": "Cuida el Mango (28/12) informa 20% de reintegro con MODO de jueves a domingo y 25% los jueves; ya no muestra el 30% que informaba el 26/12. Se carga el valor más prudente. Tope no informado: confirmá en la app de tu banco.",
+   "detalle": "Solo los jueves. Cuida el Mango (31/12) ya no muestra el 20% de jueves a domingo con MODO (ese porcentaje corresponde ahora a YOY, ver aparte). Tope no informado: confirmá en la app de tu banco.",
    "fuente": "cuidaelmango.com",
    "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
   },
@@ -6785,33 +6552,6 @@
   },
   {
    "rubro": "super",
-   "comercio": "ChangoMás",
-   "medio": "Tarjeta Sol (vía MODO)",
-   "medios": [
-    "modo"
-   ],
-   "como_pagar": "Con la tarjeta Sol pagando con MODO",
-   "dias": [
-    2,
-    3,
-    4
-   ],
-   "porcentaje": 50,
-   "tipo": "reintegro",
-   "tope": 30000,
-   "tope_periodo": "compra",
-   "tope_por": null,
-   "minimo": null,
-   "canal": "presencial",
-   "publico": null,
-   "desde": null,
-   "hasta": "2026-12-31",
-   "detalle": "Martes, miércoles y jueves, solo en sucursal, pagando con MODO y la tarjeta Sol (Banco del Sol). Convi (29/12) no informa vigencia: confirmá en la app.",
-   "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/hoy"
-  },
-  {
-   "rubro": "super",
    "comercio": "Carrefour",
    "medio": "Banco Patagonia (plan sueldo)",
    "medios": [
@@ -6990,29 +6730,31 @@
   },
   {
    "rubro": "super",
-   "comercio": "Makro",
-   "medio": "Banco Hipotecario (especial fiestas)",
+   "comercio": "The Food Market",
+   "medio": "YOY (billetera de ICBC)",
    "medios": [
-    "hipotecario",
-    "modo"
+    "icbc"
    ],
-   "como_pagar": "Con QR de MODO desde la app BH o MODO, con Visa débito o crédito del Hipotecario, en un pago",
+   "como_pagar": "Con tarjeta YOY",
    "dias": [
-    3
+    4,
+    5,
+    6,
+    0
    ],
-   "porcentaje": 30,
+   "porcentaje": 20,
    "tipo": "reintegro",
-   "tope": 25000,
-   "tope_periodo": "promo",
-   "tope_por": "persona",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
    "minimo": null,
-   "canal": "presencial",
+   "canal": null,
    "publico": null,
-   "desde": "2026-12-23",
-   "hasta": "2026-12-30",
-   "detalle": "Solo el miércoles 30/12, en sucursales Makro. Tope $25.000 por cliente en toda la vigencia (23 al 30/12). Excluye Mercado Pago, Apple Pay, Google Pay y transferencias; reintegro en 30 días.",
+   "desde": "2026-10-02",
+   "hasta": "2027-03-28",
+   "detalle": "De jueves a domingo. Cuida el Mango (31/12) la informa vigente del 02/10 al 28/03, sin tope publicado: confirmá en la app YOY.",
    "fuente": "cuidaelmango.com",
-   "fuente_url": "https://www.cuidaelmango.com/promociones/makro"
+   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
   }
  ]
 }
