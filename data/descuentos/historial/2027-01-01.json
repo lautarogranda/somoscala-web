@@ -1,0 +1,2251 @@
+{
+ "fecha": "2027-01-01",
+ "notas": "Revisión diaria 2027-01-01: 88 promos",
+ "promos": [
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "ICBC",
+   "medios": [
+    "icbc"
+   ],
+   "como_pagar": "Visa o Mastercard crédito, o Visa débito ICBC, en un pago",
+   "dias": [
+    1
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 15000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Solo compras online en coto.com.ar, en un pago. Si cobrás el sueldo en ICBC, 30% (ver promo aparte). No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "ICBC (plan sueldo)",
+   "medios": [
+    "icbc"
+   ],
+   "como_pagar": "Visa o Mastercard crédito, o Visa débito ICBC, en un pago",
+   "dias": [
+    1
+   ],
+   "porcentaje": 30,
+   "tipo": "reintegro",
+   "tope": 20000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Solo si cobrás el sueldo en ICBC; compras online en coto.com.ar. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "MODO (bancos adheridos)",
+   "medios": [
+    "modo",
+    "nacion"
+   ],
+   "como_pagar": "QR desde la app de tu banco o la app MODO, en un pago",
+   "dias": [
+    2
+   ],
+   "porcentaje": 25,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-02-28",
+   "detalle": "Solo en sucursal y en productos sin oferta, con exclusiones; no aplica con AMEX. Bancos: BBVA, Ciudad, Columbia, Nación, Comafi, Credicoop, Galicia, Hipotecario, ICBC, Macro, Santander, Supervielle, YOY y otros. Cuida el Mango (8/12), Sitio Andino (1/12) y El Destape (Semana Nación, 2/12) la informan sin tope. iProfesional (7/12, Semana Nación) también la informa sin tope con BNA+. La fecha de fin (28/2/2027) no se pudo reconfirmar.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/coto/martes"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Comafi (MODO)",
+   "medios": [
+    "comafi",
+    "modo"
+   ],
+   "como_pagar": "Con MODO desde la app Comafi, débito o crédito del banco, en un pago",
+   "dias": [
+    2
+   ],
+   "porcentaje": 35,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Solo en sucursal, pagando con MODO desde la app Comafi con débito o crédito del banco. Sin tope informado. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Comafi",
+   "medios": [
+    "comafi"
+   ],
+   "como_pagar": "Visa débito o crédito Comafi en coto.com.ar, en un pago",
+   "dias": [
+    2
+   ],
+   "porcentaje": 35,
+   "tipo": "reintegro",
+   "tope": 15000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": "2026-11-03",
+   "hasta": "2027-01-31",
+   "detalle": "Solo online, con crédito o débito Visa Comafi en un pago; tope $15.000 por compra. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Banco Columbia (MODO)",
+   "medios": [
+    "columbia",
+    "modo"
+   ],
+   "como_pagar": "Con MODO desde la app Columbia, débito o crédito del banco, en un pago",
+   "dias": [
+    2
+   ],
+   "porcentaje": 30,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Solo en sucursal, con MODO desde la app Columbia y débito o crédito del banco. Sin tope informado. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Credicoop",
+   "medios": [
+    "credicoop"
+   ],
+   "como_pagar": "En sucursal: Cabal o Visa Credicoop con MODO desde Banca Credicoop. Online: Cabal débito o crédito",
+   "dias": [
+    2
+   ],
+   "porcentaje": 30,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Online con Cabal crédito o débito en un pago; en sucursal con Cabal o Visa Credicoop vía MODO desde Banca Credicoop. Sin tope informado. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Supervielle",
+   "medios": [
+    "supervielle"
+   ],
+   "como_pagar": "Visa o Mastercard crédito, o Visa débito Supervielle, en un pago",
+   "dias": [
+    2
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Solo online, con crédito Visa o Mastercard o Visa débito Supervielle. Clientes Identité: 25%. Sin tope informado. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Naranja X",
+   "medios": [
+    "naranjax"
+   ],
+   "como_pagar": "Tarjeta de crédito Naranja X o Visa débito Naranja X, en un pago",
+   "dias": [
+    2
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 3000,
+   "tope_periodo": "semana",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Según tu plan: Inicial 20% (tope $3.000 por semana), Turbo 25% (tope $9.500) y Épico 30% (tope $12.000). Online y en sucursal. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Tarjeta Coto (TCI)",
+   "medios": [
+    "tarjetacoto"
+   ],
+   "como_pagar": "Tarjeta de crédito Coto TCI, en un pago",
+   "dias": [
+    2
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Solo online, con la tarjeta de crédito Coto TCI en un pago. Sin tope informado. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Ciudadanía Porteña",
+   "medios": [
+    "ciudadania"
+   ],
+   "como_pagar": "Tarjeta Ciudadanía Porteña",
+   "dias": [
+    2,
+    4
+   ],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Martes y jueves, descuento en caja, solo en sucursal. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Comunidad Coto",
+   "medios": [
+    "cotoapp"
+   ],
+   "como_pagar": "Con cualquier medio, siendo miembro de Comunidad Coto (registro gratis)",
+   "dias": [
+    3
+   ],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Miércoles, para miembros de Comunidad Coto, con todos los medios de pago, en sucursal y online. Sin tope informado. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Banco Columbia",
+   "medios": [
+    "columbia"
+   ],
+   "como_pagar": "Visa o Mastercard crédito Columbia, en un pago",
+   "dias": [
+    4
+   ],
+   "porcentaje": 30,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Jueves, con crédito Visa o Mastercard Columbia en un pago, en sucursal y online. Sin tope informado. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "ICBC",
+   "medios": [
+    "icbc"
+   ],
+   "como_pagar": "Visa débito ICBC, en un pago",
+   "dias": [
+    4
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Jueves, solo en sucursal, con Visa débito ICBC. Sin tope informado. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "como_pagar": "Con cualquier medio dentro de la app de Mercado Pago (QR)",
+   "dias": [
+    5
+   ],
+   "porcentaje": 25,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Viernes, solo en sucursal, con cualquier medio dentro de la app de Mercado Pago. Sin tope informado. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/mercado-pago"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Jubilados y pensionados de ANSES",
+   "medios": [
+    "jubilado"
+   ],
+   "como_pagar": "Con tarjeta de crédito o débito, en un pago (beneficio ANSES)",
+   "dias": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": "jubilados",
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Beneficio ANSES: descuento en caja, solo en sucursal, de lunes a jueves, con crédito o débito. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Jubilados y pensionados (con DNI)",
+   "medios": [
+    "jubilado"
+   ],
+   "como_pagar": "Con cualquier medio, presentando el DNI",
+   "dias": [
+    4
+   ],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": "jubilados",
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Jueves, descuento en caja solo en sucursal, con cualquier medio presentando el DNI. Es distinto del 10% de ANSES. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/jubilados-y-pensionados"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Banco Patagonia",
+   "medios": [
+    "patagonia"
+   ],
+   "como_pagar": "Visa crédito o Visa débito Patagonia, en un pago",
+   "dias": [
+    4
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 25000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Jueves, solo online, con crédito o débito Visa Patagonia en un pago; tope $25.000 por compra. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Nini Mayorista",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni"
+   ],
+   "como_pagar": "Con dinero en cuenta de Cuenta DNI (QR o Clave DNI) en sucursales Nini",
+   "dias": [
+    2
+   ],
+   "porcentaje": 15,
+   "tipo": "reintegro",
+   "tope": 20000,
+   "tope_periodo": "dia",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Martes de enero en Mayorista Nini, con Pago Clave DNI en Cuenta DNI; tope $20.000 por martes y persona. Excluye alcohol y electro; no vale con tarjetas, transferencias ni QR de Mercado Pago.",
+   "fuente": "nini.com.ar",
+   "fuente_url": "https://www.nini.com.ar/promociones"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Diarco (Diarco Barrio)",
+   "medio": "Diarco Club",
+   "medios": [],
+   "como_pagar": "Avisando en caja que sos socio de Diarco Club y mostrando el DNI; cualquier medio de pago en un pago",
+   "dias": [
+    1
+   ],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": 25000,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": null,
+   "detalle": "Solo sucursales Diarco Barrio; hay que ser socio de Diarco Club. Compra mínima $25.000 en una transacción, sin tope. Excluye carnes, pollo y embutidos; no acumulable.",
+   "fuente": "diarco.com.ar",
+   "fuente_url": "https://www.diarco.com.ar/promociones/"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Nini Mayorista",
+   "medio": "MODO (bancos adheridos)",
+   "medios": [
+    "modo",
+    "nacion"
+   ],
+   "como_pagar": "Pagá con QR MODO desde la app de tu banco",
+   "dias": [
+    4
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 20000,
+   "tope_periodo": "mes",
+   "tope_por": "banco",
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": "2026-11-05",
+   "hasta": "2027-02-25",
+   "detalle": "Jueves hasta el 25/02/2027, con MODO y bancos adheridos; tope $20.000 por banco por mes; acumulable con otras promos MODO. El porcentaje es el de la verificación anterior (la página lo muestra en imagen): confirmá en la app.",
+   "fuente": "nini.com.ar",
+   "fuente_url": "https://www.nini.com.ar/promociones"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Banco Patagonia",
+   "medios": [
+    "patagonia"
+   ],
+   "como_pagar": "Con débito Patagonia 24 o tarjetas de crédito Patagonia (también MODO, Google Pay o Apple Pay)",
+   "dias": [
+    3
+   ],
+   "porcentaje": 15,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": "cuenta",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2026-04-01",
+   "hasta": "2027-03-31",
+   "detalle": "Clásica 15% (tope $10.000), Plus 20% (tope $15.000), Singular 30% (tope $20.000); con plan sueldo (Patagonia y Cuida el Mango): Clásica 20%, Plus 25% y Singular 35% (tope $25.000). Online solo programando la entrega para un miércoles; no acumulable; excluye carnicería, electro y productos marca Carrefour.",
+   "fuente": "bancopatagonia.com.ar",
+   "fuente_url": "https://ahorrosybeneficios.bancopatagonia.com.ar/ahorrosybeneficios/carrefour3.html"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Tarjeta Carrefour",
+   "medios": [
+    "carrefour"
+   ],
+   "como_pagar": "Con tarjeta de crédito Carrefour Banco",
+   "dias": [
+    2
+   ],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Martes 20% con la tarjeta de crédito Carrefour, online y en sucursal, sin tope informado. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/tarjeta-carrefour"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Cuenta DNI (Visa crédito NFC)",
+   "medios": [
+    "cuentadni"
+   ],
+   "como_pagar": "Con Cuenta DNI pagando por NFC con tarjeta de crédito Visa cargada en la app",
+   "dias": [
+    1
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2027-01-01",
+   "hasta": "2027-03-31",
+   "detalle": "Todos los lunes del 01/01 al 31/03/2027, solo con Visa crédito habilitada en Cuenta DNI pagando por NFC (celular Android), en locales Día. Sin tope informado.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/dia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "MODO (bancos adheridos)",
+   "medios": [
+    "modo",
+    "nacion"
+   ],
+   "como_pagar": "Con QR de MODO o desde la app de tu banco, con débito o crédito",
+   "dias": [
+    5,
+    6
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 20000,
+   "tope_periodo": "mes",
+   "tope_por": "banco",
+   "minimo": 35000,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-03-28",
+   "detalle": "Con QR de MODO o desde la app de tu banco, con débito o crédito. Bancos: Nación, Galicia, Santander, Ciudad, Columbia, Comafi, Credicoop, Hipotecario, ICBC y otros. Compra mínima $35.000 y tope $20.000 por mes por banco (legal de Galicia: 12/11 al 31/12/2026; Banco Nación la informa igual hasta el 31/12). MODO la publicaba vigente hasta el 28/03/2027.",
+   "fuente": "promoya.com.ar",
+   "fuente_url": "https://promoya.com.ar/promo/dia-galicia-046c970b"
+  },
+  {
+   "rubro": "super",
+   "comercio": "The Food Market",
+   "medio": "ICBC",
+   "medios": [
+    "icbc",
+    "modo"
+   ],
+   "como_pagar": "QR desde la app ICBC o MODO",
+   "dias": [
+    4,
+    5,
+    6,
+    0
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 15000,
+   "tope_periodo": "semana",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-03-31",
+   "detalle": "Hasta 3 cuotas sin interés. Clientes Exclusive Banking: 30%, tope $20.000 por semana. Cuida el Mango (31/12) la informa vigente hasta el 31/03.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Banco Columbia",
+   "medios": [
+    "columbia"
+   ],
+   "como_pagar": "Tarjeta de crédito Visa o Mastercard Columbia, en un pago",
+   "dias": [
+    1,
+    5
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-10-01",
+   "hasta": "2027-03-31",
+   "detalle": "Crédito Visa o Mastercard Columbia en un pago, solo en tiendas físicas; tope $10.000 por compra. Vigente del 01/10/2026 al 31/03/2027. Convi (7/12), Calcular Sueldo (3/12) y Derecha Diario (4/12) la informan para todos los clientes.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/dia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "The Food Market",
+   "medio": "Ualá",
+   "medios": [
+    "uala"
+   ],
+   "como_pagar": "Con el cupón que generás en Beneficios de la app Ualá",
+   "dias": [],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": null,
+   "detalle": "En thefoodmarket.com.ar. Acumulable con reintegros bancarios, no con otros cupones.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Club La Nación",
+   "medios": [
+    "clublanacion"
+   ],
+   "como_pagar": "Con el cupón de Club La Nación, compra online con Entrega Inmediata",
+   "dias": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Martes a domingo, solo compra online con Entrega Inmediata, con la credencial de Club La Nación. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/club-la-nacion"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Tarjeta Carrefour",
+   "medios": [
+    "carrefour"
+   ],
+   "como_pagar": "Con tarjeta de crédito Carrefour Banco",
+   "dias": [],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "15% todos los días con la tarjeta de crédito Carrefour (los martes, 20%: ver promo aparte), online y en sucursal, sin tope informado. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/tarjeta-carrefour"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Ciudadanía Porteña (Tarjeta BA)",
+   "medios": [
+    "ciudadania"
+   ],
+   "como_pagar": "Con la tarjeta prepaga social del programa Ciudadanía Porteña",
+   "dias": [
+    1,
+    4
+   ],
+   "porcentaje": 15,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2027-01-01",
+   "hasta": "2027-02-28",
+   "detalle": "Lunes y jueves, del 01/01 al 28/02/2027, solo en tiendas Día de CABA, con la Tarjeta BA de Ciudadanía Porteña. Sin tope; reintegro en la tarjeta dentro de 10 días hábiles.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/dia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Banco Carrefour (Cuenta Digital)",
+   "medios": [
+    "carrefour"
+   ],
+   "como_pagar": "Pagando con la Cuenta Digital de Carrefour Banco (el banner oficial dice 20% con Banco Carrefour)",
+   "dias": [
+    4
+   ],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": 10000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Jueves, solo online, pagando con la Cuenta Digital de Carrefour Banco; tope $10.000 por semana. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour (online)",
+   "medio": "Cualquier medio de pago",
+   "medios": [],
+   "como_pagar": "Comprando online en carrefour.com.ar o la app, con cualquier medio de pago",
+   "dias": [
+    4
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": 8000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Jueves, exclusivo compras online, con cualquier medio de pago; tope $8.000 por semana. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/personal-pay"
+  },
+  {
+   "rubro": "super",
+   "comercio": "The Food Market",
+   "medio": "Galicia",
+   "medios": [
+    "galicia",
+    "modo"
+   ],
+   "como_pagar": "QR desde la app Galicia o MODO, con débito, Visa, Mastercard o American Express Galicia",
+   "dias": [
+    2,
+    3
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 20000,
+   "tope_periodo": "promo",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-12-22",
+   "hasta": null,
+   "detalle": "Desde el martes 22 de diciembre, martes y miércoles, con hasta 3 cuotas sin interés; incluye adicionales. Clientes Éminent: 25% con tope $30.000. La fuente no informa fecha de fin.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market/galicia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Banco Credicoop",
+   "medios": [
+    "credicoop",
+    "modo"
+   ],
+   "como_pagar": "QR de MODO desde Credicoop Móvil o MODO, con Cabal Credicoop crédito o débito",
+   "dias": [
+    4
+   ],
+   "porcentaje": 30,
+   "tipo": "reintegro",
+   "tope": 9000,
+   "tope_periodo": "semana",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Jueves, con Cabal Credicoop (crédito o débito); tope $9.000 por semana. Online y en sucursal.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Banco Columbia",
+   "medios": [
+    "columbia"
+   ],
+   "como_pagar": "Tarjetas de crédito Visa y Mastercard Columbia, en un pago",
+   "dias": [
+    2,
+    6
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": "semana",
+   "tope_por": "cuenta",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2026-10-01",
+   "hasta": "2027-03-31",
+   "detalle": "Martes y sábados, con crédito Visa o Mastercard Columbia; tope $10.000 por semana. Online y en sucursal.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/sabado"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Banco Patagonia",
+   "medios": [
+    "patagonia"
+   ],
+   "como_pagar": "Crédito Visa o Mastercard Patagonia, en un pago (también vía MODO)",
+   "dias": [
+    6
+   ],
+   "porcentaje": 15,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": "cuenta",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "detalle": "Sábados: Clásica 15% (tope $10.000 por mes), Plus 20% ($10.000 por mes) y Singular 30% ($20.000 por mes), con crédito Visa o Mastercard Patagonia.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/sabado"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Naranja X",
+   "medios": [
+    "naranjax"
+   ],
+   "como_pagar": "Crédito Naranja X o débito Naranja X Visa",
+   "dias": [
+    2
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 3000,
+   "tope_periodo": "semana",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2027-01-04",
+   "hasta": "2027-01-31",
+   "detalle": "Martes desde el 04/01/2027, según tu plan: Inicial 20% (tope $3.000 por semana), Turbo 25% ($9.500) y Épico 30% ($12.000).",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/changomas"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni"
+   ],
+   "como_pagar": "Con dinero en cuenta desde Cuenta DNI o con Visa crédito Provincia por NFC",
+   "dias": [
+    4
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "detalle": "Jueves, sin tope, pagando por NFC con Visa crédito desde Cuenta DNI (Android). Válido en Buenos Aires, CABA y Viedma; no acumulable.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/changomas"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Jubilados y pensionados de ANSES",
+   "medios": [
+    "jubilado"
+   ],
+   "como_pagar": "Con cualquier medio de pago, acreditando ser jubilado/pensionado de ANSES",
+   "dias": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": 12000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": "jubilados",
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Beneficio ANSES con cualquier medio de pago, online y en tienda, solo en conservas de tomate, pastas, arroz, aderezos, salchichas, leche UAT, café y té; tope $12.000 por compra.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/sabado"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo",
+   "medio": "MODO (bancos adheridos)",
+   "medios": [
+    "modo"
+   ],
+   "como_pagar": "Con QR o botón de pago MODO, débito, crédito en 1 cuota o prepaga de un banco adherido",
+   "dias": [
+    2,
+    4
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 25000,
+   "tope_periodo": "mes",
+   "tope_por": "banco",
+   "minimo": 100000,
+   "canal": null,
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Martes y jueves en Jumbo, con MODO (débito, crédito o billetera), online y en sucursal. Tope $25.000 por mes, compra mínima $100.000.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/modo"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Vea",
+   "medio": "MODO (bancos adheridos)",
+   "medios": [
+    "modo",
+    "nacion"
+   ],
+   "como_pagar": "Con QR MODO o la app de tu banco (ej. Santander), débito o crédito adherido en 1 cuota",
+   "dias": [
+    5
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 25000,
+   "tope_periodo": "mes",
+   "tope_por": "banco",
+   "minimo": 60000,
+   "canal": null,
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-03-28",
+   "detalle": "Viernes en Vea, con MODO y solo tarjeta de débito, online y en sucursal. Tope $25.000 por mes, compra mínima $60.000.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/modo"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Disco",
+   "medio": "MODO (bancos adheridos)",
+   "medios": [
+    "modo",
+    "nacion"
+   ],
+   "como_pagar": "Con QR MODO o la app de tu banco (Santander, Galicia), débito o crédito adherido en 1 cuota",
+   "dias": [
+    5,
+    6
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 25000,
+   "tope_periodo": "mes",
+   "tope_por": "banco",
+   "minimo": 100000,
+   "canal": null,
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Viernes y sábados en Disco, con MODO (débito, crédito o billetera), online y en sucursal. Tope $25.000 por mes, compra mínima $100.000.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/modo"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo, Disco y Vea",
+   "medio": "Naranja X",
+   "medios": [
+    "naranjax"
+   ],
+   "como_pagar": "Tarjeta de crédito Naranja X o Visa débito Naranja X, en un pago",
+   "dias": [
+    2
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 3000,
+   "tope_periodo": "semana",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Promo Supermercado NX, martes hasta el 31/01/2027 o hasta agotar 80.000 reintegros, según tu plan: Inicial 20% (tope $3.000 por semana), Turbo 25% ($9.500) y Épico 30% ($12.000).",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/vea"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo",
+   "medio": "Ualá",
+   "medios": [
+    "uala"
+   ],
+   "como_pagar": "Con el código que generás en Beneficios de la app Ualá",
+   "dias": [],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": 15000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": null,
+   "detalle": "Solo en la tienda online (jumbomas.com.ar) y en productos a precio regular. No acumulable.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Disco",
+   "medio": "Ualá",
+   "medios": [
+    "uala"
+   ],
+   "como_pagar": "Con el cupón que generás en Beneficios de la app Ualá",
+   "dias": [],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": 15000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": null,
+   "detalle": "Solo en la tienda online, en productos sin promo activa; no acumulable con otros cupones.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/disco"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo y Disco",
+   "medio": "Jubilados y mayores de 60 (Jumbo+)",
+   "medios": [
+    "jubilado"
+   ],
+   "como_pagar": "Con cualquier medio, presentando la tarjeta Jumbo+ y el DNI",
+   "dias": [
+    3
+   ],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": "jubilados",
+   "desde": null,
+   "hasta": null,
+   "detalle": "En sucursales de Buenos Aires y por teléfono (0810-777-8888); solo consumidor final. No acumulable. Pagando con tarjeta de crédito CencoPay sube a 20% (ver promo aparte).",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Vea",
+   "medio": "Jubilados y mayores de 60 (Vea Ahorro)",
+   "medios": [
+    "jubilado"
+   ],
+   "como_pagar": "Con cualquier medio, presentando la tarjeta Vea Ahorro",
+   "dias": [
+    2
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": "jubilados",
+   "desde": null,
+   "hasta": null,
+   "detalle": "En sucursal, vea.com.ar y por teléfono (0810-999-9832); no se acumula. Convi (7/12) la informa los martes, todos los medios, \"sin tope\"; el tope de $5.000/semana que informaba antes ya no figura: confirmá en caja. Pagando con tarjeta de crédito CencoPay sube a 15% (Internacional) o 20% (Black) (ver promo aparte).",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/vea"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Banco Comafi",
+   "medios": [
+    "comafi",
+    "modo"
+   ],
+   "como_pagar": "Con MODO, con Visa o Mastercard crédito o Visa débito Comafi",
+   "dias": [
+    2
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 12000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2026-11-03",
+   "hasta": "2027-01-31",
+   "detalle": "Crédito Visa/Mastercard o Visa débito Comafi. Tope $12.000 por semana ($15.000 con Comafi Único Black).",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/martes"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo, Disco y Vea",
+   "medio": "CencoPay Cuenta (Cencosud)",
+   "medios": [],
+   "como_pagar": "Pagando con QR desde la cuenta digital CencoPay",
+   "dias": [
+    1
+   ],
+   "porcentaje": 25,
+   "tipo": "descuento",
+   "tope": 15000,
+   "tope_periodo": "dia",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Lunes, solo en sucursal, con la cuenta CencoPay (crédito); tope $15.000 por día.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/cencopay-cuenta"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo, Disco y Vea",
+   "medio": "CencoPay Cuenta (Cencosud)",
+   "medios": [],
+   "como_pagar": "Pagando con QR desde la cuenta digital CencoPay",
+   "dias": [
+    5,
+    6
+   ],
+   "porcentaje": 40,
+   "tipo": "descuento",
+   "tope": 15000,
+   "tope_periodo": "dia",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Viernes y sábados, solo en sucursal, con la cuenta CencoPay (crédito o débito) y solo en galletitas, cervezas, chocolates, golosinas y conservas de verduras, legumbres y frutas seleccionadas; tope $15.000 por día.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/cencopay-cuenta"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo",
+   "medio": "Banco Credicoop (Cabal)",
+   "medios": [
+    "credicoop"
+   ],
+   "como_pagar": "Con tarjetas de débito y crédito Cabal Credicoop; 10% extra pagando con la app Banca Credicoop",
+   "dias": [
+    5
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 6000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": null,
+   "hasta": null,
+   "detalle": "20% con tope de reintegro de $6.000, más 10% adicional (tope $3.000) pagando con la app Banca Credicoop (el encabezado dice QR de MODO). La fuente no informa vigencia ni período del tope: confirmá con el banco.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/jumbo"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Disco y Vea",
+   "medio": "Banco Comafi",
+   "medios": [
+    "comafi"
+   ],
+   "como_pagar": "Con tarjetas Comafi",
+   "dias": [
+    3
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": null,
+   "hasta": null,
+   "detalle": "Listada para Comafi general y Comafi Único (ambas 20%) en Disco los miércoles; en Jumbo Cuida el Mango (19/12) la da martes y jueves (promo aparte). La fuente no publica tope, mínimo ni vigencia: confirmá con el banco antes de pagar.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/disco"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Banco Supervielle (jubilados)",
+   "medios": [
+    "supervielle",
+    "jubilado"
+   ],
+   "como_pagar": "Con tarjeta Visa débito Supervielle de la cuenta donde cobrás la jubilación",
+   "dias": [
+    2
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 25000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": "jubilados",
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "detalle": "Martes, solo jubilados que cobran en Supervielle, con Visa débito o QR (app Supervielle o MODO); tope $25.000 por mes. En tienda y online.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/changomas"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo, Disco y Vea",
+   "medio": "Tarjeta CencoPay (crédito)",
+   "medios": [],
+   "como_pagar": "Con tarjeta de crédito CencoPay (QR, plástico o compra online)",
+   "dias": [
+    3
+   ],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Miércoles, con tarjeta de crédito CencoPay, online y en sucursal. Sin tope informado.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/disco"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Banco Hipotecario",
+   "medios": [
+    "hipotecario",
+    "modo"
+   ],
+   "como_pagar": "Con tarjeta de débito Hipotecario, pagando con QR desde la app BH o MODO",
+   "dias": [
+    2
+   ],
+   "porcentaje": 25,
+   "tipo": "reintegro",
+   "tope": 30000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2026-11-01",
+   "hasta": "2027-01-31",
+   "detalle": "Martes hasta el 31/01/2027, con débito Hipotecario pagando con QR (app BH o MODO), en ChangoMás, Hiper, Punto Mayorista y masonline; tope $30.000.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/changomas"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Jumbo, Disco y Vea",
+   "medio": "Banco Supervielle (jubilados)",
+   "medios": [
+    "supervielle",
+    "jubilado"
+   ],
+   "como_pagar": "Con débito Supervielle de la cuenta donde cobrás la jubilación, o con QR",
+   "dias": [
+    2
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 25000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": "jubilados",
+   "desde": "2026-12-01",
+   "hasta": "2027-03-31",
+   "detalle": "Para jubilados que cobran en Supervielle, con Visa débito del paquete previsional o QR desde la app Supervielle o MODO. Tope $25.000 pagando con débito y $15.000 con QR (período no aclarado). Misma promo que la de ChangoMás.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/vea/modo"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Banco Nación",
+   "medios": [
+    "nacion",
+    "modo"
+   ],
+   "como_pagar": "Con tarjetas de crédito Visa o Mastercard del Nación (QR MODO desde BNA+)",
+   "dias": [
+    3
+   ],
+   "porcentaje": 35,
+   "tipo": "descuento",
+   "tope": 15000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "detalle": "Miércoles, solo en sucursal; tope $15.000 por semana. No acumulable; aplican exclusiones.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Supervielle (MODO)",
+   "medios": [
+    "supervielle",
+    "modo"
+   ],
+   "como_pagar": "QR desde la app Supervielle o MODO, con Visa débito o Visa/Mastercard crédito Supervielle",
+   "dias": [
+    1
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 25000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "detalle": "Lunes del 01/01 al 31/01/2027, con QR desde la app Supervielle o MODO y Visa débito o crédito del paquete; tope $25.000.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/changomas"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás (tiendas MásGO)",
+   "medio": "MásClub",
+   "medios": [
+    "masclub"
+   ],
+   "como_pagar": "Identificándote como socio MásClub en la caja",
+   "dias": [
+    3,
+    4
+   ],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "detalle": "Miércoles y jueves, exclusivo tiendas MásGO, siendo socio MásClub, con cualquier medio. Sin tope; no acumulable.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/changomas"
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF (Infinia)",
+   "medio": "Ualá (socios BONDA)",
+   "medios": [
+    "uala",
+    "appypf"
+   ],
+   "como_pagar": "Con dinero en cuenta de la App YPF, tras registrarte como socio BONDA",
+   "dias": [
+    1,
+    6,
+    0
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": 3000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-12-07",
+   "hasta": "2027-01-31",
+   "detalle": "Lunes, sábados y domingos hasta el 31/01/2027, solo socios BONDA y ServiClub con cupón de la app Ualá y pago con dinero en cuenta en la App YPF; tope $3.000 por semana.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/ypf"
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF",
+   "medio": "App YPF",
+   "medios": [
+    "appypf"
+   ],
+   "como_pagar": "Pagando desde la App YPF en la franja de carga inteligente (nocturna)",
+   "dias": [],
+   "porcentaje": 6,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": null,
+   "detalle": "Beneficio propio de la App YPF: 6% todos los días pagando con la app entre las 0 y las 6 hs, sin tope informado; suma 3% extra en estaciones con autodespacho (iProfesional, 2/12). Sin fecha de fin publicada.",
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre.amp"
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF",
+   "medio": "App YPF",
+   "medios": [
+    "appypf"
+   ],
+   "como_pagar": "Cargando en autodespacho y pagando con la App YPF",
+   "dias": [],
+   "porcentaje": 3,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": null,
+   "detalle": "Beneficio propio de la App YPF sin fecha de fin publicada; las bases de diciembre 2026 (promo Ualá/BONDA) lo citan como vigente y acumulable con el 6% de carga inteligente.",
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/energia/470736-descuentos-en-nafta-todas-las-promos-en-estaciones-para-diciembre.amp"
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF",
+   "medio": "Banco Macro",
+   "medios": [
+    "macro"
+   ],
+   "como_pagar": "Con MODO desde la app Macro o la App YPF",
+   "dias": [
+    3
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 8000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-03-31",
+   "detalle": "Miércoles, 20% general (tope $8.000 por mes según iProfesional 2/12; otra guía informa $10.000). Clientes Selecta: 30% con tope de $30.000 por cuenta por mes según cuidaelmango (iProfesional menciona hasta $90.000 para Selecta Nivel 4).",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/combustible"
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF",
+   "medio": "Brubank",
+   "medios": [
+    "brubank",
+    "appypf"
+   ],
+   "como_pagar": "Pagando desde la App YPF con tarjeta Visa Brubank",
+   "dias": [
+    1
+   ],
+   "porcentaje": 10,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "detalle": "Lunes desde el 01/01/2027, para clientes Brubank con Plan Plus o Ultra (Ultra: tope $6.000). Confirmá tu plan en la app.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/ypf"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacias y perfumerías adheridas",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni"
+   ],
+   "como_pagar": "QR o clave desde la app Cuenta DNI",
+   "dias": [
+    3,
+    4
+   ],
+   "porcentaje": 10,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Miércoles y jueves en farmacias y perfumerías adheridas; tope $10.000 por comercio y por semana. Acumulable con comercios de cercanía.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/17144/cuenta-dni-enero-2027-promociones.html"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacias adheridas",
+   "medio": "Supervielle (jubilación)",
+   "medios": [
+    "supervielle"
+   ],
+   "como_pagar": "Débito o QR del Supervielle",
+   "dias": [
+    2
+   ],
+   "porcentaje": 50,
+   "tipo": "reintegro",
+   "tope": 6000,
+   "tope_periodo": "mes",
+   "tope_por": "cuenta",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": "jubilados",
+   "desde": "2026-07-01",
+   "hasta": "2027-03-31",
+   "detalle": "Para jubilados y pensionados que cobran en el Supervielle (paquetes Previsional): 50% con Visa Débito y otro 50% con MODO, con tope de $6.000 por cuenta por mes para cada uno. Solo farmacia y perfumería; reintegro dentro de 30 días.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacias"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacity",
+   "medio": "Galicia",
+   "medios": [
+    "galicia",
+    "modo"
+   ],
+   "como_pagar": "MODO con Visa débito o crédito Galicia",
+   "dias": [
+    4
+   ],
+   "porcentaje": 25,
+   "tipo": "descuento",
+   "tope": 15000,
+   "tope_periodo": "mes",
+   "tope_por": "cuenta",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2027-01-01",
+   "hasta": "2027-03-31",
+   "detalle": "Jueves del 01/01 al 31/03/2027, con QR desde la app Galicia o MODO, Galicia débito y Visa (incluye adicionales); tope $15.000 por mes.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacity"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacity, Simplicity y Get the Look",
+   "medio": "Brubank",
+   "medios": [
+    "brubank"
+   ],
+   "como_pagar": "Con tarjeta de débito o crédito Visa Brubank",
+   "dias": [
+    5
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "detalle": "Viernes, con Visa crédito o débito Brubank; tope no informado. Planes Plus y Ultra: 30% viernes a domingo (Ultra todos los días, tope $6.000).",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/farmacity"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmaplus",
+   "medio": "Banco Patagonia",
+   "medios": [
+    "patagonia",
+    "modo"
+   ],
+   "como_pagar": "Con tarjeta de crédito Mastercard Patagonia (también por MODO)",
+   "dias": [
+    5
+   ],
+   "porcentaje": 20,
+   "tipo": "descuento",
+   "tope": 20000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2026-10-01",
+   "hasta": "2027-03-31",
+   "detalle": "Carteras Clásica, Plus y Singular, con hasta 3 cuotas sin interés. Excluye billeteras salvo MODO. Período del tope no informado; las fechas de inicio difieren en la página del banco.",
+   "fuente": "bancopatagonia.com.ar",
+   "fuente_url": "https://ahorrosybeneficios.bancopatagonia.com.ar/ahorrosybeneficios/farmaplus-normal.html"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Openfarma",
+   "medio": "Club La Nación",
+   "medios": [
+    "clublanacion"
+   ],
+   "como_pagar": "Ingresando el número de credencial en la tienda online de Openfarma",
+   "dias": [],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": "2026-01-19",
+   "hasta": "2027-03-31",
+   "detalle": "En la web, categorías seleccionadas; no incluye medicamentos. Credenciales Black, Premium y Classic.",
+   "fuente": "club.lanacion.com.ar",
+   "fuente_url": "https://club.lanacion.com.ar/beneficios/bienestar/farmacias-y-perfumerias/descuentos-en-openfarma-A05860503"
+  },
+  {
+   "rubro": "farmacia",
+   "comercio": "Farmacity",
+   "medio": "Banco Nación (jubilados)",
+   "medios": [
+    "nacion",
+    "modo"
+   ],
+   "como_pagar": "MODO desde BNA+ con crédito Visa o Mastercard del Nación o débito de jubilados, hasta 3 cuotas sin interés",
+   "dias": [
+    1
+   ],
+   "porcentaje": 10,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": "cuenta",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": "jubilados",
+   "desde": "2026-09-01",
+   "hasta": "2027-01-31",
+   "detalle": "Para jubilados que cobran en el Nación, en farmacias adheridas (incluye Farmacity), solo compras presenciales con MODO BNA+ (no saldo en cuenta). Tope $10.000 por cliente por mes, computado por CUIT; reintegro dentro de 30 días.",
+   "fuente": "examedia.com.ar",
+   "fuente_url": "https://examedia.com.ar/portada/post/88249941"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día y Nini Mayorista (adheridos a Cuenta DNI)",
+   "medio": "Cuenta DNI (jubilados)",
+   "medios": [
+    "cuentadni"
+   ],
+   "como_pagar": "Con dinero en cuenta desde la app Cuenta DNI, cobrando la jubilación o pensión en Banco Provincia",
+   "dias": [
+    1,
+    2
+   ],
+   "porcentaje": 5,
+   "tipo": "reintegro",
+   "tope": 5000,
+   "tope_periodo": "semana",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": "jubilados",
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "5% adicional para jubilados que cobraron en Banco Provincia en diciembre: lunes en Día y martes en Nini Mayorista, pagando con dinero en cuenta de Cuenta DNI. Tope unificado $5.000 por persona y semana.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/dia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Supermercados adheridos (Carrefour, ChangoMás, Coto, Jumbo, Disco, Vea, Josimar y Dia)",
+   "medio": "Banco Nación (jubilados)",
+   "medios": [
+    "nacion",
+    "jubilado"
+   ],
+   "como_pagar": "QR con MODO BNA+ y tarjeta Visa o Mastercard crédito o Mastercard débito BNA, cobrando la jubilación ANSES en el Nación",
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "porcentaje": 5,
+   "tipo": "reintegro",
+   "tope": 5000,
+   "tope_periodo": "semana",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": null,
+   "publico": "jubilados",
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "5% de reintegro de lunes a viernes que se suma a las otras promos del día. Tope de $5.000 por semana y $20.000 por mes por cliente; se acredita dentro de 30 días hábiles. Cuidaelmango muestra en Jumbo y Disco un 10% para jubilados BNA con MODO BNA+ (texto cortado): usamos el 5% de la nota de diciembre por prudencia. MásGO no figura en la lista de comercios.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/16779/descuentos-supermercados-banco-nacion-diciembre-2026.html"
+  },
+  {
+   "rubro": "transporte",
+   "comercio": "Colectivos y subte",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni"
+   ],
+   "como_pagar": "\"Pagar viaje con QR\" desde Cuenta DNI",
+   "dias": [],
+   "porcentaje": 50,
+   "tipo": "reintegro",
+   "tope": 8000,
+   "tope_periodo": "mes",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Subte de CABA y colectivos con terminal SUBE compatible, con \"Pagar viaje con QR\"; tope $8.000 por mes y persona.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/17144/cuenta-dni-enero-2027-promociones.html"
+  },
+  {
+   "rubro": "transporte",
+   "comercio": "Colectivos, subte y peajes",
+   "medio": "Naranja X",
+   "medios": [
+    "naranjax"
+   ],
+   "como_pagar": "NFC con tarjeta de crédito Naranja X Visa (Google Pay o Apple Pay)",
+   "dias": [],
+   "porcentaje": 50,
+   "tipo": "reintegro",
+   "tope": 5000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "detalle": "Del 01/01 al 31/01/2027 o hasta agotar fondos: subte, colectivos y peajes (AUSOL, Acceso Oeste-GCO y otros) pagando por NFC con crédito Naranja X; tope $5.000 por mes compartido. Los términos de enero mencionan solo crédito.",
+   "fuente": "naranjax.com",
+   "fuente_url": "https://www.naranjax.com/pagar-transporte"
+  },
+  {
+   "rubro": "transporte",
+   "comercio": "Peajes con TelePASE (AUSA, AUBASA, AUSOL y GCO)",
+   "medio": "MODO (bancos adheridos)",
+   "medios": [
+    "modo"
+   ],
+   "como_pagar": "TelePASE vinculado a MODO o a la app del banco, con débito automático a tarjeta adherida",
+   "dias": [],
+   "porcentaje": 50,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": "promo",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": "2026-09-01",
+   "hasta": "2027-02-28",
+   "detalle": "Bancos y billeteras de AMBA: Ciudad, Macro, ICBC, Supervielle, Buepp y YOY. Tope de $10.000 por usuario por concesionaria en toda la promo (hasta $40.000 entre AUSA, AUBASA, AUSOL y GCO), o hasta agotar el fondo. Reintegro dentro de los 30 días.",
+   "fuente": "iprofesional.com",
+   "fuente_url": "https://www.iprofesional.com/economia/468692-telepase-como-conseguir-hasta-40000-de-reintegro-en-peajes"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Comercios de cercanía adheridos (almacenes y comercios de barrio)",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni"
+   ],
+   "como_pagar": "Con la app Cuenta DNI (QR o Clave DNI)",
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 6000,
+   "tope_periodo": "semana",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Lunes a viernes en comercios de cercanía adheridos (incluye carnicerías), con QR de débito en cuenta, Clave DNI o link de pago; tope $6.000 por semana (compartido), compra mínima $30.000. De 13 a 17 años: 30%, tope $9.000.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/17144/cuenta-dni-enero-2027-promociones.html"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Ferias y Mercados Bonaerenses",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni"
+   ],
+   "como_pagar": "Pagando con la app Cuenta DNI",
+   "dias": [],
+   "porcentaje": 40,
+   "tipo": "reintegro",
+   "tope": 6000,
+   "tope_periodo": "semana",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Todos los días en ferias y mercados bonaerenses adheridos; tope $6.000 por semana, compra mínima $15.000.",
+   "fuente": "calcularsueldo.com.ar",
+   "fuente_url": "https://calcularsueldo.com.ar/finanzas/17144/cuenta-dni-enero-2027-promociones.html"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Tarjeta Sol (Banco del Sol)",
+   "medios": [],
+   "como_pagar": "Con tarjeta de crédito Sol",
+   "dias": [
+    4
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Jueves, solo en sucursal, con tarjeta de crédito Sol; tope $10.000 por semana.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/tarjeta-sol"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "Billeteras virtuales (QR)",
+   "medios": [
+    "mercadopago",
+    "naranjax",
+    "personalpay",
+    "uala",
+    "prex",
+    "modo"
+   ],
+   "como_pagar": "QR desde cualquier billetera virtual (Mercado Pago, Naranja X, etc.), en un pago",
+   "dias": [
+    5,
+    6,
+    0
+   ],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "detalle": "Viernes, sábados y domingos de enero en Hiperchangomás, ChangoMás y MásGO (en masonline, pago online). Excluye carnicería, granja, lácteos, frutas y verduras, huevos, marcas de bebidas, electro; no acumulable.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/viernes"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Banco Ciudad",
+   "medios": [
+    "ciudad",
+    "modo"
+   ],
+   "como_pagar": "Con crédito Banco Ciudad en coto.com.ar, o con MODO desde la app Ciudad en sucursales",
+   "dias": [
+    1
+   ],
+   "porcentaje": 25,
+   "tipo": "reintegro",
+   "tope": 30000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Online con crédito Visa, Mastercard o Cabal del Ciudad en un pago; en sucursal, con MODO desde la app Ciudad y tarjetas de crédito del banco. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Coto",
+   "medio": "Comafi (QR Mastercard)",
+   "medios": [
+    "comafi",
+    "modo"
+   ],
+   "como_pagar": "Con QR desde la app Comafi o MODO y Mastercard Comafi, en sucursales",
+   "dias": [
+    3
+   ],
+   "porcentaje": 30,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Miércoles, solo en sucursales, pagando con QR Mastercard desde la app Comafi o MODO. Sin tope informado. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/coto"
+  },
+  {
+   "rubro": "super",
+   "comercio": "The Food Market",
+   "medio": "YOY (billetera de ICBC)",
+   "medios": [
+    "icbc"
+   ],
+   "como_pagar": "Con tarjeta YOY",
+   "dias": [
+    4,
+    5,
+    6,
+    0
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": null,
+   "publico": null,
+   "desde": "2026-10-02",
+   "hasta": "2027-03-28",
+   "detalle": "De jueves a domingo. Cuida el Mango (31/12) la informa vigente del 02/10 al 28/03, sin tope publicado: confirmá en la app YOY.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/the-food-market"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Disco",
+   "medio": "Banco Supervielle",
+   "medios": [
+    "supervielle",
+    "modo"
+   ],
+   "como_pagar": "QR desde la app Supervielle o MODO, con Visa débito o crédito del paquete",
+   "dias": [
+    5,
+    6
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 25000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-12-01",
+   "hasta": "2027-03-31",
+   "detalle": "Viernes y sábados en Disco, presencial, hasta el 31/03/2027.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/disco"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Vea",
+   "medio": "Banco Supervielle",
+   "medios": [
+    "supervielle",
+    "modo"
+   ],
+   "como_pagar": "QR desde la app Supervielle o MODO, con tarjeta Visa o Mastercard del paquete",
+   "dias": [
+    5
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 25000,
+   "tope_periodo": null,
+   "tope_por": null,
+   "minimo": 100000,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-12-01",
+   "hasta": "2027-03-31",
+   "detalle": "Viernes en Vea, presencial, hasta el 31/03/2027; compra mínima $100.000.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/vea"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Disco",
+   "medio": "Banco Hipotecario (débito)",
+   "medios": [
+    "hipotecario",
+    "modo"
+   ],
+   "como_pagar": "QR desde la app BH o MODO, con débito o crédito Hipotecario",
+   "dias": [
+    5,
+    6
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": 100000,
+   "canal": "ambos",
+   "publico": null,
+   "desde": "2026-12-01",
+   "hasta": "2027-01-31",
+   "detalle": "Viernes y sábados hasta el 31/01/2027, presencial y online; compra mínima $100.000. Tiene tope mensual por cliente cuyo monto no se informa: confirmá en la app.",
+   "fuente": "cuidaelmango.com",
+   "fuente_url": "https://www.cuidaelmango.com/promociones/disco"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Diarco",
+   "medio": "Naranja X y billeteras virtuales (QR)",
+   "medios": [
+    "naranjax"
+   ],
+   "como_pagar": "QR desde la billetera virtual, en sucursal",
+   "dias": [
+    5,
+    6,
+    0
+   ],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "detalle": "Viernes a domingos de enero, sin tope. En Diarco Barrio y algunas sucursales mayoristas exige compra mínima de $35.000. Excluye embutidos, cortes vacunos, de cerdo y cordero y pollo entero; no acumulable.",
+   "fuente": "naranjax.com",
+   "fuente_url": "https://www.naranjax.com/promociones-amba"
+  }
+ ]
+}
