@@ -1,6 +1,6 @@
 {
- "fecha": "2027-01-01",
- "notas": "Revisión diaria 2027-01-01: 88 promos",
+ "fecha": "2027-01-02",
+ "notas": "Revisión diaria 2027-01-02: 103 promos",
  "promos": [
   {
    "rubro": "super",
@@ -554,7 +554,7 @@
    "publico": null,
    "desde": "2026-04-01",
    "hasta": "2027-03-31",
-   "detalle": "Clásica 15% (tope $10.000), Plus 20% (tope $15.000), Singular 30% (tope $20.000); con plan sueldo (Patagonia y Cuida el Mango): Clásica 20%, Plus 25% y Singular 35% (tope $25.000). Online solo programando la entrega para un miércoles; no acumulable; excluye carnicería, electro y productos marca Carrefour.",
+   "detalle": "Clásica 15% (tope $10.000), Plus 20% (tope $15.000), Singular 30% (tope $20.000); con plan sueldo (Patagonia y Cuida el Mango): Clásica 20%, Plus 25% y Singular 35% (tope $25.000). Online solo programando la entrega para un miércoles; no acumulable; excluye carnicería, electro y productos marca Carrefour. Convi (2/1) la informa solo online.",
    "fuente": "bancopatagonia.com.ar",
    "fuente_url": "https://ahorrosybeneficios.bancopatagonia.com.ar/ahorrosybeneficios/carrefour3.html"
   },
@@ -1002,14 +1002,7 @@
     "jubilado"
    ],
    "como_pagar": "Con cualquier medio de pago, acreditando ser jubilado/pensionado de ANSES",
-   "dias": [
-    2,
-    3,
-    4,
-    5,
-    6,
-    0
-   ],
+   "dias": [],
    "porcentaje": 10,
    "tipo": "descuento",
    "tope": 12000,
@@ -1020,9 +1013,9 @@
    "publico": "jubilados",
    "desde": null,
    "hasta": "2027-01-31",
-   "detalle": "Beneficio ANSES con cualquier medio de pago, online y en tienda, solo en conservas de tomate, pastas, arroz, aderezos, salchichas, leche UAT, café y té; tope $12.000 por compra.",
+   "detalle": "Beneficio ANSES todos los días, con cualquier medio de pago, online y en tienda, solo en conservas de tomate, pastas, arroz, aderezos, salchichas, leche UAT, café y té; tope $12.000 por compra.",
    "fuente": "convi.ar",
-   "fuente_url": "https://www.convi.ar/promos-bancarias/sabado"
+   "fuente_url": "https://www.convi.ar/promos-bancarias/lunes"
   },
   {
    "rubro": "super",
@@ -1046,7 +1039,7 @@
    "publico": null,
    "desde": null,
    "hasta": "2027-01-31",
-   "detalle": "Martes y jueves en Jumbo, con MODO (débito, crédito o billetera), online y en sucursal. Tope $25.000 por mes, compra mínima $100.000.",
+   "detalle": "Martes y jueves en Jumbo, con MODO (débito, crédito o billetera), online y en sucursal. Tope $25.000 por mes, compra mínima $100.000. Última verificación: Convi del 1/1/2027.",
    "fuente": "convi.ar",
    "fuente_url": "https://www.convi.ar/promos-bancarias/modo"
   },
@@ -2246,6 +2239,388 @@
    "detalle": "Viernes a domingos de enero, sin tope. En Diarco Barrio y algunas sucursales mayoristas exige compra mínima de $35.000. Excluye embutidos, cortes vacunos, de cerdo y cordero y pollo entero; no acumulable.",
    "fuente": "naranjax.com",
    "fuente_url": "https://www.naranjax.com/promociones-amba"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Club La Nación",
+   "medios": [
+    "clublanacion"
+   ],
+   "como_pagar": "Presentando la credencial de Club La Nación",
+   "dias": [
+    1
+   ],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Lunes, online y en tienda, siendo socio de Club La Nación; no aplica a todos los productos. El resto de la semana el beneficio es 10% solo online.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/carrefour"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Banco Carrefour (Cuenta Digital)",
+   "medios": [
+    "carrefour"
+   ],
+   "como_pagar": "Pagando con la Cuenta Digital Carrefour Banco",
+   "dias": [
+    5
+   ],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Viernes, online y en tienda; no aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/carrefour"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Banco Carrefour (Cuenta Digital)",
+   "medios": [
+    "carrefour"
+   ],
+   "como_pagar": "Pagando con la Cuenta Digital Carrefour Banco",
+   "dias": [
+    6,
+    0
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Sábados y domingos, online y en tienda; no aplica a todos los productos. Convi también informa un 10% de reintegro en sucursal esos días: confirmá en la app.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/carrefour"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Mi Carrefour (mayores de 60 y jubilados ANSES)",
+   "medios": [
+    "carrefour",
+    "jubilado"
+   ],
+   "como_pagar": "Identificándote con Mi Carrefour, con cualquier medio de pago",
+   "dias": [
+    1,
+    2,
+    3
+   ],
+   "porcentaje": 10,
+   "tipo": "reintegro",
+   "tope": 35000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": "jubilados",
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Lunes a miércoles para beneficiarios de ANSES o mayores de 60 adheridos a Mi Carrefour; no aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/carrefour"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni",
+    "provincia"
+   ],
+   "como_pagar": "Con Cuenta DNI (dinero en cuenta) en la caja",
+   "dias": [
+    3
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Miércoles, solo en sucursal; jubilados que cobran en Banco Provincia suman 5% adicional. No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/carrefour"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "como_pagar": "Pagando con la app de Mercado Pago",
+   "dias": [
+    4
+   ],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": 20000,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Jueves, solo en sucursal, con compra mínima de $20.000; acumulable con otras promos según Convi; no aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/carrefour"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Carrefour",
+   "medio": "Banco Patagonia (plan sueldo)",
+   "medios": [
+    "patagonia"
+   ],
+   "como_pagar": "Con débito o crédito Visa Patagonia con plan sueldo, en un pago",
+   "dias": [
+    3
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 15000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "online",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Miércoles online, para clientes con plan sueldo en Patagonia: Plan Sueldo 20% (tope $15.000), Plus 25% ($20.000) y Singular 35% ($25.000). No aplica a todos los productos.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/carrefour"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Cuenta DNI",
+   "medios": [
+    "cuentadni",
+    "provincia"
+   ],
+   "como_pagar": "Con Cuenta DNI, dinero en cuenta con Clave DNI",
+   "dias": [
+    1
+   ],
+   "porcentaje": 10,
+   "tipo": "reintegro",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Lunes, solo en tienda, pagando con dinero en cuenta. Con crédito Visa por NFC el reintegro es 20% (promo aparte).",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/dia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Jubilados y pensionados de ANSES",
+   "medios": [
+    "jubilado"
+   ],
+   "como_pagar": "Con tarjeta de débito donde cobrás el beneficio de ANSES",
+   "dias": [
+    1
+   ],
+   "porcentaje": 10,
+   "tipo": "reintegro",
+   "tope": 2000,
+   "tope_periodo": "compra",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "presencial",
+   "publico": "jubilados",
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Lunes, solo en tienda, para beneficiarios de ANSES pagando con débito; tope $2.000 por compra.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/dia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Banco del Sol",
+   "medios": [],
+   "como_pagar": "Con débito Visa Banco del Sol o QR desde la app del banco",
+   "dias": [
+    2
+   ],
+   "porcentaje": 25,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Martes, online y en tienda.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/dia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Naranja X",
+   "medios": [
+    "naranjax"
+   ],
+   "como_pagar": "Con crédito o débito Visa Naranja X",
+   "dias": [
+    2
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 3000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Según tu plan: Inicial 20% (tope $3.000 por semana), Turbo 25% ($9.500) y Épico 30% ($12.000). Online y en tienda.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/dia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Banco Credicoop",
+   "medios": [
+    "credicoop",
+    "modo"
+   ],
+   "como_pagar": "QR con Cabal Credicoop desde la app Banca Credicoop o MODO",
+   "dias": [
+    3
+   ],
+   "porcentaje": 25,
+   "tipo": "reintegro",
+   "tope": 15000,
+   "tope_periodo": "semana",
+   "tope_por": null,
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Miércoles, online y en tienda, con tarjetas Cabal Credicoop vía QR.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/dia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "Día",
+   "medio": "Mercado Pago",
+   "medios": [
+    "mercadopago"
+   ],
+   "como_pagar": "Pagando con la app de Mercado Pago (QR u online)",
+   "dias": [
+    3
+   ],
+   "porcentaje": 10,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": 20000,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Miércoles, con compra mínima de $20.000, online y en tienda.",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/dia"
+  },
+  {
+   "rubro": "super",
+   "comercio": "ChangoMás",
+   "medio": "MásClub",
+   "medios": [
+    "masclub"
+   ],
+   "como_pagar": "Identificándote como socio MásClub (gratis), con cualquier medio",
+   "dias": [
+    3,
+    4
+   ],
+   "porcentaje": 15,
+   "tipo": "descuento",
+   "tope": null,
+   "tope_periodo": null,
+   "tope_por": "sin_tope",
+   "minimo": null,
+   "canal": "ambos",
+   "publico": null,
+   "desde": null,
+   "hasta": "2027-01-31",
+   "detalle": "Miércoles y jueves, online y en tienda, siendo socio MásClub. En tiendas MásGO el beneficio es 20% (promo aparte).",
+   "fuente": "convi.ar",
+   "fuente_url": "https://www.convi.ar/promos-bancarias/miercoles"
+  },
+  {
+   "rubro": "nafta",
+   "comercio": "YPF, Shell, Axion, Puma y Gulf",
+   "medio": "Banco Nación",
+   "medios": [
+    "nacion",
+    "modo"
+   ],
+   "como_pagar": "QR con MODO BNA+ y tarjeta de crédito Visa o Mastercard del Nación, en un pago",
+   "dias": [
+    5
+   ],
+   "porcentaje": 20,
+   "tipo": "reintegro",
+   "tope": 10000,
+   "tope_periodo": "mes",
+   "tope_por": "persona",
+   "minimo": null,
+   "canal": "presencial",
+   "publico": null,
+   "desde": "2026-03-01",
+   "hasta": "2027-01-31",
+   "detalle": "Vigente hasta el 31/1/2027 según bna.com.ar (copia del 1/1). El día (viernes) y las estaciones además de YPF surgen de Cuida el Mango (31/12): confirmá en la app BNA+.",
+   "fuente": "bna.com.ar",
+   "fuente_url": "https://www.bna.com.ar/Personas/DescuentosYPromociones/4486"
   }
  ]
 }
